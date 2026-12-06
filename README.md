@@ -17,6 +17,18 @@ Page commerciale de demande de Terminal de Paiement Électronique (TPE) pour la 
 
 Ouvrir `index.html` dans un navigateur. Aucun serveur n'est nécessaire.
 
+## Publication et application Android
+
+Le site est une application web installable (PWA) :
+
+- `manifest.webmanifest` : nom, couleurs et icônes de l'application.
+- `service-worker.js` : fonctionnement hors ligne. Changer `VERSION` à chaque mise à jour pour que les applications installées récupèrent la nouvelle page.
+- `icons/` et `favicon.png` : icônes générées à partir du logo BADR.
+
+Publication avec GitHub Pages : **Settings → Pages → Source : Deploy from a branch → `main` / `(root)` → Save**. Le site est alors en ligne à l'adresse `https://3bnrxmi.github.io/BADR-TPE/`.
+
+Installation sur Android : ouvrir l'adresse dans Chrome, puis **menu ⋮ → Installer l'application** (ou le bouton « Installer l'application » en bas de la page).
+
 ## Avant publication
 
 - Remplacer le lettrage « CIB » des cartes par le logo officiel GIE Monétique.

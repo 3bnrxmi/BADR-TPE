@@ -18,7 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <script>
 (function(){var d=document.documentElement;if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__badrReveal)d.classList.remove('js-anim')},2500)}})();
 </script>
@@ -846,6 +846,10 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @media (max-width:640px){.tall-cards--4{gap:16px}.tall-cards--4 .tall{min-height:0;padding-top:28px;padding-bottom:0}
 .tall-cards--4 .tall .lineart{width:62%;max-height:110px;margin:6px auto 0;display:block}
 .tall-cards--4 .tall-price b{font-size:64px}}
+/* v27 install button */
+.site-footer .install-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;margin-left:0}
+.site-footer .install-btn[hidden]{display:none}
+.site-footer .install-btn .icon{width:18px;height:18px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1264,11 +1268,12 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
         <h3>Contact</h3>
         <p>Pour toute question, adressez-vous à votre agence BADR ou laissez vos coordonnées : un conseiller vous recontactera.</p>
         <a class="btn btn--gold" href="#registrationView">Demander à être recontacté</a>
+        <button type="button" class="btn btn--outline-light install-btn" id="installBtn" hidden><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>Installer l’application</button>
       </div>
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v25</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v27</span></span>
     </div>
   </div>
 </footer>
@@ -2269,6 +2274,19 @@ addEventListener('beforeunload', e => {
    ========================================================= */
 renderRecords();
 storageReady();
+/* Install as an app (Chrome / Android): the button only shows when the browser allows installing */
+(function(){
+  const btn = $('#installBtn'); if (!btn) return;
+  let deferred = null;
+  const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone()) btn.hidden = false; });
+  addEventListener('appinstalled', () => { deferred = null; btn.hidden = true; });
+  btn.addEventListener('click', () => {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(() => { deferred = null; btn.hidden = true; }, () => {});
+  });
+})();
 if (/^https?:$/.test(location.protocol)) {
   addEventListener('load', () => {
     try { if (navigator.serviceWorker) navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker:', err)); }
