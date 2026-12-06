@@ -17,6 +17,16 @@ Page commerciale de demande de Terminal de Paiement Électronique (TPE) pour la 
 
 Ouvrir `index.html` dans un navigateur. Aucun serveur n'est nécessaire.
 
+## Configuration (en haut du script, dans `index.html`)
+
+```js
+const CONTACT = { whatsapp: '', email: '' };   // ex. whatsapp: '+213555123456', email: 'tpe@badr.dz'
+const ADVISOR_PIN = '2026';                     // code de l'Espace conseiller
+```
+
+- **CONTACT** : destinataires des demandes. Après l'enregistrement, le commerçant envoie sa demande par WhatsApp ou par e-mail avec un message déjà rempli. Tant que les champs sont vides, WhatsApp laisse choisir le contact et l'e-mail s'ouvre sans destinataire.
+- **ADVISOR_PIN** : code à 4 chiffres de l'« Espace conseiller » (registre, export). C'est une protection légère : le code est lisible dans le fichier, il évite seulement que les commerçants tombent sur ces outils par hasard.
+
 ## Publication et application Android
 
 Le site est une application web installable (PWA) :

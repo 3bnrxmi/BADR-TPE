@@ -1041,6 +1041,71 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .aurora-bg{-webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%)}
 #tarifs .aurora-bg{left:0;right:0;top:34%;bottom:0;border-radius:0}
 .feats .aurora-bg{left:0;right:0;top:0;bottom:0;border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%)}
+/* v36 registration: glass over aurora, 3-step wizard, send box, advisor space */
+.registration-view{position:relative;overflow:hidden;isolation:isolate;background:#eef8f2}
+.reg-aurora{left:0!important;right:0!important;top:0!important;bottom:0!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:.75}
+.registration-view .section-head .kicker{background:rgba(255,255,255,.7)}
+.registration-view .panel{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 30px 70px -40px rgba(6,60,30,.45);border-radius:var(--r-xl,32px)}
+.step-group{display:contents}.step-group[hidden]{display:none}
+.field-label .opt{margin-left:6px;font-size:11.5px;font-weight:500;color:#6b7d73}
+.wiz{position:relative;margin:18px 0 22px}
+.wiz ol{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none}
+.wiz li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#6b7d73;cursor:default}
+.wiz li.is-done{cursor:pointer}
+.wiz li b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #cfe3d7;color:#6b7d73;font-size:14px;transition:background .3s,border-color .3s,color .3s;position:relative;z-index:1}
+.wiz li.is-on b{border-color:var(--green);color:var(--green);box-shadow:0 0 0 5px rgba(31,138,76,.14)}
+.wiz li.is-done b{background:var(--green);border-color:var(--green);color:#fff}
+.wiz li.is-on,.wiz li.is-done{color:#0e3f27}
+.wiz-bar{position:absolute;left:16.6%;right:16.6%;top:16px;height:3px;border-radius:3px;background:#dbe9e0}
+.wiz-bar i{position:absolute;inset:0;border-radius:inherit;background:var(--green);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.wiz-nav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 6px}
+.wiz-nav .btn{min-height:50px;padding:12px 26px;display:inline-flex;align-items:center;gap:8px}
+.wiz-nav #wizNext{margin-left:auto}
+.wiz-nav .btn[hidden]{display:none}
+.wiz-nav #wizNext .icon{width:18px;height:18px}
+.seg-field{margin:0;padding:0;border:0;min-width:0}
+.seg-field legend{padding:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 0;min-width:96px;position:relative}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;padding:0 14px;border:1px solid #a9cdb8;border-radius:var(--radius,12px);background:#fff;font-weight:600;color:#1b3024;transition:background .15s,border-color .15s,color .15s}
+.seg input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.seg input:focus-visible+span{box-shadow:var(--ring)}
+.seg-field.is-invalid .seg span{border-color:#d33b2c}
+.btn--neutral{background:#5f6f67!important;border-color:transparent}
+.btn--neutral:hover{background:#4c5a53!important}
+.btn--wa{background:#1fa855!important}
+.btn--wa:hover{background:#168a45!important}
+.send-box{margin:6px auto 14px;max-width:520px;padding:18px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid #d7eadf;text-align:center}
+.send-box h3{margin:0 0 4px;font-size:18px;color:#0e3f27}
+.send-box p{margin:0 0 12px;font-size:13.5px;color:#4d6157}
+.send-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.send-btns .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;text-decoration:none}
+.send-btns .icon{width:19px;height:19px}
+.next-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto 14px;padding:0;list-style:none}
+.next-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;font-weight:600;color:#6b7d73}
+.next-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #cfe3d7;background:#fff;font-size:13px}
+.next-steps .icon{width:16px;height:16px}
+.next-steps li.is-done{color:#0e3f27}.next-steps li.is-done b{background:var(--green);border-color:var(--green);color:#fff}
+.receipt-actions{flex-direction:column;align-items:stretch}
+.receipt-actions #newRequestBtn{align-self:center}
+.advisor-row{display:flex;justify-content:center;margin:14px 0 0}
+.advisor-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#4d6157;font-size:13px;font-weight:600;cursor:pointer}
+.advisor-link:hover{background:rgba(255,255,255,.6);color:#0e3f27}
+.advisor-link .icon{width:16px;height:16px}
+.register-bar[hidden],.register-bar[hidden][class]{display:none!important}
+.pin-input{display:block;width:100%;max-width:220px;margin:6px auto 4px;text-align:center;font-size:28px;letter-spacing:.6em;padding-left:.6em}
+#pinDialog p{text-align:center}
+#pinError{min-height:18px;margin:0 0 8px}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr 56px;gap:8px}
+.contact-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px}
+.more-btn{font-size:22px;line-height:1;padding:0}
+.record-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+.record-actions[hidden]{display:none}
+.record-actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+@media (max-width:640px){.send-btns{grid-template-columns:1fr}.wiz li span{font-size:12px}}
+.consent[hidden],.submit[hidden]{display:none!important}
+@media (max-width:640px){.seg label{min-width:0}.seg span{padding:0 8px;font-size:14.5px;white-space:nowrap}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1342,14 +1407,20 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 </div><!-- /#homeView -->
 
 <section class="registration-view" id="registrationView" hidden>
+  <div class="aurora-bg reg-aurora" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head"><div class="kicker">Inscription TPE · BADR</div><h2>Votre demande de terminal de paiement</h2><p>Complétez les informations de votre commerce. Un conseiller pourra vous recontacter pour étudier votre demande.</p></div>
 
     <div class="panel">
       <h2>Demander à être recontacté</h2>
-      <p class="sub">Les champs marqués <span class="req">*</span> sont obligatoires.</p>
+      <p class="sub">3 étapes, environ 1 minute. Les champs marqués <span class="req">*</span> sont obligatoires.</p>
+      <div class="wiz" aria-label="Étapes de la demande">
+        <div class="wiz-bar" id="wizBar" aria-hidden="true"><i></i></div>
+        <ol id="wizSteps"><li class="is-on" aria-current="step"><b>1</b><span>Commerce</span></li><li><b>2</b><span>Contact</span></li><li><b>3</b><span>Adresse</span></li></ol>
+      </div>
       <form id="leadForm" novalidate>
         <div class="fields" id="leadFields"></div>
+        <div class="wiz-nav"><button type="button" class="btn btn--neutral" id="wizBack" hidden>Retour</button><button type="button" class="btn" id="wizNext">Suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         <label class="consent" id="consentLabel"><input type="checkbox" id="consent" name="consent"><span>J’accepte que les informations saisies soient utilisées pour traiter ma demande et être recontacté au sujet du TPE. Je confirme être autorisé(e) à transmettre les coordonnées de ce commerce.</span></label>
         <div id="message" class="message" role="alert" aria-live="assertive"></div>
         <button id="submitBtn" class="submit" type="button">
@@ -1379,6 +1450,8 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
                 <div class="receipt-line"><span>Wilaya</span><strong data-receipt="wilaya">—</strong></div>
                 <div class="receipt-line"><span>Commune</span><strong data-receipt="commune">—</strong></div>
                 <div class="receipt-line"><span>Activité</span><strong data-receipt="activity">—</strong></div>
+                <div class="receipt-line"><span>Compte BADR</span><strong data-receipt="account">—</strong></div>
+                <div class="receipt-line"><span>Rappel</span><strong data-receipt="callback">—</strong></div>
                 <div class="receipt-rule"></div>
                 <div class="receipt-line receipt-line--total"><span>Nombre de TPE</span><strong data-receipt="quantity">—</strong></div>
                 <div class="receipt-rule"></div>
@@ -1388,7 +1461,20 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
             </div>
           </div>
           <div class="receipt-actions" id="receiptActions" hidden>
-            <button type="button" class="btn" id="newRequestBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle demande</button>
+            <div class="send-box">
+              <h3>Envoyez votre demande à BADR</h3>
+              <p>Votre demande est prête : choisissez comment l’envoyer, le message est déjà rempli.</p>
+              <div class="send-btns">
+                <a class="btn btn--wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Envoyer par WhatsApp</a>
+                <a class="btn" id="sendMail" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Envoyer par e-mail</a>
+              </div>
+            </div>
+            <ol class="next-steps" aria-label="Et maintenant ?">
+              <li class="is-done" id="nsSaved"><b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></b><span>Demande enregistrée</span></li>
+              <li id="nsSent"><b>2</b><span>Envoyée à BADR</span></li>
+              <li id="nsCall"><b>3</b><span>Un conseiller vous rappelle</span></li>
+            </ol>
+            <button type="button" class="btn btn--neutral" id="newRequestBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle demande</button>
           </div>
         </div>
 
@@ -1396,9 +1482,10 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
         <p class="fine">Gratuit selon les conditions de banque BADR : location du TPE, paiements par carte sur TPE et paiement par internet.</p>
       </form>
     </div>
+    <div class="advisor-row"><button type="button" class="advisor-link" id="advisorLink"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Espace conseiller</span></button></div>
   </div>
 
-  <div class="register-bar" role="group" aria-label="Gestion des demandes">
+  <div class="register-bar" role="group" aria-label="Gestion des demandes" hidden>
     <div class="wrap"><div class="register-inner">
       <button type="button" class="btn btn--soft" id="toggleRegister" aria-expanded="false" aria-controls="localRegister"><span id="toggleRegisterLabel">Registre</span></button>
       <button type="button" class="btn" id="openExport">Exporter</button>
@@ -1429,6 +1516,19 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   </div>
 </dialog>
 
+<dialog class="modal" id="pinDialog" aria-labelledby="pinTitle">
+  <div class="modal-body">
+    <button type="button" class="modal-close" data-close aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h3 id="pinTitle">Espace conseiller</h3>
+    <p>Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.</p>
+    <input class="control pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code conseiller" aria-describedby="pinError">
+    <p class="field-error" id="pinError" role="alert"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn--neutral" data-close>Annuler</button>
+      <button type="button" class="btn" id="pinOk">Valider</button>
+    </div>
+  </div>
+</dialog>
 <dialog class="modal" id="exportDialog" aria-labelledby="exportTitle">
   <div class="modal-body">
     <button type="button" class="modal-close" data-close aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
@@ -1438,7 +1538,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
       <button type="button" class="btn" data-export="txt">TXT</button>
       <button type="button" class="btn" data-export="csv">CSV</button>
       <button type="button" class="btn btn--ghost span-2" data-export="copy">Copier (pour Excel ou e-mail)</button>
-      <button type="button" class="btn btn--danger span-2" data-close>Annuler</button>
+      <button type="button" class="btn btn--neutral span-2" data-close>Annuler</button>
     </div>
     <p class="modal-status" id="exportStatus" role="status" aria-live="polite"></p>
   </div>
@@ -1470,7 +1570,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v35</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v36</span></span>
     </div>
   </div>
 </footer>
@@ -1481,6 +1581,12 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 /* =========================================================
    Configuration
    ========================================================= */
+/* ---- À CONFIGURER ------------------------------------------------------
+   Destinataires des demandes (laisser vide tant qu'ils ne sont pas connus :
+   WhatsApp laissera alors choisir le contact, l'e-mail s'ouvrira sans destinataire). */
+const CONTACT = { whatsapp: '', email: '' };   // ex. whatsapp: '+213555123456', email: 'tpe@badr.dz'
+const ADVISOR_PIN = '2026';                       // code de l'Espace conseiller (à changer)
+/* ------------------------------------------------------------------------ */
 const REQUIRE_FIELDS = true;                                   // false = allow empty test records
 const STORAGE_KEY = 'badr_tpe_local_customers_v1';            // unchanged: existing data stays readable
 const DB_NAME = 'badr_tpe_agent_register', DB_VERSION = 1, DB_STORE = 'customers';
@@ -1493,11 +1599,11 @@ const COMMUNE_URLS = [
   'https://unpkg.com/geoalgeria@2.7.0/data/ecommerce/communes.json'
 ];
 const COMMUNE_TIMEOUT_MS = 12000;
-const QTY_MIN = 1, QTY_MAX = 20, DEFAULT_WILAYA = '09';
+const QTY_MIN = 1, QTY_MAX = 20, DEFAULT_WILAYA = '';
 const DELETE_HOLD_MS = 2000, FEED_MS = 1750, FEED_STEPS = 10;
 const WILAYAS = [['01','Adrar'],['02','Chlef'],['03','Laghouat'],['04','Oum El Bouaghi'],['05','Batna'],['06','Béjaïa'],['07','Biskra'],['08','Béchar'],['09','Blida'],['10','Bouïra'],['11','Tamanrasset'],['12','Tébessa'],['13','Tlemcen'],['14','Tiaret'],['15','Tizi Ouzou'],['16','Alger'],['17','Djelfa'],['18','Jijel'],['19','Sétif'],['20','Saïda'],['21','Skikda'],['22','Sidi Bel Abbès'],['23','Annaba'],['24','Guelma'],['25','Constantine'],['26','Médéa'],['27','Mostaganem'],['28',"M'Sila"],['29','Mascara'],['30','Ouargla'],['31','Oran'],['32','El Bayadh'],['33','Illizi'],['34','Bordj Bou Arréridj'],['35','Boumerdès'],['36','El Tarf'],['37','Tindouf'],['38','Tissemsilt'],['39','El Oued'],['40','Khenchela'],['41','Souk Ahras'],['42','Tipaza'],['43','Mila'],['44','Aïn Defla'],['45','Naâma'],['46','Aïn Témouchent'],['47','Ghardaïa'],['48','Relizane'],['49','Timimoun'],['50','Bordj Badji Mokhtar'],['51','Ouled Djellal'],['52','Béni Abbès'],['53','In Salah'],['54','In Guezzam'],['55','Touggourt'],['56','Djanet'],['57',"El M'Ghair"],['58','El Meniaa'],['59','Aflou'],['60','Barika'],['61','El Kantara'],['62','Bir El Ater'],['63','El Aricha'],['64','Ksar Chellala'],['65','Aïn Oussera'],['66','Messaad'],['67','Ksar El Boukhari'],['68','Bou Saâda'],['69','El Abiodh Sidi Cheikh']];
 const ACTIVITIES = ['Alimentation / Supérette','Pharmacie','Restaurant / Café','Habillement','Électronique / Téléphonie','Services','Autre commerce'];
-const FIELD_NAMES = {business: 'Raison sociale', lastName: 'Nom', firstName: 'Prénom', phone: 'Téléphone mobile', email: 'Adresse e-mail', wilaya: 'Wilaya', commune: 'Commune', address: 'Adresse du commerce', activity: 'Secteur d’activité', consent: 'case de consentement'};
+const FIELD_NAMES = {business: 'Raison sociale', lastName: 'Nom', firstName: 'Prénom', phone: 'Téléphone mobile', email: 'Adresse e-mail', wilaya: 'Wilaya', commune: 'Commune', address: 'Adresse du commerce', activity: 'Secteur d’activité', hasAccount: 'Compte BADR', consent: 'case de consentement'};
 
 /* =========================================================
    Helpers
@@ -1806,41 +1912,54 @@ const wilayaOptions = sel => '<option value="">Choisir une wilaya…</option>' +
 const activityOptions = sel => '<option value="">Choisir…</option>' + ACTIVITIES.map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
 function fieldsHtml(p, r = {}){
   const id = n => p + n;
-  const lbl = (n, ic, text, req = true) => `<label class="field-label" for="${id(n)}">${icon(ic)}<span>${text}</span>${req ? '<span class="req" aria-hidden="true">*</span>' : ''}</label>`;
+  const lbl = (n, ic, text, req = true) => `<label class="field-label" for="${id(n)}">${icon(ic)}<span>${text}</span>${req ? '<span class="req" aria-hidden="true">*</span>' : '<span class="opt">facultatif</span>'}</label>`;
   const input = (n, attrs, val) => `<input class="control" id="${id(n)}" name="${n}" value="${esc(val)}" ${attrs}>`;
+  const seg = (n, ic, text, opts, val, req) => `<fieldset class="seg-field" id="${id(n)}" data-radio="${n}"><legend class="field-label">${icon(ic)}<span>${text}</span>${req ? '<span class="req" aria-hidden="true">*</span>' : ''}</legend><div class="seg">${opts.map(o => `<label><input type="radio" name="${n}" value="${esc(o)}"${o === val ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
   const qty = clampQty(r.quantity || 1);
   const lastName = r.lastName !== undefined ? r.lastName : (!r.firstName ? r.contact : '');
   return `
-  <div class="full">${lbl('business', 'shop', 'Raison sociale')}${input('business', 'maxlength="120" placeholder="Nom du commerce…" autocomplete="organization"', r.business)}</div>
-  <div>${lbl('lastName', 'user', 'Nom')}${input('lastName', 'maxlength="60" placeholder="Nom de famille…" autocomplete="family-name"', lastName)}</div>
-  <div>${lbl('firstName', 'user', 'Prénom')}${input('firstName', 'maxlength="60" placeholder="Prénom…" autocomplete="given-name"', r.firstName)}</div>
-  <div>${lbl('phone', 'phone', 'Téléphone mobile')}<div class="phone-input"><span class="phone-prefix" aria-hidden="true">🇩🇿 <b>+213</b></span>${input('phone', `type="tel" inputmode="numeric" maxlength="10" placeholder="5XXXXXXXX" autocomplete="tel-national" aria-describedby="${id('phoneHint')}"`, normalizePhone(r.phone))}</div><span class="visually-hidden" id="${id('phoneHint')}">9 chiffres après +213, commençant par 5, 6 ou 7</span></div>
-  <div>${lbl('email', 'mail', 'Adresse e-mail', false)}${input('email', 'type="email" maxlength="160" placeholder="exemple@domaine.com" autocomplete="email" spellcheck="false"', r.email)}</div>
-  <div class="full pair">
-    <div>${lbl('wilaya', 'pin', 'Wilaya')}<select class="control" id="${id('wilaya')}" name="wilaya" data-combo="search" data-search-placeholder="Rechercher une wilaya ou un code…">${wilayaOptions(r.wilayaCode ? padCode(r.wilayaCode) : DEFAULT_WILAYA)}</select></div>
-    <div>${lbl('commune', 'city', 'Commune')}<select class="control" id="${id('commune')}" name="commune" data-combo="search" data-search-placeholder="Rechercher une commune…" data-selected="${esc(r.commune)}"><option value="">Choisir d’abord une wilaya…</option></select></div>
+  <div class="step-group" data-step="1">
+    <div class="fcell full">${lbl('business', 'shop', 'Raison sociale')}${input('business', 'maxlength="120" placeholder="Nom du commerce…" autocomplete="organization"', r.business)}</div>
+    <div class="fcell">${lbl('activity', 'chart', 'Secteur d’activité')}<select class="control" id="${id('activity')}" name="activity" data-combo="plain">${activityOptions(r.activity || '')}</select></div>
+    <div class="fcell">${lbl('quantity', 'terminal', 'Nombre de TPE')}<div class="stepper">
+      <button type="button" data-step="-1" aria-label="Diminuer le nombre de TPE"${qty <= QTY_MIN ? ' disabled' : ''}>−</button>
+      <input id="${id('quantity')}" name="quantity" type="number" min="${QTY_MIN}" max="${QTY_MAX}" step="1" value="${qty}" inputmode="numeric">
+      <button type="button" data-step="1" aria-label="Augmenter le nombre de TPE"${qty >= QTY_MAX ? ' disabled' : ''}>+</button>
+    </div></div>
+    <div class="fcell full">${seg('hasAccount', 'bank', 'Avez-vous un compte BADR ?', ['Oui', 'Non'], r.hasAccount, true)}</div>
+    <div class="fcell full">${lbl('rc', 'note', 'N° du registre de commerce', false)}${input('rc', 'maxlength="40" placeholder="Ex. 09/00-1234567 A 22" autocomplete="off" spellcheck="false"', r.rc)}</div>
   </div>
-  <div class="full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}</div>
-  <div>${lbl('activity', 'chart', 'Secteur d’activité')}<select class="control" id="${id('activity')}" name="activity" data-combo="plain">${activityOptions(r.activity || '')}</select></div>
-  <div>${lbl('quantity', 'terminal', 'Nombre de TPE')}<div class="stepper">
-    <button type="button" data-step="1" aria-label="Augmenter le nombre de TPE"${qty >= QTY_MAX ? ' disabled' : ''}>+</button>
-    <input id="${id('quantity')}" name="quantity" type="number" min="${QTY_MIN}" max="${QTY_MAX}" step="1" value="${qty}" inputmode="numeric">
-    <button type="button" data-step="-1" aria-label="Diminuer le nombre de TPE"${qty <= QTY_MIN ? ' disabled' : ''}>−</button>
-  </div></div>`;
+  <div class="step-group" data-step="2">
+    <div class="fcell">${lbl('lastName', 'user', 'Nom')}${input('lastName', 'maxlength="60" placeholder="Nom de famille…" autocomplete="family-name"', lastName)}</div>
+    <div class="fcell">${lbl('firstName', 'user', 'Prénom')}${input('firstName', 'maxlength="60" placeholder="Prénom…" autocomplete="given-name"', r.firstName)}</div>
+    <div class="fcell">${lbl('phone', 'phone', 'Téléphone mobile')}<div class="phone-input"><span class="phone-prefix" aria-hidden="true">🇩🇿 <b>+213</b></span>${input('phone', `type="tel" inputmode="numeric" maxlength="10" placeholder="5XXXXXXXX" autocomplete="tel-national" aria-describedby="${id('phoneHint')}"`, normalizePhone(r.phone))}</div><span class="visually-hidden" id="${id('phoneHint')}">9 chiffres après +213, commençant par 5, 6 ou 7.</span></div>
+    <div class="fcell">${lbl('email', 'mail', 'Adresse e-mail', false)}${input('email', 'type="email" maxlength="160" placeholder="exemple@domaine.com" autocomplete="email" spellcheck="false"', r.email)}</div>
+    <div class="fcell full">${seg('callback', 'calendar', 'Quand préférez-vous être rappelé ?', ['Matin', 'Après-midi', 'Indifférent'], r.callback || 'Indifférent', false)}</div>
+  </div>
+  <div class="step-group" data-step="3">
+    <div class="fcell full pair">
+      <div class="fcell">${lbl('wilaya', 'pin', 'Wilaya')}<select class="control" id="${id('wilaya')}" name="wilaya" data-combo="search" data-search-placeholder="Rechercher une wilaya ou un code…">${wilayaOptions(r.wilayaCode ? padCode(r.wilayaCode) : DEFAULT_WILAYA)}</select></div>
+      <div class="fcell">${lbl('commune', 'city', 'Commune')}<select class="control" id="${id('commune')}" name="commune" data-combo="search" data-search-placeholder="Rechercher une commune…" data-selected="${esc(r.commune)}"><option value="">Choisir d’abord une wilaya…</option></select></div>
+    </div>
+    <div class="fcell full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}</div>
+    <div class="fcell full">${lbl('agency', 'bank', 'Agence BADR la plus proche', false)}${input('agency', 'maxlength="120" placeholder="Ex. Agence de Boufarik" autocomplete="off"', r.agency)}</div>
+  </div>`;
 }
 function readForm(f){
   const g = n => (f.elements[n] ? str(f.elements[n].value).trim() : '');
+  const radio = n => { const c = f.querySelector(`input[name="${n}"]:checked`); return c ? c.value : ''; };
   const firstName = g('firstName'), lastName = g('lastName'), digits = normalizePhone(g('phone')), code = g('wilaya');
   return {
     business: g('business'), lastName, firstName, contact: [firstName, lastName].filter(Boolean).join(' '),
     phone: digits ? '+213' + digits : '', email: g('email'),
     wilaya: wilayaName(code), wilayaCode: code, commune: g('commune'),
-    address: g('address'), activity: g('activity'), quantity: String(clampQty(g('quantity')))
+    address: g('address'), activity: g('activity'), quantity: String(clampQty(g('quantity'))),
+    hasAccount: radio('hasAccount'), rc: g('rc'), callback: radio('callback'), agency: g('agency')
   };
 }
 
 const form = $('#leadForm'), submitBtn = $('#submitBtn'), message = $('#message');
-$('#leadFields').innerHTML = fieldsHtml('', {wilayaCode: DEFAULT_WILAYA});
+$('#leadFields').innerHTML = fieldsHtml('', {});
 
 /* Quantity steppers */
 function syncStepper(input){
@@ -2063,7 +2182,7 @@ loadCommunes();
    Validation
    ========================================================= */
 const FIELD_HINTS = {phone: '9 chiffres après +213, commençant par 5, 6 ou 7.', email: 'Adresse e-mail invalide (ex. nom@domaine.com).', consent: 'Cochez la case pour continuer.'};
-function errorSlot(el){ return el.id === 'consent' ? $('#consentLabel') : (el.closest('.fields > div:not(.pair), .pair > div') || el.parentElement); }
+function errorSlot(el){ return el.id === 'consent' ? $('#consentLabel') : (el.closest('.fcell:not(.pair)') || el.parentElement); }
 function clearInvalid(el){
   el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid');
   const err = document.getElementById(el.id + '-error'); if (err) err.remove();
@@ -2080,11 +2199,13 @@ function markInvalid(el, text){
 function validate(f, withConsent){
   $$('.is-invalid', f).forEach(clearInvalid);
   if (f === form) clearInvalid($('#consent'));
-  const bad = [], el = n => f.elements[n], val = n => (el(n) ? str(el(n).value).trim() : '');
-  const flag = (n, text) => { const x = el(n); if (x && !x.classList.contains('is-invalid')) { markInvalid(x, text || 'Champ obligatoire.'); bad.push(x); } };
+  const hiddenStep = x => !!(x && x.closest && x.closest('.step-group[hidden]'));
+  const el = n => (n === 'hasAccount' ? f.querySelector('[data-radio="hasAccount"]') : f.elements[n]);
+  const bad = [], val = n => (n === 'hasAccount' ? (f.querySelector('input[name="hasAccount"]:checked') || {}).value || '' : (el(n) ? str(el(n).value).trim() : ''));
+  const flag = (n, text) => { const x = el(n); if (x && !hiddenStep(x) && !x.classList.contains('is-invalid')) { markInvalid(x, text || 'Champ obligatoire.'); x.name = x.name || n; bad.push(x); } };
   if (REQUIRE_FIELDS) {
-    ['business', 'lastName', 'firstName', 'phone', 'wilaya', 'address', 'activity'].forEach(n => { if (!val(n)) flag(n); });
-    if (!val('commune') && !el('commune').disabled) flag('commune');   // never block on a list that can't open
+    ['business', 'activity', 'hasAccount', 'lastName', 'firstName', 'phone', 'wilaya', 'address'].forEach(n => { if (!val(n)) flag(n, n === 'hasAccount' ? 'Choisissez Oui ou Non.' : ''); });
+    if (!val('commune') && el('commune') && !el('commune').disabled) flag('commune');   // never block on a list that can't open
   }
   if (val('phone') && !/^[5-7]\d{8}$/.test(normalizePhone(val('phone')))) flag('phone', FIELD_HINTS.phone);
   if (val('email') && !el('email').checkValidity()) flag('email', FIELD_HINTS.email);
@@ -2094,15 +2215,36 @@ function validate(f, withConsent){
     if (REQUIRE_FIELDS && !consent.checked) { markInvalid(consent, FIELD_HINTS.consent); bad.push(consent); }
   }
   if (bad.length) {
-    const combo = bad[0].closest('.combo'), target = combo ? $('.combo-trigger', combo) : bad[0];
+    const combo = bad[0].closest('.combo'), target = combo ? $('.combo-trigger', combo) : (bad[0].matches('fieldset') ? $('input', bad[0]) : bad[0]);
     target.focus({preventScroll: true}); target.scrollIntoView({behavior: smooth(), block: 'center'});
   }
-  return bad.map(x => FIELD_NAMES[x.name] || x.name);
+  return bad.map(x => FIELD_NAMES[x.name || x.dataset.radio] || x.name);
 }
 function invalidMessage(names){
   return 'À compléter ou corriger : ' + names.join(', ') + '.';
 }
 function setMessage(text, kind){ message.className = 'message' + (kind ? ' is-' + kind : ''); message.textContent = text || ''; }
+// Live validation: a field is checked when the user leaves it (after having typed in it).
+const REQ_TEXT = ['business', 'lastName', 'firstName', 'phone', 'address'];
+function checkField(x){
+  if (!x || !x.name) return;
+  clearInvalid(x);
+  const v = str(x.value).trim();
+  if (REQUIRE_FIELDS && REQ_TEXT.includes(x.name) && !v) markInvalid(x, 'Champ obligatoire.');
+  else if (x.name === 'phone' && v && !/^[5-7]\d{8}$/.test(normalizePhone(v))) markInvalid(x, FIELD_HINTS.phone);
+  else if (x.name === 'email' && v && !x.checkValidity()) markInvalid(x, FIELD_HINTS.email);
+}
+document.addEventListener('focusout', e => {
+  const x = e.target, next = e.relatedTarget;
+  if (!(x.matches && x.matches('form input.control') && x.dataset.touched)) return;
+  if (next && next.closest && next.closest('button, a, .combo-trigger')) return;   // a button press validates itself; no layout jump under the pointer
+  checkField(x);
+});
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('form input.control')) e.target.dataset.touched = '1'; });
+document.addEventListener('change', e => {
+  const fs = e.target.closest && e.target.closest('fieldset.seg-field');
+  if (fs && fs.classList.contains('is-invalid')) clearInvalid(fs);
+});
 form.addEventListener('input', e => {
   if (e.target.classList.contains('is-invalid')) clearInvalid(e.target);
   if (e.target.id === 'consent') { $('#consentLabel').classList.remove('is-invalid'); clearInvalid(e.target); }
@@ -2224,9 +2366,25 @@ function feedPaper(){
   ];
   return new Promise(done => { const a = feedAnims[1]; a.onfinish = a.oncancel = () => { stopFeed(); done(); }; });
 }
+function requestText(r){
+  const L = (k, v) => (v ? k + ' : ' + v : '');
+  return ['Demande de TPE BADR — Réf. ' + r.id, '',
+    L('Commerce', r.business), L('Secteur', r.activity), L('Nombre de TPE', r.quantity), L('Compte BADR', r.hasAccount), L('Registre de commerce', r.rc), '',
+    L('Responsable', r.contact), L('Téléphone', formatPhone(r.phone)), L('E-mail', r.email), L('Rappel souhaité', r.callback), '',
+    L('Wilaya', r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : ''), L('Commune', r.commune), L('Adresse', r.address), L('Agence BADR', r.agency), '',
+    'Envoyé depuis le site BADR · TPE le ' + r.createdAt].filter((x, i, a) => x || (a[i - 1] && a[i - 1] !== '')).join('\n').trim();
+}
+function prepareSend(r){
+  const text = requestText(r), wa = str(CONTACT.whatsapp).replace(/\D/g, '');
+  $('#sendWa').href = 'https://wa.me/' + (wa ? wa : '') + '?text=' + encodeURIComponent(text);
+  $('#sendMail').href = 'mailto:' + encodeURIComponent(str(CONTACT.email)).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Demande de TPE BADR — ' + (r.business || r.id) + ' (' + r.id + ')') + '&body=' + encodeURIComponent(text);
+  $('#nsSent').classList.remove('is-done'); $('#nsCall span').textContent = 'Un conseiller vous rappelle' + (r.callback && r.callback !== 'Indifférent' ? ' (' + r.callback.toLowerCase() + ')' : '');
+}
+['sendWa', 'sendMail'].forEach(idx => $('#' + idx).addEventListener('click', () => { $('#nsSent').classList.add('is-done'); }));
 async function printReceipt(r){
   const run = ++printRun; receiptShown = true;
-  const vals = {id: r.id, date: r.createdAt, business: r.business, contact: r.contact, phone: formatPhone(r.phone), wilaya: r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : '', commune: r.commune, activity: r.activity, quantity: r.quantity + ' TPE'};
+  const vals = {id: r.id, date: r.createdAt, business: r.business, contact: r.contact, phone: formatPhone(r.phone), wilaya: r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : '', commune: r.commune, activity: r.activity, quantity: r.quantity + ' TPE', account: r.hasAccount, callback: r.callback};
+  prepareSend(r);
   $$('[data-receipt]', receipt).forEach(el => { el.textContent = vals[el.dataset.receipt] || '—'; });
   $('#receiptQr').innerHTML = QR.svg(r.id, 'QR code de la référence ' + r.id);
   submitBtn.classList.add('is-printer'); submitBtn.classList.remove('is-complete'); submitBtn.disabled = true;
@@ -2241,10 +2399,16 @@ async function printReceipt(r){
 }
 function resetLeadForm(){
   form.reset();
+  $$('input.control', form).forEach(x => { delete x.dataset.touched; });
   $$('.stepper input', form).forEach(syncStepper);
   form.elements.wilaya.value = DEFAULT_WILAYA;
   $$('select[data-combo]', form).forEach(syncCombo);
   fillCommunes(form.elements.commune, DEFAULT_WILAYA);
+}
+function newRequest(){
+  resetPrinter(); setMessage(''); showStep(1, false);
+  $('.panel').scrollIntoView({behavior: smooth(), block: 'start'});
+  setTimeout(() => $('#business').focus({preventScroll: true}), reduceMotion() ? 0 : 400);
 }
 async function submitLead(){
   if (saving || submitBtn.disabled) return;
@@ -2256,7 +2420,7 @@ async function submitLead(){
   printerStatus('Enregistrement de la demande…');
   const data = readForm(form), now = nowFr();
   const id = 'BDR-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
-  const rec = Object.assign({}, data, {consent: $('#consent').checked, source: 'Landing page Blida', id, createdAt: now, updatedAt: now, history: [{date: now, action: 'Création', after: Object.assign({}, data)}]});
+  const rec = Object.assign({}, data, {consent: $('#consent').checked, source: 'Site BADR TPE', id, createdAt: now, updatedAt: now, history: [{date: now, action: 'Création', after: Object.assign({}, data)}]});
   try {
     await storageReady();
     await Promise.all([saveRecords(records.concat(rec)), wait(reduceMotion() ? 0 : 650)]);
@@ -2268,13 +2432,35 @@ async function submitLead(){
     setMessage('Enregistrement impossible : ' + storageErrorText(err), 'error'); console.error('BADR TPE save:', err);
   } finally { saving = false; }
 }
+/* 3-step wizard (main form only) */
+const wizSteps = $$('#wizSteps li'), wizBack = $('#wizBack'), wizNext = $('#wizNext');
+let wizStep = 1;
+function showStep(n, focus){
+  wizStep = n;
+  $$('#leadFields > .step-group').forEach(g => { g.hidden = +g.dataset.step !== n; });
+  wizSteps.forEach((li, i) => { li.classList.toggle('is-on', i + 1 === n); li.classList.toggle('is-done', i + 1 < n); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  $('#wizBar').style.setProperty('--p', ((n - 1) / 2));
+  wizBack.hidden = n === 1; wizNext.hidden = n === 3;
+  $('#consentLabel').hidden = n !== 3; submitBtn.hidden = n !== 3;
+  setMessage('');
+  if (focus) {
+    const top = $('.panel').getBoundingClientRect().top - headerHeight() - 12;
+    if (top < 0) scrollBy({top, behavior: smooth()});
+    const first = $(`#leadFields > .step-group[data-step="${n}"] input.control, #leadFields > .step-group[data-step="${n}"] .combo-trigger`);
+    if (first) setTimeout(() => first.focus({preventScroll: true}), reduceMotion() ? 0 : 250);
+  }
+}
+function wizGo(n){
+  if (n > wizStep) { const invalid = validate(form, false); if (invalid.length) { setMessage(invalidMessage(invalid), 'error'); return; } }
+  showStep(Math.max(1, Math.min(3, n)), true);
+}
+wizNext.addEventListener('click', () => wizGo(wizStep + 1));
+wizBack.addEventListener('click', () => wizGo(wizStep - 1));
+wizSteps.forEach((li, i) => li.addEventListener('click', () => { if (i + 1 < wizStep) wizGo(i + 1); }));
+showStep(1, false);
 submitBtn.addEventListener('click', submitLead);
-onEnter(form, submitLead);
-$('#newRequestBtn').addEventListener('click', () => {
-  resetPrinter(); setMessage('');
-  $('.panel').scrollIntoView({behavior: smooth(), block: 'start'});
-  setTimeout(() => $('#business').focus({preventScroll: true}), reduceMotion() ? 0 : 400);
-});
+onEnter(form, () => (wizStep < 3 ? wizGo(wizStep + 1) : submitLead()));
+$('#newRequestBtn').addEventListener('click', newRequest);
 
 /* =========================================================
    Register (customer cards, inline editing)
@@ -2292,20 +2478,17 @@ function cardHtml(r){
     return `<article class="ccard is-editing" data-id="${esc(r.id)}">${cardHead(r)}
       <form class="inline-edit" data-edit-form="${esc(r.id)}" novalidate><div class="fields">${fieldsHtml('edit_', r)}</div>
       <p class="message is-error edit-error" role="alert" hidden></p>
-      <div class="edit-actions"><button type="button" class="btn btn--danger" data-cancel>Annuler</button><button type="button" class="btn" data-save>Enregistrer</button></div></form></article>`;
+      <div class="edit-actions"><button type="button" class="btn btn--neutral" data-cancel>Annuler</button><button type="button" class="btn" data-save>Enregistrer</button></div></form></article>`;
   }
   const d = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
-  const contact = tel
-    ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a><a class="btn" href="sms:${esc(tel)}" aria-label="Envoyer un message à ${who}">${icon('message')}<span>Message</span></a>`
-    : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button><button type="button" class="btn" disabled>${icon('message')}<span>Message</span></button>`;
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
-    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}</dl>
-    <div class="contact-actions">${contact}</div>
-    <div class="record-actions">
-      <button type="button" class="btn btn--yellow" data-act="txt">TXT</button>
-      <button type="button" class="btn btn--yellow" data-act="csv">CSV</button>
-      <button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>Modifier</button>
+    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}${d('Compte BADR', r.hasAccount)}${d('Agence', r.agency)}${d('Registre de commerce', r.rc)}</dl>
+    <div class="contact-actions">${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}<button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>Modifier</button><button type="button" class="btn btn--neutral more-btn" data-more aria-expanded="false" aria-label="Plus d’actions pour ${who}">⋯</button></div>
+    <div class="record-actions" hidden>
+      ${tel ? `<a class="btn" href="sms:${esc(tel)}">${icon('message')}<span>Message</span></a>` : ''}
+      <button type="button" class="btn btn--neutral" data-act="txt">TXT</button>
+      <button type="button" class="btn btn--neutral" data-act="csv">CSV</button>
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
     </div></article>`;
 }
@@ -2365,6 +2548,7 @@ recordsBody.addEventListener('click', e => {
   const card = btn.closest('.ccard'), id = card && card.dataset.id, r = records.find(x => x.id === id);
   if (btn.matches('[data-cancel]')) { btn.disabled = true; closeEditor(btn.closest('form'), id); return; }
   if (btn.matches('[data-save]')) { saveEdit(btn.closest('form')); return; }
+  if (btn.matches('[data-more]')) { const row = $('.record-actions', card), open = row.hidden; row.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '×' : '⋯'; return; }
   if (!r) return;
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
   else if (btn.dataset.act === 'csv') download('BADR_TPE_' + r.id + '.csv', toCsv([r]), 'text/csv');
@@ -2378,7 +2562,7 @@ recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is
 /* =========================================================
    Export (TXT / CSV, download or copy)
    ========================================================= */
-const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
+const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence BADR', 'agency'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
 // Quote cells and neutralise spreadsheet formulas (CSV injection) without touching phone numbers.
 function csvCell(v){ let s = str(v); if (/^[=@\t\r]/.test(s) || /^[+-](?!\d+$)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 function toCsv(list){
@@ -2421,6 +2605,29 @@ function closeModal(d){
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('dialog.modal.is-fallback[open]').forEach(closeModal); });
 $$('dialog.modal').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeModal(d); }));
+
+/* Espace conseiller: register + export are hidden behind a 4-digit code */
+const advisorLink = $('#advisorLink'), registerBar = $('.register-bar'), pinDialog = $('#pinDialog'), pinInput = $('#pinInput');
+let advisor = false;
+function setAdvisor(on){
+  advisor = on; registerBar.hidden = !on;
+  if (!on) { registerPanel.hidden = true; toggleRegister.setAttribute('aria-expanded', 'false'); $('#toggleRegisterLabel').textContent = 'Registre'; }
+  $('span', advisorLink).textContent = on ? 'Quitter l’espace conseiller' : 'Espace conseiller';
+  try { if (on) sessionStorage.setItem('badr_tpe_advisor', '1'); else sessionStorage.removeItem('badr_tpe_advisor'); } catch (_) {}
+}
+advisorLink.addEventListener('click', () => {
+  if (advisor) { setAdvisor(false); return; }
+  pinInput.value = ''; $('#pinError').textContent = ''; openModal(pinDialog);
+  setTimeout(() => pinInput.focus(), 50);
+});
+function checkPin(){
+  if (pinInput.value === ADVISOR_PIN) { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); }
+  else { $('#pinError').textContent = 'Code incorrect.'; pinInput.select(); }
+}
+$('#pinOk').addEventListener('click', checkPin);
+pinInput.addEventListener('input', () => { pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4); $('#pinError').textContent = ''; if (pinInput.value.length === 4) checkPin(); });
+pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkPin(); } });
+try { if (sessionStorage.getItem('badr_tpe_advisor') === '1') setAdvisor(true); } catch (_) {}
 
 const exportDialog = $('#exportDialog'), exportStatus = $('#exportStatus');
 $('#openExport').addEventListener('click', () => {
