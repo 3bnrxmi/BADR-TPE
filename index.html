@@ -940,6 +940,113 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .cib--classic .cib-name{color:#1e2a1c}
 .cib--classic .cib-num{color:#e8dba4;text-shadow:-.12cqw -.12cqw 0 rgba(255,250,215,.8),.18cqw .22cqw 0 rgba(30,60,20,.6),.3cqw .4cqw .4cqw rgba(0,30,0,.25)}
 .cib--classic .cib-dots{background-image:radial-gradient(circle,rgba(15,40,15,.8) 0 30%,transparent 38%)}
+/* v33 six TPE feature cards (Tout est gratuit style) */
+.feats{padding-top:clamp(48px,6vw,80px)}
+.tall-cards--6{grid-template-columns:repeat(3,1fr)}
+.tall.feat{min-height:420px}
+.tall.feat h3{min-height:0;margin-bottom:6px}
+.tall.feat p{min-height:0;margin-bottom:10px}
+@media (max-width:1080px){.tall-cards--6{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.tall-cards--6{grid-template-columns:1fr;gap:16px}.tall.feat{min-height:0;padding-bottom:22px}}
+.fx{max-width:330px;margin-top:auto;padding-top:10px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(6,60,30,.35))}
+.fx .ln{stroke:#fff;stroke-width:2}
+.fx text{font-family:Inter,system-ui,sans-serif}
+.fx .scr{fill:#fff}
+/* 1 nfc */
+.fx-nfc .st{text-anchor:middle;fill:var(--g);font-weight:700}.fx-nfc .st-amt{font-size:16px}.fx-nfc .st-cur{font-size:10px;font-weight:600}
+.fx-nfc .st-ok circle{fill:var(--gold)}.fx-nfc .st-ok path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fx-nfc .st-ok text{fill:var(--g);font-size:14px;font-weight:700}
+.fx-nfc .card rect:first-child{fill:rgba(255,255,255,.28);stroke:#fff;stroke-width:2}.fx-nfc .card .chip{fill:#f3d27a;stroke:none}.fx-nfc .card path{stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 4}
+.vxl.fx-nfc.is-play .st-amt,.vxl.fx-nfc.is-play .st-cur{opacity:0}
+.js-anim .fx-nfc.is-play .card{animation:fxCardIn .9s cubic-bezier(.2,.8,.2,1) both .5s}
+.js-anim .fx-nfc.is-play .w1{animation:vxDraw .35s ease-out both 1.4s}.js-anim .fx-nfc.is-play .w2{animation:vxDraw .35s ease-out both 1.6s}.js-anim .fx-nfc.is-play .w3{animation:vxDraw .35s ease-out both 1.8s}
+.js-anim .fx-nfc.is-play .st-amt,.js-anim .fx-nfc.is-play .st-cur{animation:fxShowHide 2.4s ease both}
+.js-anim .fx-nfc.is-play .st-ok{animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) both 2.3s;transform-box:fill-box;transform-origin:center}
+.js-anim .fx-nfc:not(.is-play) .card,.js-anim .fx-nfc:not(.is-play) .st-ok,.js-anim .fx-nfc:not(.is-play) .st{opacity:0}
+@keyframes fxCardIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+@keyframes fxShowHide{0%,20%{opacity:0}32%,88%{opacity:1}100%{opacity:0}}
+/* 2 timer */
+.fx-timer .ring-bg{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.55);stroke-width:2}
+.fx-timer .tick{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.fx-timer .ring{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.fx-timer .sec{text-anchor:middle;font-size:30px;font-weight:300;fill:#fff;opacity:0}
+.fx-timer .paid circle{fill:var(--gold)}.fx-timer .paid path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fx-timer .paid text{text-anchor:middle;font-size:20px;font-weight:700;fill:#fff}
+.js-anim .fx-timer:not(.is-play) .ring{stroke-dashoffset:1}.js-anim .fx-timer:not(.is-play) .paid{opacity:0}
+.js-anim .fx-timer.is-play .ring{animation:vxDraw 3s linear both .3s}
+.js-anim .fx-timer.is-play .s1{animation:fxBlip 1s ease both .3s}.js-anim .fx-timer.is-play .s2{animation:fxBlip 1s ease both 1.3s}.js-anim .fx-timer.is-play .s3{animation:fxBlip 1s ease both 2.3s}
+.js-anim .fx-timer.is-play .paid{animation:vxPop .5s cubic-bezier(.3,1.6,.5,1) both 3.3s;transform-box:fill-box;transform-origin:center}
+@keyframes fxBlip{0%{opacity:0;transform:translateY(6px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
+/* 3 total */
+.fx-total .lbl{font-size:12px;font-weight:600;fill:#5b6d64}
+.fx-total .tot{text-anchor:end;font-size:22px;font-weight:700;fill:var(--g);opacity:0}
+.fx-total .row text{font-size:12.5px;font-weight:600;fill:#fff}.fx-total .row .amt{text-anchor:end;fill:#fff}
+.fx-total.is-play .t3{opacity:1}
+.js-anim .fx-total:not(.is-play) .row{opacity:0}
+.js-anim .fx-total.is-play .t0{animation:fxBlip 1s ease both .3s}.js-anim .fx-total.is-play .t1{animation:fxBlip .9s ease both 1.2s}.js-anim .fx-total.is-play .t2{animation:fxBlip .9s ease both 2s}
+.js-anim .fx-total.is-play .t3{animation:fxPopIn .5s ease both 2.8s}
+.js-anim .fx-total.is-play .r1{animation:fxSlide .45s ease both 1.2s}.js-anim .fx-total.is-play .r2{animation:fxSlide .45s ease both 2s}.js-anim .fx-total.is-play .r3{animation:fxSlide .45s ease both 2.8s}
+@keyframes fxPopIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fxSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+/* 4 shop */
+.fx-shop .awn{stroke-width:2}
+.fx-shop .dot{fill:#fff}
+.fx-shop .tpe rect:first-child{fill:rgba(255,255,255,.3);stroke:#fff;stroke-width:2}.fx-shop .tpe .scr{stroke:none}.fx-shop .tpe path{stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.fx-shop .badge rect{fill:#fff}.fx-shop .badge circle{fill:var(--gold)}.fx-shop .badge path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fx-shop .badge text{font-size:12.5px;font-weight:700;fill:var(--g)}
+.js-anim .fx-shop:not(.is-play) .tpe,.js-anim .fx-shop:not(.is-play) .badge,.js-anim .fx-shop:not(.is-play) .dot{opacity:0}
+.js-anim .fx-shop.is-play .dot{animation:vxFade .3s ease both 1s}
+.js-anim .fx-shop.is-play .tpe{animation:fxDrop .6s cubic-bezier(.3,1.5,.5,1) both 1.3s}
+.js-anim .fx-shop.is-play .badge{animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) both 2s;transform-box:fill-box;transform-origin:center}
+@keyframes fxDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+/* 5 chat */
+.fx-chat .q{font-size:13px;font-weight:600;fill:#fff}
+.fx-chat .ans>path{fill:#fff}
+.fx-chat .typing circle{fill:var(--g);opacity:.5}
+.fx-chat .done circle{fill:var(--gold)}.fx-chat .done path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fx-chat .done text{font-size:12.5px;font-weight:700;fill:var(--g)}
+.fx-chat.is-play .typing{opacity:0}
+.js-anim .fx-chat:not(.is-play) .q,.js-anim .fx-chat:not(.is-play) .ans,.js-anim .fx-chat:not(.is-play) .done{opacity:0}
+.js-anim .fx-chat.is-play .q{animation:vxFade .4s ease both .7s}
+.js-anim .fx-chat.is-play .ans{animation:fxPopIn .45s ease both 1.2s}
+.js-anim .fx-chat.is-play .typing{animation:fxShow 1.6s step-end both 1.2s}
+.js-anim .fx-chat.is-play .typing circle{animation:fxType .5s ease-in-out 3 alternate both 1.3s}
+.js-anim .fx-chat.is-play .typing circle:nth-child(2){animation-delay:1.45s}.js-anim .fx-chat.is-play .typing circle:nth-child(3){animation-delay:1.6s}
+.js-anim .fx-chat.is-play .done{animation:fxPopIn .45s ease both 2.8s}
+@keyframes fxShow{0%{opacity:1}100%{opacity:0}}
+@keyframes fxType{from{transform:translateY(0);opacity:.35}to{transform:translateY(-5px);opacity:1}}
+/* 6 cash */
+.fx-cash .bill rect{fill:rgba(255,255,255,.35);stroke:#fff;stroke-width:1.8}.fx-cash .bill circle{fill:none;stroke:#fff;stroke-width:1.6}
+.fx-cash .lbl{font-size:12.5px;font-weight:700;fill:#fff}
+.fx-cash .gauge-bg{fill:rgba(255,255,255,.35);stroke:#fff;stroke-width:1.6}
+.fx-cash .gauge{fill:var(--gold);transform-box:fill-box;transform-origin:left center;transform:scaleX(.8)}
+.fx-cash .pct{font-size:32px;font-weight:300;fill:#fff}
+.fx-cash .lbl2{font-size:11.5px;font-weight:600;fill:#fff}
+.fx-cash.is-play .b3,.fx-cash.is-play .b2{opacity:0}
+.js-anim .fx-cash:not(.is-play) .gauge{transform:scaleX(0)}.js-anim .fx-cash:not(.is-play) .pct,.js-anim .fx-cash:not(.is-play) .lbl,.js-anim .fx-cash:not(.is-play) .lbl2{opacity:0}
+.js-anim .fx-cash.is-play .b3{animation:fxBillOut .5s ease both 1.2s}.js-anim .fx-cash.is-play .b2{animation:fxBillOut .5s ease both 1.8s}
+.js-anim .fx-cash.is-play .gauge{animation:fxGauge 1.6s cubic-bezier(.2,.8,.2,1) both 1s}
+.js-anim .fx-cash.is-play .lbl,.js-anim .fx-cash.is-play .lbl2{animation:vxFade .4s ease both .6s}
+.js-anim .fx-cash.is-play .pct{animation:fxPopIn .5s ease both 2.4s}
+@keyframes fxBillOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-20px)}}
+@keyframes fxGauge{from{transform:scaleX(0)}to{transform:scaleX(.8)}}
+.fx .bill,.fx .tpe,.fx .card,.fx .row,.fx .ans,.fx .typing circle{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+/* v33b each feature card carries its own aurora bottom */
+.feats{background:#eef8f2}
+.feats .aurora-bg{display:none}
+.tall.feat{--a1:#34c07a;--a2:#f2d56a;--a3:#5cb9c8;background:
+  linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.8) 24%,rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 60%),
+  radial-gradient(70% 55% at 18% 100%,var(--a1) 0,transparent 72%),
+  radial-gradient(60% 50% at 60% 96%,var(--a2) 0,transparent 70%),
+  radial-gradient(60% 55% at 100% 78%,var(--a3) 0,transparent 70%),
+  linear-gradient(180deg,#e9f6ee,#bfe5cf)}
+.tall.feat:nth-child(2){--a1:#2fb36f;--a2:#e9cf5f;--a3:#7cc9a0}
+.tall.feat:nth-child(3){--a1:#46c88a;--a2:#9fd8c9;--a3:#4ea9c0}
+.tall.feat:nth-child(4){--a1:#2fae68;--a2:#f0d46c;--a3:#6dc49a}
+.tall.feat:nth-child(5){--a1:#3cbf7e;--a2:#f5dc7a;--a3:#5fb3c9}
+.tall.feat:nth-child(6){--a1:#35b874;--a2:#86d1b8;--a3:#4aa6bf}
+.fx{filter:drop-shadow(0 1px 2px rgba(6,60,30,.4))}
+.fx-total .row text{font-weight:700}
+.tall.feat{padding-bottom:26px}
+.fx-chat>path.ln{fill:rgba(20,120,70,.55)}
+.fx-cash .lbl{fill:#0e5e36}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1076,35 +1183,60 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="hero4 hero4--after">
-  <div class="hero-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+<section class="section aurora feats" id="atouts" aria-label="Le TPE BADR au quotidien">
+  <div class="aurora-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-row hero-row--3">
-      <a class="hcard hcard--fade" href="#tarifs" data-reveal>
-        <h3>Paiement en ligne</h3><p>Paiement par internet : commission site marchand gratuite.</p>
-        <svg class="vxl vxl-shop" viewBox="0 0 320 150" aria-hidden="true">
-          <rect class="ln dr" x="22" y="8" width="276" height="134" rx="14" pathLength="1"/>
-          <line class="ln dr" x1="22" y1="32" x2="298" y2="32" pathLength="1"/>
-          <circle class="dot-f" cx="38" cy="20" r="3.2"/><circle class="dot-f" cx="50" cy="20" r="3.2"/><circle class="dot-f" cx="62" cy="20" r="3.2"/>
-          <rect class="ln dr" x="84" y="14" width="130" height="12" rx="6" pathLength="1"/>
-          <path class="ln dr" d="M42 48h6l5 16h16l4-11H51" pathLength="1"/><circle class="dot-f" cx="56" cy="68" r="2"/><circle class="dot-f" cx="67" cy="68" r="2"/>
-          <text class="tx tx-r" x="278" y="62">2 500 DZD</text>
-          <rect class="ln dr" x="42" y="78" width="236" height="22" rx="7" pathLength="1"/>
-          <rect class="cib-f" x="50" y="83.5" width="22" height="11" rx="2.5"/><text class="tx cib-t" x="61" y="91.6">CIB</text><text class="tx tx-s" x="80" y="93">•••• 2345</text>
-          <rect class="pay" x="42" y="110" width="236" height="24" rx="8"/>
-          <text class="tx tx-pay" x="160" y="126.5">Payer</text>
-          <g class="paid"><circle cx="105" cy="122" r="7.5"/><path d="M101.5 122l2.6 2.6 4.6-5"/><text x="118" y="126.5">Paiement accepté</text></g>
-          <path class="cursor" d="M0 0l0 15 4-4 3 7 3-1.4-3-6.6 5.6 0z"/>
-        </svg>
-      </a>
-      <a class="hcard hcard--fade" href="#confiance" data-reveal style="--d:.08s">
-        <h3>Agences BADR en Algérie</h3>
-        <div class="counter-x counter-map"><span class="counter" data-count="340" data-suffix="+">340+</span><svg class="vxl vxl-map" viewBox="-6 -8 210 206" aria-hidden="true"><path class="ln dr land" d="M61.8 21 L76.9 12.6 L95 6.3 L111 3.2 L131 3.7 L137.8 2.6 L144 0 L156.7 1.6 L164 2 L162.9 20 L160.5 30.5 L153.9 41 L168 52.5 L172.9 72 L176 96 L179.5 132 L196 143 L152.9 171 L137.8 186 L123 188.5 L113 190 L94 171.7 L37 127 L19 114 L0 103 L0 88 L48 74.5 L70.8 52.5 L66 32.5Z" pathLength="1"/><circle class="ag" cx="76.6" cy="14.7" r="2.6" style="--i:0"/><circle class="ag" cx="95" cy="10" r="2.6" style="--i:1"/><circle class="ag" cx="121.1" cy="4" r="2.6" style="--i:2"/><circle class="ag" cx="130" cy="3.7" r="2.6" style="--i:3"/><circle class="ag" cx="144" cy="7.8" r="2.6" style="--i:4"/><circle class="ag" cx="156" cy="2.6" r="2.6" style="--i:5"/><circle class="ag" cx="133.9" cy="9.5" r="2.6" style="--i:6"/><circle class="ag" cx="70" cy="23" r="2.6" style="--i:7"/><circle class="ag" cx="95" cy="18" r="2.6" style="--i:8"/><circle class="ag" cx="125.8" cy="14.7" r="2.6" style="--i:9"/><circle class="ag" cx="141" cy="16" r="2.6" style="--i:10"/><circle class="ag" cx="159.8" cy="18" r="2.6" style="--i:11"/><circle class="ag" cx="137" cy="23.6" r="2.6" style="--i:12"/><circle class="ag" cx="113.6" cy="25.5" r="2.6" style="--i:13"/><circle class="ag" cx="110" cy="34.6" r="2.6" style="--i:14"/><circle class="ag" cx="92.3" cy="36" r="2.6" style="--i:15"/><circle class="ag" cx="147.8" cy="39" r="2.6" style="--i:16"/><circle class="ag" cx="117.5" cy="48" r="2.6" style="--i:17"/><circle class="ag" cx="133" cy="54" r="2.6" style="--i:18"/><circle class="ag" cx="61.6" cy="57.5" r="2.6" style="--i:19"/><circle class="ag" cx="84.8" cy="82" r="2.6" style="--i:20"/><circle class="ag" cx="106" cy="104" r="2.6" style="--i:21"/><circle class="ag" cx="163" cy="111" r="2.6" style="--i:22"/><circle class="ag" cx="5.2" cy="99" r="2.6" style="--i:23"/><circle class="ag" cx="135" cy="150" r="2.6" style="--i:24"/><circle class="cap-ring" cx="111.6" cy="3.7" r="4"/><circle class="cap" cx="111.6" cy="3.7" r="4"/></svg></div>
-      </a>
-      <a class="hcard hcard--fade hcard--chart" href="#etapes" data-reveal style="--d:.16s">
-        <h3>Votre TPE en 3 étapes</h3><p>Une demande en ligne, puis un conseiller vous recontacte.</p>
-        <svg class="vxl vxl-steps" viewBox="0 0 320 100" aria-hidden="true"><line class="ln-bg" x1="72" y1="40" x2="138" y2="40"/><line class="ln-bg" x1="182" y1="40" x2="248" y2="40"/><line class="ln dr l1" x1="72" y1="40" x2="138" y2="40" pathLength="1"/><line class="ln dr l2" x1="182" y1="40" x2="248" y2="40" pathLength="1"/><g class="nd n1"><circle class="nd-c" cx="50" cy="40" r="22"/><use href="#i-note" x="38" y="28" width="24" height="24"/><text class="tx nd-t" x="50" y="86">Demande</text></g><g class="nd n2"><circle class="nd-c" cx="160" cy="40" r="22"/><use href="#i-call" x="148" y="28" width="24" height="24"/><text class="tx nd-t" x="160" y="86">Appel</text></g><g class="nd n3"><circle class="nd-c" cx="270" cy="40" r="22"/><use href="#i-terminal" x="258" y="28" width="24" height="24"/><text class="tx nd-t" x="270" y="86">Installation</text></g></svg>
-      </a>
+    <div class="tall-cards tall-cards--6">
+      <article class="tall feat" data-reveal style="--d:0.00s"><h3>Paiement sans contact</h3><p>Le client approche sa carte CIB, c’est payé.</p><svg class="vxl fx fx-nfc" viewBox="0 0 320 170" aria-hidden="true">
+  <rect class="ln dr" x="62" y="12" width="118" height="152" rx="16" pathLength="1"/>
+  <rect class="scr" x="76" y="26" width="90" height="52" rx="8"/>
+  <text class="st st-amt" x="121" y="52">1 250,00</text><text class="st st-cur" x="121" y="67">DZD</text>
+  <g class="st-ok"><circle cx="98" cy="52" r="8"/><path d="M94.5 52l2.6 2.6 4.6-5"/><text x="110" y="56.5">Accepté</text></g>
+  <g class="keys"><rect class="ln dr" x="80" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="80" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="80" y="134" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="134" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="134" width="20" height="13" rx="4" pathLength="1"/></g>
+  <g class="waves"><path class="ln dr w1" d="M196 70a16 16 0 0 1 0 26" pathLength="1"/><path class="ln dr w2" d="M206 62a28 28 0 0 1 0 42" pathLength="1"/><path class="ln dr w3" d="M216 54a40 40 0 0 1 0 58" pathLength="1"/></g>
+  <g class="card"><rect x="232" y="56" width="72" height="46" rx="7"/><rect class="chip" x="242" y="70" width="14" height="11" rx="2.5"/><path d="M242 92h40"/></g>
+</svg></article>
+      <article class="tall feat" data-reveal style="--d:0.06s"><h3>Encaissement en 3 secondes</h3><p>Plus rapide que de rendre la monnaie.</p><svg class="vxl fx fx-timer" viewBox="0 0 320 170" aria-hidden="true">
+  <rect class="ln dr" x="150" y="4" width="20" height="9" rx="3" pathLength="1"/><line class="ln dr" x1="160" y1="13" x2="160" y2="20" pathLength="1"/>
+  <circle class="ring-bg" cx="160" cy="86" r="62"/><line class="tick" x1="160" y1="22" x2="160" y2="32" transform="rotate(0 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(30 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(60 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="32" transform="rotate(90 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(120 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(150 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="32" transform="rotate(180 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(210 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(240 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="32" transform="rotate(270 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(300 160 86)"/><line class="tick" x1="160" y1="22" x2="160" y2="28" transform="rotate(330 160 86)"/>
+  <circle class="ring" cx="160" cy="86" r="62" pathLength="1" transform="rotate(-90 160 86)"/>
+  <text class="sec s1" x="160" y="98">1 s</text><text class="sec s2" x="160" y="98">2 s</text><text class="sec s3" x="160" y="98">3 s</text>
+  <g class="paid"><circle cx="160" cy="76" r="13"/><path d="M154 76l4.2 4.2 7.6-8.4"/><text x="160" y="112">Payé</text></g>
+</svg></article>
+      <article class="tall feat" data-reveal style="--d:0.12s"><h3>Suivi des encaissements</h3><p>Tous vos paiements, jour après jour.</p><svg class="vxl fx fx-total" viewBox="0 0 320 170" aria-hidden="true">
+  <rect class="ln dr" x="40" y="8" width="240" height="156" rx="18" pathLength="1"/>
+  <rect class="scr" x="56" y="22" width="208" height="62" rx="10"/>
+  <text class="lbl" x="72" y="42">Total du jour</text>
+  <text class="tot t0" x="248" y="72">0 DZD</text><text class="tot t1" x="248" y="72">850 DZD</text><text class="tot t2" x="248" y="72">2 050 DZD</text><text class="tot t3" x="248" y="72">4 550 DZD</text>
+  <g class="row r1"><text x="64" y="108">09:12</text><text class="amt" x="256" y="108">+850</text></g>
+  <g class="row r2"><text x="64" y="130">11:40</text><text class="amt" x="256" y="130">+1 200</text></g>
+  <g class="row r3"><text x="64" y="152">16:05</text><text class="amt" x="256" y="152">+2 500</text></g>
+</svg></article>
+      <article class="tall feat" data-reveal style="--d:0.18s"><h3>Installé chez vous</h3><p>Un conseiller BADR installe et configure votre terminal.</p><svg class="vxl fx fx-shop" viewBox="0 0 320 170" aria-hidden="true">
+  <path class="ln dr" d="M48 46V164H272V46" pathLength="1"/>
+  <path class="ln dr" d="M40 20H280L288 46H32Z" pathLength="1"/>
+  <path class="ln dr awn" d="M55 46a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0" pathLength="1"/>
+  <rect class="ln dr" x="70" y="78" width="54" height="86" rx="4" pathLength="1"/><circle class="dot" cx="114" cy="122" r="2.6"/>
+  <path class="ln dr" d="M146 126H256" pathLength="1"/>
+  <g class="tpe"><rect x="180" y="86" width="40" height="40" rx="6"/><rect class="scr" x="186" y="92" width="28" height="12" rx="2"/><path d="M188 112h6M197 112h6M206 112h6M188 119h6M197 119h6M206 119h6"/></g>
+  <g class="badge"><rect x="168" y="138" width="98" height="22" rx="11"/><circle cx="182" cy="149" r="6.5"/><path d="M179 149l2.2 2.2 3.8-4.2"/><text x="194" y="153.5">Installé</text></g>
+</svg></article>
+      <article class="tall feat" data-reveal style="--d:0.24s"><h3>Assistance BADR</h3><p>Votre agence et un conseiller vous accompagnent.</p><svg class="vxl fx fx-chat" viewBox="0 0 320 170" aria-hidden="true">
+  <path class="ln dr" d="M44 16H214a12 12 0 0 1 12 12V58a12 12 0 0 1-12 12H76L56 86V70H44a12 12 0 0 1-12-12V28A12 12 0 0 1 44 16Z" pathLength="1"/>
+  <text class="q" x="48" y="48">Mon TPE ne répond plus ?</text>
+  <g class="ans"><path d="M108 92H276a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H264v16l-20-16H108a12 12 0 0 1-12-12V104a12 12 0 0 1 12-12Z"/>
+   <g class="typing"><circle cx="176" cy="121" r="4.5"/><circle cx="192" cy="121" r="4.5"/><circle cx="208" cy="121" r="4.5"/></g>
+   <g class="done"><circle cx="124" cy="121" r="9"/><path d="M119.8 121l3 3 5.4-6"/><text x="140" y="126">Résolu par votre conseiller</text></g></g>
+</svg></article>
+      <article class="tall feat" data-reveal style="--d:0.30s"><h3>Moins d’espèces en caisse</h3><p>Moins de monnaie à rendre, moins de risques.</p><svg class="vxl fx fx-cash" viewBox="0 0 320 170" aria-hidden="true">
+  <path class="ln dr" d="M30 92H160V160H30Z" pathLength="1"/><path class="ln dr" d="M22 92H168" pathLength="1"/>
+  <g class="bill b0"><rect x="52" y="120" width="78" height="30" rx="4"/><circle cx="91" cy="135" r="7"/></g><g class="bill b1"><rect x="55" y="111" width="78" height="30" rx="4"/><circle cx="94" cy="126" r="7"/></g><g class="bill b2"><rect x="58" y="102" width="78" height="30" rx="4"/><circle cx="97" cy="117" r="7"/></g><g class="bill b3"><rect x="61" y="93" width="78" height="30" rx="4"/><circle cx="100" cy="108" r="7"/></g>
+  <text class="lbl" x="196" y="64">Paiements carte</text>
+  <rect class="gauge-bg" x="196" y="76" width="100" height="16" rx="8"/>
+  <rect class="gauge" x="196" y="76" width="100" height="16" rx="8"/>
+  <text class="pct" x="196" y="128">80 %</text>
+  <text class="lbl2" x="196" y="148">des ventes par carte</text>
+</svg></article>
     </div>
   </div>
 </section>
@@ -1379,7 +1511,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v32</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v33</span></span>
     </div>
   </div>
 </footer>
