@@ -1154,6 +1154,52 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #cfe3d7;border-radius:999px;background:#fff;color:#1b3024;font-weight:700;font-size:13.5px;cursor:pointer}
 .chip b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#eef4f0;font-size:12px}
 .chip.is-on{background:var(--green);border-color:var(--green);color:#fff}.chip.is-on b{background:rgba(255,255,255,.22);color:#fff}
+/* v43 TPE installation box + palette (#e6b800 · #065f46 · #1f2937 · #f9fafb · #92400e) */
+:root{--p-yellow:#e6b800;--p-green:#065f46;--p-green-2:#054d39;--p-ink:#1f2937;--p-paper:#f9fafb;--p-brown:#92400e;--p-brown-2:#7a350b}
+.btn,.btn--white,.btn--light,.btn--ghost,.submit:not(.is-printer),.navcta,.send-btns .btn,.wiz-nav #wizNext{background:var(--p-green)!important;color:#fff!important;border-color:transparent!important}
+.btn:hover,.submit:not(.is-printer):hover:not(:disabled),.navcta:hover{background:var(--p-green-2)!important}
+.btn--gold,.btn--yellow,.btn--soft,.register-bar .btn--yellow,.register-bar .btn--soft{background:var(--p-yellow)!important;color:var(--p-ink)!important;text-shadow:none!important;box-shadow:0 10px 22px -12px rgba(160,125,0,.6)!important}
+.btn--gold:hover,.btn--yellow:hover,.btn--soft:hover,.register-bar .btn--soft:hover{background:#d1a700!important}
+.btn--neutral,.wiz-nav #wizBack{background:var(--p-ink)!important;color:#fff!important}
+.btn--neutral:hover{background:#111827!important}
+.btn--danger,.btn--ghost-danger{background:var(--p-brown)!important;color:#fff!important}
+.btn--danger:hover,.btn--ghost-danger:hover{background:var(--p-brown-2)!important}
+.btn--outline-light{background:transparent!important;border:1px solid rgba(249,250,251,.8)!important;color:var(--p-paper)!important}
+.hold{border-color:var(--p-brown)!important;color:var(--p-brown)!important;background:var(--p-paper)!important}
+.hold .hold-fill{background:var(--p-brown)!important}
+.hold--install{border-color:var(--p-green)!important;color:var(--p-green)!important}
+.hold--install .hold-fill{background:var(--p-green)!important}
+.hold:disabled{opacity:.45;cursor:not-allowed}
+.stepper button{color:var(--p-green)!important;background:var(--p-paper)!important}
+.seg input:checked+span,.chip.is-on{background:var(--p-green)!important;border-color:var(--p-green)!important;color:#fff!important}
+.advisor-link{color:var(--p-ink)}
+.tpe-box{margin-top:12px;padding:14px;border:1px solid #dbe7df;border-radius:14px;background:var(--p-paper)}
+.tpe-box h5{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--p-ink);text-transform:uppercase}
+.tpe-box h5 .icon{width:17px;height:17px;color:var(--p-green)}
+.tpe-stats{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;align-items:stretch}
+.tpe-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;background:#fff;border:1px solid #e5ece8}
+.tpe-stat span{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5b6b63}
+.tpe-stat b{font-size:26px;font-weight:600;line-height:1;color:var(--p-ink);font-variant-numeric:tabular-nums}
+.tpe-stat:last-child b{color:var(--p-brown)}
+.stepper--sm{height:44px;width:100%}
+.stepper--sm button{flex:0 0 44px;font-size:20px}
+.stepper--sm input{font-size:20px}
+.tpe-bar{height:8px;margin:12px 2px 4px;border-radius:8px;background:#e5ece8;overflow:hidden}
+.tpe-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,var(--p-green),#0b8a5f);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s ease}
+.tpe-done{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--p-green)}
+.tpe-done .icon{width:15px;height:15px}
+.tpe-box .hold--install{height:52px;margin-top:12px;font-size:16px}
+.status--part{background:#fef3c7;color:var(--p-brown)}
+.status--part i{width:7px;height:7px;border-radius:50%;background:var(--p-brown)}
+.status--wait{background:#fdf6d8;color:#6b5400}.status--wait i{background:var(--p-yellow)}
+.status--done{background:#d9f0e6;color:var(--p-green)}
+.ccard:has(.status--done){border-top-color:var(--p-green)}
+.ccard:has(.status--wait){border-top-color:var(--p-yellow)}
+.ccard:has(.status--part){border-top-color:var(--p-brown)}
+.tpe-stats{grid-template-columns:1fr 1fr}
+.tpe-stat--edit{grid-column:1/-1;order:3}
+.tpe-stat--edit .stepper--sm{max-width:240px}
+.tpe-stat--edit .stepper--sm button{flex:0 0 56px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1603,7 +1649,6 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v42</span></span>
     </div>
   </div>
 </footer>
@@ -2026,7 +2071,7 @@ document.addEventListener('click', e => {
   syncStepper(input);
   input.dispatchEvent(new Event('input', {bubbles: true}));
 });
-document.addEventListener('change', e => { if (e.target.matches('.stepper input')) { e.target.value = clampQty(e.target.value); syncStepper(e.target); } });
+document.addEventListener('change', e => { if (e.target.matches('.stepper input:not([data-inst])')) { e.target.value = clampQty(e.target.value); syncStepper(e.target); } });
 document.addEventListener('input', e => {   // phone: digits only
   if (!e.target.matches('input[name="phone"]')) return;
   const v = e.target.value.replace(/\D/g, ''); if (v !== e.target.value) e.target.value = v;
@@ -2539,12 +2584,17 @@ const recordsBody = $('#recordsBody'), registerPanel = $('#localRegister'), togg
 let editingId = null;
 const cardById = id => $$('.ccard[data-id]', recordsBody).find(el => el.dataset.id === id);
 const isEdited = r => (r.history || []).some(h => h.action === 'Modification');
-const isInstalled = r => r.status === 'installed';
-const statusLabel = r => (isInstalled(r) ? 'TPE installé' : 'En cours');
+const ordered = r => clampQty(r.quantity || 1);
+const instCount = r => Math.max(0, Math.min(ordered(r), Number.isFinite(+r.installedCount) && r.installedCount !== '' && r.installedCount !== undefined ? +r.installedCount : (r.status === 'installed' ? ordered(r) : 0)));
+const isInstalled = r => instCount(r) >= ordered(r);
+const isPartial = r => instCount(r) > 0 && !isInstalled(r);
+const statusLabel = r => (isInstalled(r) ? 'TPE installé' : isPartial(r) ? `Partiel ${instCount(r)}/${ordered(r)}` : 'En cours');
 let regFilter = 'all';
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
-  const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>` : `<span class="status status--wait"><i></i>En cours</span>`;
+  const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
+    : isPartial(r) ? `<span class="status status--part"><i></i>Partiel · ${instCount(r)}/${ordered(r)}</span>`
+    : `<span class="status status--wait"><i></i>En cours</span>`;
   return `<div class="ccard-head"><div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
 }
 function cardHtml(r){
@@ -2567,12 +2617,25 @@ function cardHtml(r){
       ${tel ? `<a class="btn btn--neutral" href="sms:${esc(tel)}">${icon('message')}<span>SMS</span></a>` : ''}
       <button type="button" class="btn btn--neutral" data-act="txt">TXT</button>
       <button type="button" class="btn btn--neutral" data-act="csv">CSV</button>
-      ${isInstalled(r) ? `<button type="button" class="btn btn--neutral" data-act="reopen">Remettre en cours</button>` : ''}
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
     </div>
-    ${isInstalled(r)
-      ? `<div class="installed-line">${icon('check')}<span>TPE installé le ${esc(r.installedAt || '—')}</span></div>`
-      : `<button type="button" class="hold hold--install" data-install aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">${icon('terminal')}Maintenir : TPE installé</span><span class="hold-label hold-label--over" aria-hidden="true">${icon('terminal')}Maintenir : TPE installé</span></button><p class="hold-hint" id="hint-${esc(r.id)}">Maintenez 2 secondes pour confirmer l’installation.</p>`}
+    <section class="tpe-box" aria-label="Installation des TPE">
+      <h5>${icon('terminal')}Installation des TPE</h5>
+      <div class="tpe-stats">
+        <div class="tpe-stat"><span>Commandés</span><b>${ordered(r)}</b></div>
+        <div class="tpe-stat tpe-stat--edit"><span id="inst-l-${esc(r.id)}">Installés</span>
+          <div class="stepper stepper--sm">
+            <button type="button" data-inst-step="-1" aria-label="Un TPE installé de moins">−</button>
+            <input type="number" inputmode="numeric" min="0" max="${ordered(r)}" value="${instCount(r)}" data-inst data-saved="${instCount(r)}" aria-labelledby="inst-l-${esc(r.id)}">
+            <button type="button" data-inst-step="1" aria-label="Un TPE installé de plus">+</button>
+          </div></div>
+        <div class="tpe-stat"><span>Restants</span><b data-rest>${ordered(r) - instCount(r)}</b></div>
+      </div>
+      <div class="tpe-bar" aria-hidden="true"><i style="--p:${instCount(r) / ordered(r)}"></i></div>
+      ${r.installedAt && isInstalled(r) ? `<p class="tpe-done">${icon('check')}Installation terminée le ${esc(r.installedAt)}</p>` : ''}
+      <button type="button" class="hold hold--install" data-validate disabled aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">Valider</span><span class="hold-label hold-label--over" aria-hidden="true">Valider</span></button>
+      <p class="hold-hint" id="hint-${esc(r.id)}">Modifiez le nombre installé puis maintenez « Valider » 2 secondes pour enregistrer.</p>
+    </section>
   </article>`;
 }
 function renderSummary(){
@@ -2587,6 +2650,7 @@ function renderRecords(){
   recordsBody.innerHTML = list.length ? list.map(cardHtml).join('') : `<p class="empty">${records.length ? 'Aucune demande dans ce filtre.' : 'Aucune inscription enregistrée.'}</p>`;
   const ef = $('[data-edit-form]', recordsBody);
   if (ef) { enhanceCombos(ef); refreshCommuneSelects(); $$('.stepper input', ef).forEach(syncStepper); onEnter(ef, () => saveEdit(ef)); }
+  $$('.tpe-box', recordsBody).forEach(syncInst);
 }
 toggleRegister.addEventListener('click', () => {
   const open = registerPanel.hidden;
@@ -2624,6 +2688,7 @@ async function saveEdit(f){
   try {
     const i = records.findIndex(r => r.id === id); if (i < 0) throw new Error('Fiche introuvable.');
     const old = records[i], changes = readForm(f), now = nowFr(), list = records.slice();
+    if (+old.installedCount > clampQty(changes.quantity)) changes.installedCount = clampQty(changes.quantity);
     list[i] = Object.assign({}, old, changes, {updatedAt: now, history: (old.history || []).concat({date: now, action: 'Modification', before: snapshot(old), after: changes})});
     await saveRecords(list);
     btn.classList.add('is-saved'); btn.textContent = 'Enregistré ✓';
@@ -2644,57 +2709,77 @@ recordsBody.addEventListener('click', e => {
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
   else if (btn.dataset.act === 'csv') download('BADR_TPE_' + r.id + '.csv', toCsv([r]), 'text/csv');
   else if (btn.dataset.act === 'delete') openDelete(id);
-  else if (btn.dataset.act === 'reopen') setStatus(id, false);
   else if (btn.dataset.act === 'edit' && !editingId) {
     morphCard(id, () => { editingId = id; renderRecords(); const b = $('#edit_business'); if (b) b.focus({preventScroll: true}); }, {scroll: true});
   }
 });
 recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) clearInvalid(e.target); });
+function syncInst(box){
+  const input = $('[data-inst]', box), max = +input.max, v = Math.max(0, Math.min(max, parseInt(input.value, 10) || 0));
+  input.value = v; $('[data-rest]', box).textContent = max - v;
+  $('.tpe-bar i', box).style.setProperty('--p', max ? v / max : 0);
+  $('[data-inst-step="-1"]', box).disabled = v <= 0; $('[data-inst-step="1"]', box).disabled = v >= max;
+  $('[data-validate]', box).disabled = String(v) === input.dataset.saved;
+}
+recordsBody.addEventListener('click', e => {
+  const b = e.target.closest('[data-inst-step]'); if (!b) return;
+  const box = b.closest('.tpe-box'), input = $('[data-inst]', box);
+  input.value = (parseInt(input.value, 10) || 0) + Number(b.dataset.instStep); syncInst(box);
+});
+recordsBody.addEventListener('input', e => { if (e.target.matches('[data-inst]')) syncInst(e.target.closest('.tpe-box')); });
 $('#regSummary').addEventListener('click', e => { const c = e.target.closest('[data-filter]'); if (!c) return; regFilter = c.dataset.filter; renderRecords(); });
-async function setStatus(id, installed){
+async function setInstalled(id, count){
   const i = records.findIndex(r => r.id === id); if (i < 0) return;
-  const old = records[i], now = nowFr(), list = records.slice();
-  list[i] = Object.assign({}, old, {status: installed ? 'installed' : 'pending', installedAt: installed ? now : '', updatedAt: now,
-    history: (old.history || []).concat({date: now, action: installed ? 'TPE installé' : 'Remis en cours'})});
+  const old = records[i], now = nowFr(), list = records.slice(), n = Math.max(0, Math.min(ordered(old), count)), full = n >= ordered(old);
+  list[i] = Object.assign({}, old, {installedCount: n, status: full ? 'installed' : (n ? 'partial' : 'pending'),
+    installedAt: full ? (isInstalled(old) && old.installedAt ? old.installedAt : now) : '', updatedAt: now,
+    history: (old.history || []).concat({date: now, action: `Installation : ${n}/${ordered(old)} TPE`})});
   try { await saveRecords(list); morphCard(id, () => renderRecords(), {settle: true}); }
   catch (err) { showNotice('Mise à jour impossible : ' + storageErrorText(err)); }
 }
 /* Hold 2 s on « TPE installé » to confirm (pointer + keyboard) */
 let instTimer = null, instBtn = null;
 function startInstall(btn){
-  if (instTimer || btn.classList.contains('is-done')) return;
+  if (instTimer || btn.disabled || btn.classList.contains('is-done')) return;
   instBtn = btn; btn.classList.add('is-holding');
   instTimer = setTimeout(() => {
     instTimer = null; btn.classList.remove('is-holding'); btn.classList.add('is-done');
-    const id = btn.closest('.ccard').dataset.id;
-    setTimeout(() => setStatus(id, true), reduceMotion() ? 0 : 250);
+    const id = btn.closest('.ccard').dataset.id, n = parseInt($('[data-inst]', btn.closest('.tpe-box')).value, 10) || 0;
+    setTimeout(() => setInstalled(id, n), reduceMotion() ? 0 : 250);
   }, DELETE_HOLD_MS);
 }
 function cancelInstall(){ if (!instTimer) return; clearTimeout(instTimer); instTimer = null; if (instBtn) instBtn.classList.remove('is-holding'); instBtn = null; }
 recordsBody.addEventListener('pointerdown', e => {
-  const btn = e.target.closest('[data-install]'); if (!btn || e.button !== 0 || !e.isPrimary) return;
+  const btn = e.target.closest('[data-validate]'); if (!btn || e.button !== 0 || !e.isPrimary) return;
   e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (_) {}
   startInstall(btn);
 });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => recordsBody.addEventListener(t, e => { if (e.target.closest && e.target.closest('[data-install]')) cancelInstall(); }));
-recordsBody.addEventListener('contextmenu', e => { if (e.target.closest('[data-install]')) e.preventDefault(); });
-recordsBody.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('[data-install]'); if (b && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); startInstall(b); } });
-recordsBody.addEventListener('keyup', e => { const b = e.target.closest && e.target.closest('[data-install]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cancelInstall(); } });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => recordsBody.addEventListener(t, e => { if (e.target.closest && e.target.closest('[data-validate]')) cancelInstall(); }));
+recordsBody.addEventListener('contextmenu', e => { if (e.target.closest('[data-validate]')) e.preventDefault(); });
+recordsBody.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('[data-validate]'); if (b && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); startInstall(b); } });
+recordsBody.addEventListener('keyup', e => { const b = e.target.closest && e.target.closest('[data-validate]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cancelInstall(); } });
 
 /* =========================================================
    Export (TXT / CSV, download or copy)
    ========================================================= */
-const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Agence du compte', 'accountAgency'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence de suivi', 'agency'], ['Statut', 'status'], ['Date installation', 'installedAt'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
+const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Agence du compte', 'accountAgency'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence de suivi', 'agency'], ['Statut', 'status'], ['TPE installés', 'installedCount'], ['TPE restants', 'remaining'], ['Date installation', 'installedAt'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
+function cellValue(r, k){
+  if (k === 'consent') return r.consent ? 'Oui' : 'Non';
+  if (k === 'status') return statusLabel(r);
+  if (k === 'installedCount') return instCount(r);
+  if (k === 'remaining') return ordered(r) - instCount(r);
+  return r[k];
+}
 // Quote cells and neutralise spreadsheet formulas (CSV injection) without touching phone numbers.
 function csvCell(v){ let s = str(v); if (/^[=@\t\r]/.test(s) || /^[+-](?!\d+$)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 function toCsv(list){
-  return [COLS.map(c => csvCell(c[0])).join(';')].concat(list.map(r => COLS.map(([, k]) => csvCell(k === 'consent' ? (r.consent ? 'Oui' : 'Non') : k === 'status' ? statusLabel(r) : r[k])).join(';'))).join('\r\n');
+  return [COLS.map(c => csvCell(c[0])).join(';')].concat(list.map(r => COLS.map(([, k]) => csvCell(cellValue(r, k))).join(';'))).join('\r\n');
 }
 function toTxt(list){
   if (!list.length) return 'Aucun client enregistré.';
   const labels = COLS.filter(c => c[1] !== 'consent');
   return list.map((r, i) => [list.length > 1 ? 'CLIENT ' + (i + 1) : 'FICHE CLIENT BADR TPE', '====================']
-    .concat(labels.map(([l, k]) => l + ' : ' + (k === 'status' ? statusLabel(r) : str(r[k]))), ['', 'HISTORIQUE'], (r.history || []).map(h => '  [' + str(h.date) + '] ' + (h.action || 'Modification')))
+    .concat(labels.map(([l, k]) => l + ' : ' + str(cellValue(r, k))), ['', 'HISTORIQUE'], (r.history || []).map(h => '  [' + str(h.date) + '] ' + (h.action || 'Modification')))
     .join('\r\n')).join('\r\n\r\n');
 }
 function download(name, text, type){
