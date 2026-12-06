@@ -1,6 +1,6 @@
 /* BADR · TPE service worker: makes the site installable and usable offline.
    Bump VERSION on every release so installed apps pick up the new page. */
-const VERSION = 'badr-tpe-v38';
+const VERSION = 'badr-tpe-v39';
 const CORE = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   // Pages: network first so updates show up, cached copy when offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })   // bypass the 10-min HTTP cache: always the latest page when online
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );

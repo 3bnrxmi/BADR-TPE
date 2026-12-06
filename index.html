@@ -1572,7 +1572,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v36</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v39</span></span>
     </div>
   </div>
 </footer>
@@ -2724,7 +2724,14 @@ storageReady();
 })();
 if (/^https?:$/.test(location.protocol)) {
   addEventListener('load', () => {
-    try { if (navigator.serviceWorker) navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker:', err)); }
+    try {
+      if (navigator.serviceWorker) {
+        // When a new version takes over, reload once so the open page is never stale.
+        const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+        navigator.serviceWorker.register('./service-worker.js', {updateViaCache: 'none'}).then(reg => { try { reg.update(); } catch (_) {} }).catch(err => console.warn('Service worker:', err));
+      }
+    }
     catch (_) { /* sandboxed frame: no service worker */ }
   });
 }
