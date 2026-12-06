@@ -1434,6 +1434,56 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @keyframes fxCardMorph{0%{transform:translate(86px,113px) scale(.25);opacity:0}25%{transform:translate(86px,113px) scale(1.08);opacity:1}40%{transform:translate(86px,113px) scale(1) rotate(0)}100%{transform:translate(158px,62px) rotate(-10deg);opacity:1}}
 @keyframes fxWaves{0%{opacity:0;transform:translateX(-6px)}50%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fx-cash2 .bills,.fx-cash2 .l-cash{opacity:0!important}.fx-cash2 .card,.fx-cash2 .ok,.fx-cash2 .waves{opacity:1!important;animation:none!important}}
+/* v56 — code conseiller : 4 cases → un carré → une coche verte */
+#pinDialog .modal-body{background:radial-gradient(120% 80% at 50% 0%,#18201c 0%,#0b0f0d 70%);color:#f3f6f4;border:1px solid rgba(255,255,255,.08)}
+#pinDialog h3{color:#fff;transition:opacity .25s}#pinDialog p{color:#a9b5ae}
+#pinDialog .modal-close{color:#cfd8d3;background:rgba(255,255,255,.06)}
+#pinDialog .btn--neutral{background:rgba(255,255,255,.08)!important}
+.otp{position:relative;width:260px;height:170px;margin:4px auto 0}
+.otp-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;color:transparent;caret-color:transparent;background:none;z-index:3}
+.otp-input:disabled{pointer-events:none}
+.otp-stage{position:absolute;inset:0;pointer-events:none}
+.otp-box{position:absolute;left:0;top:0;width:50px;height:58px;border-radius:12px;border:1.6px solid #2f3733;background:#121815;display:grid;place-items:center;transform:translate(var(--x),var(--y));transition:transform .5s cubic-bezier(.65,0,.25,1),border-color .25s,box-shadow .25s,background .25s,opacity .3s}
+.otp-box[data-i="1"]{--x:12px;--y:56px}.otp-box[data-i="2"]{--x:74px;--y:56px}.otp-box[data-i="3"]{--x:136px;--y:56px}.otp-box[data-i="4"]{--x:198px;--y:56px}
+.otp.is-square .otp-box[data-i="1"]{--x:63px;--y:14px;transition-delay:0s}
+.otp.is-square .otp-box[data-i="2"]{--x:147px;--y:14px;transition-delay:.05s}
+.otp.is-square .otp-box[data-i="3"]{--x:147px;--y:98px;transition-delay:.1s}
+.otp.is-square .otp-box[data-i="4"]{--x:63px;--y:98px;transition-delay:.15s}
+.otp-box b{width:12px;height:12px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.otp-box.is-filled{border-color:#e6b800;box-shadow:0 0 0 3px rgba(230,184,0,.12),0 0 18px rgba(230,184,0,.25)}
+.otp-box.is-filled b{transform:scale(1)}
+.otp-box.is-cur{border-color:#e6b800}
+.otp-box.is-cur::after{content:"";width:2px;height:24px;border-radius:1px;background:#e6b800;animation:otpCaret 1s steps(1) infinite;position:absolute}
+@keyframes otpCaret{50%{opacity:0}}
+.otp-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.otp-links .lk{fill:none;stroke:#e6b800;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .14s linear,stroke .25s,opacity .25s}
+.otp.is-linked .lk{stroke-dashoffset:0}
+.otp.is-linked .lk:nth-child(2){transition-delay:.13s}.otp.is-linked .lk:nth-child(3){transition-delay:.26s}.otp.is-linked .lk:nth-child(4){transition-delay:.39s}
+.otp.is-ok .otp-box{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.14),0 0 22px rgba(34,197,94,.35)}
+.otp.is-ok .lk{stroke:#22c55e}
+.otp.is-merge .otp-box{--x:105px!important;--y:56px!important;transition-duration:.35s;transition-delay:0s!important}
+.otp.is-merge .otp-box b,.otp.is-merge .lk{opacity:0}
+.otp.is-merge .otp-box:not([data-i="1"]){opacity:0}
+.otp-one{position:absolute;left:105px;top:56px;width:50px;height:58px;border-radius:12px;border:2px solid #22c55e;background:#0f1d15;display:grid;place-items:center;opacity:0;transform:scale(.6);box-shadow:0 0 0 4px rgba(34,197,94,.16),0 0 30px rgba(34,197,94,.45)}
+.otp-one svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.otp.is-done .otp-one{opacity:1;transform:scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.otp.is-done .otp-one svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease .2s}
+.otp.is-done .otp-box{opacity:0}
+.otp-glow{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.35),rgba(34,197,94,0) 65%);opacity:0;transform:scale(.4)}
+.otp.is-done .otp-glow{opacity:1;transform:scale(1);transition:opacity .5s,transform .7s ease-out}
+.otp-pt{position:absolute;left:130px;top:85px;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#22c55e;opacity:0}
+.otp.is-burst .otp-pt{animation:otpBurst .8s cubic-bezier(.15,.7,.3,1) both}
+@keyframes otpBurst{0%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+.otp.is-bad .otp-box{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.15),0 0 18px rgba(239,68,68,.3)}
+.otp.is-bad .lk{stroke:#ef4444}
+.otp.is-bad .otp-stage{animation:otpShake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes otpShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.otp-ok{display:flex;justify-content:center;align-items:center;gap:8px;margin:0!important;height:0;overflow:hidden;opacity:0;color:#4ade80!important;font-size:13.5px;font-weight:700;transition:opacity .3s,height .3s}
+.otp-ok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pinDialog.is-verified .otp-ok{opacity:1;height:22px}
+#pinDialog.is-verified .modal-actions,#pinDialog.is-verified .field-error{visibility:hidden}
+#pinDialog .field-error{color:#f87171;text-align:center}
+@media (prefers-reduced-motion:reduce){.otp *{transition:none!important;animation:none!important}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1848,8 +1898,18 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   <div class="modal-body">
     <button type="button" class="modal-close" data-close aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
     <h3 id="pinTitle">Espace conseiller</h3>
-    <p>Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.</p>
-    <input class="control pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code conseiller" aria-describedby="pinError">
+    <p id="pinSub">Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.</p>
+    <div class="otp" id="otp">
+      <input class="otp-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Code conseiller" aria-describedby="pinError">
+      <div class="otp-stage" aria-hidden="true">
+        <span class="otp-glow"></span>
+        <svg class="otp-links" viewBox="0 0 260 170"><path class="lk" pathLength="1" d="M113 43H147"/><path class="lk" pathLength="1" d="M172 72V98"/><path class="lk" pathLength="1" d="M147 127H113"/><path class="lk" pathLength="1" d="M88 98V72"/></svg>
+        <span class="otp-box" data-i="1"><b></b></span><span class="otp-box" data-i="2"><b></b></span><span class="otp-box" data-i="3"><b></b></span><span class="otp-box" data-i="4"><b></b></span>
+        <span class="otp-one"><svg viewBox="0 0 24 24"><path pathLength="1" d="m6 12.5 4 4L18 8"/></svg></span>
+        <i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i>
+      </div>
+    </div>
+    <p class="otp-ok" id="otpOk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>Vérifié et sécurisé</p>
     <p class="field-error" id="pinError" role="alert"></p>
     <div class="modal-actions">
       <button type="button" class="btn btn--neutral" data-close>Annuler</button>
@@ -3284,15 +3344,50 @@ function setAdvisor(on){
 }
 advisorLink.addEventListener('click', () => {
   if (advisor) { setAdvisor(false); return; }
-  pinInput.value = ''; $('#pinError').textContent = ''; openModal(pinDialog);
+  pinInput.value = ''; $('#pinError').textContent = ''; otpReset(true); openModal(pinDialog);
   setTimeout(() => pinInput.focus(), 50);
 });
+/* Code conseiller animé (4 cases → carré → coche) */
+const otp = $('#otp'), otpBoxes = $$('.otp-box', otp);
+let otpBusy = false, otpTimers = [];
+$$('.otp-pt', otp).forEach((p, i) => { const a = i / 18 * Math.PI * 2 + Math.random() * .3, d = 70 + Math.random() * 70; p.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px'); p.style.setProperty('--dy', (Math.sin(a) * d * .8).toFixed(0) + 'px'); p.style.animationDelay = (Math.random() * .08).toFixed(2) + 's'; p.style.width = p.style.height = (3 + Math.random() * 4).toFixed(1) + 'px'; });
+function otpPaint(){
+  const n = pinInput.value.length;
+  otpBoxes.forEach((b, i) => { b.classList.toggle('is-filled', i < n); b.classList.toggle('is-cur', i === n && document.activeElement === pinInput && !otpBusy); });
+}
+function otpReset(full){
+  otpTimers.forEach(clearTimeout); otpTimers = []; otpBusy = false;
+  otp.className = 'otp'; pinDialog.classList.remove('is-verified');
+  $('#pinTitle').textContent = 'Espace conseiller';
+  $('#pinSub').textContent = 'Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.';
+  pinInput.disabled = false; if (full) pinInput.value = ''; otpPaint();
+}
+const otpAt = (ms, fn) => otpTimers.push(setTimeout(fn, ms));
+function otpRun(){
+  if (otpBusy) return;
+  const ok = pinInput.value === ADVISOR_PIN;
+  if (reduceMotion()) { if (ok) { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); } else { $('#pinError').textContent = 'Code incorrect.'; pinInput.value = ''; otpPaint(); } return; }
+  otpBusy = true; pinInput.disabled = true; otpPaint();
+  otp.classList.add('is-square');
+  otpAt(480, () => otp.classList.add('is-linked'));
+  if (ok) {
+    otpAt(1050, () => otp.classList.add('is-ok'));
+    otpAt(1400, () => otp.classList.add('is-merge'));
+    otpAt(1720, () => { otp.classList.add('is-done', 'is-burst'); pinDialog.classList.add('is-verified'); $('#pinTitle').textContent = 'Code confirmé'; $('#pinSub').textContent = 'Bienvenue dans l’espace conseiller.'; });
+    otpAt(2900, () => { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); otpReset(true); });
+  } else {
+    otpAt(1050, () => { otp.classList.add('is-bad'); $('#pinError').textContent = 'Code incorrect.'; });
+    otpAt(1700, () => { otpReset(true); setTimeout(() => pinInput.focus(), 30); });
+  }
+}
+['focus', 'blur', 'click'].forEach(t => pinInput.addEventListener(t, otpPaint));
+pinDialog.addEventListener('close', () => otpReset(true));
 function checkPin(){
-  if (pinInput.value === ADVISOR_PIN) { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); }
-  else { $('#pinError').textContent = 'Code incorrect.'; pinInput.select(); }
+  if (pinInput.value.length === 4) { otpRun(); return; }
+  $('#pinError').textContent = 'Saisissez les 4 chiffres du code.'; pinInput.focus();
 }
 $('#pinOk').addEventListener('click', checkPin);
-pinInput.addEventListener('input', () => { pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4); $('#pinError').textContent = ''; if (pinInput.value.length === 4) checkPin(); });
+pinInput.addEventListener('input', () => { pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4); $('#pinError').textContent = ''; otpPaint(); if (pinInput.value.length === 4) checkPin(); });
 pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkPin(); } });
 try { if (sessionStorage.getItem('badr_tpe_advisor') === '1') setAdvisor(true); } catch (_) {}
 
