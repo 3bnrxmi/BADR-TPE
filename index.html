@@ -1227,6 +1227,16 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .reg-totals{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #dbe7df;font-size:13px;color:#33463c}
 .reg-totals b{font-size:16px;color:var(--p-ink);margin-right:3px}
 .reg-totals .ok b{color:var(--p-green)}.reg-totals .wait b{color:var(--p-brown)}
+/* v45 printer feed + fine print after printing + wide correction button */
+.receipt,.receipt *{overflow-anchor:none}
+
+.receipt-feed::before{content:"";position:absolute;z-index:2;left:8%;right:8%;top:-4px;height:10px;border-radius:50%;background:rgba(10,10,10,.55);filter:blur(6px);pointer-events:none}
+.receipt-paper-wrap{will-change:transform;backface-visibility:hidden}
+#leadForm > .fine{display:none}
+#leadForm.is-printed > .fine{display:block;animation:vxFade .5s ease both}
+.record-actions{grid-template-columns:repeat(3,1fr)!important}
+.record-actions [data-act="correct"]{grid-column:span 2}
+.record-actions:not(:has([data-act="correct"])) [data-act="delete"]{grid-column:1/-1}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2468,26 +2478,30 @@ let printRun = 0, receiptShown = false, feedAnims = [], saving = false;
 function printerStatus(text, ref = ''){ psText.textContent = text; psRef.textContent = ref; live.textContent = text + (ref ? ' ' + ref : ''); }
 function stopFeed(){ feedAnims.forEach(a => a.cancel()); feedAnims = []; feed.style.height = ''; paper.style.transform = ''; }
 function resetPrinter(){
-  printRun++; receiptShown = false; stopFeed();
+  printRun++; receiptShown = false; stopFeed(); form.classList.remove('is-printed');
   receipt.hidden = true; receiptActions.hidden = true; live.textContent = '';
   submitBtn.classList.remove('is-printer', 'is-complete'); submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy');
 }
-// The paper feeds out of the slot in ~10 discrete advances (stepped, linear), like a thermal printer.
+// Thermal-printer feed, as in dqnamo's receipt printer: the output window gets its final height at once
+// (no animated height, which lags on phones), and only the paper moves — a compositor-friendly transform —
+// from just above the window to its resting place, in 10 stepped advances over 1.75 s.
+const FEED_STOPS = [1, .91, .81, .70, .58, .45, .32, .20, .10, .03, 0];
 function feedPaper(){
   stopFeed();
   if (reduceMotion() || !paper.animate) return Promise.resolve();
-  const H = paper.offsetHeight, frames = [];
-  for (let k = 0; k < FEED_STEPS; k++) {
-    frames.push({offset: k / FEED_STEPS, v: 2 + (H - 2) * k / FEED_STEPS}, {offset: (k + 0.45) / FEED_STEPS, v: 2 + (H - 2) * (k + 1) / FEED_STEPS});
-  }
-  frames.push({offset: 1, v: H});
-  const opts = {duration: FEED_MS, easing: 'linear', fill: 'forwards'};
+  const H = paper.offsetHeight; feed.style.height = H + 'px';
+  const frames = [], n = FEED_STOPS.length - 1;
+  FEED_STOPS.forEach((f, k) => {
+    const y = `translateY(${-(H - 2) * f}px)`;
+    frames.push({offset: k / n * 0.98, transform: y});
+    if (k < n) frames.push({offset: (k + 0.55) / n * 0.98, transform: y});   // hold: feed, pause, feed…
+  });
+  frames.push({offset: 1, transform: 'translateY(0)'});
   feedAnims = [
-    feed.animate(frames.map(f => ({offset: f.offset, height: f.v + 'px'})), opts),
-    paper.animate(frames.map(f => ({offset: f.offset, transform: `translateY(${f.v - H}px)`})), opts),
-    paper.animate([{opacity: 0}, {opacity: 1}], {duration: 160, easing: 'ease-out'})
+    paper.animate(frames, {duration: FEED_MS, easing: 'linear', fill: 'forwards'}),
+    paper.animate([{opacity: 0}, {opacity: 1}], {duration: 160, easing: 'cubic-bezier(.23,1,.32,1)'})
   ];
-  return new Promise(done => { const a = feedAnims[1]; a.onfinish = a.oncancel = () => { stopFeed(); done(); }; });
+  return new Promise(done => { const a = feedAnims[0]; a.onfinish = a.oncancel = () => { stopFeed(); done(); }; });
 }
 function requestText(r){
   const L = (k, v) => (v ? k + ' : ' + v : '');
@@ -2517,7 +2531,7 @@ async function printReceipt(r){
   await feedPaper(); if (run !== printRun) return;
   submitBtn.classList.add('is-complete'); submitBtn.removeAttribute('aria-busy');
   printerStatus('Demande enregistrée', r.id);
-  receiptActions.hidden = false;
+  receiptActions.hidden = false; form.classList.add('is-printed');
 }
 function resetLeadForm(){
   form.reset();
