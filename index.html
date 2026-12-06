@@ -519,7 +519,7 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:-.02em}
 .counter{position:relative;z-index:1;font-family:var(--mono);font-weight:300;font-size:clamp(48px,5.4vw,72px);letter-spacing:-.06em;line-height:1;color:#0e1a14;padding:0 10px}
 .curve{width:100%;max-width:340px;margin-top:16px;fill:none;stroke:var(--em);stroke-width:2;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}
 .is-in .curve,.curve{transition:stroke-dashoffset 2.2s var(--ease) .3s}
-.is-in .curve{stroke-dashoffset:0}
+.curve.is-play{stroke-dashoffset:0}
 html:not(.js-anim) .curve{stroke-dashoffset:0}
 /* ---------------- Dark bands with sphere ---------------- */
 .band{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:var(--sec) 0}
@@ -652,7 +652,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   .split-visual{min-height:360px}
   .pills .btn{flex:1 1 auto}
 }
-@media(prefers-reduced-motion:reduce){.float,.sphere,.aurora-bg{animation:none!important}.curve{stroke-dashoffset:0!important}}
+@media(prefers-reduced-motion:reduce){.float,.sphere,.aurora-bg{animation:none!important}}
 
 /* =========================================================
    v15 — BADR CIB cards (vector) + reference-site motion
@@ -866,6 +866,14 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @keyframes netFade{to{opacity:1}}
 @keyframes netBreathe{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.35);opacity:1}}
 @media (prefers-reduced-motion:reduce){.net-l{animation:none;stroke-dashoffset:0}.net-s,.net-n{animation:none;opacity:1}.net-h{animation:none}.net-p{display:none}}
+/* v29 replayable graphs */
+.curve:not(.is-play){transition:none}
+.js-anim .net:not(.is-play) .net-l,.js-anim .net:not(.is-play) .net-s,.js-anim .net:not(.is-play) .net-n,.js-anim .net:not(.is-play) .net-h{animation:none}
+.js-anim .lineart [data-draw]{stroke-dasharray:1;stroke-dashoffset:1}
+.js-anim .lineart [data-fade]{opacity:0}
+.js-anim .lineart.is-play [data-draw]{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease,ease) .2s}
+.js-anim .lineart.is-play [data-fade]{opacity:1;transition:opacity .8s ease 1.2s}
+@media (prefers-reduced-motion:reduce){.js-anim .lineart [data-draw]{stroke-dashoffset:0}.js-anim .lineart [data-fade]{opacity:1}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1289,7 +1297,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v28</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v29</span></span>
     </div>
   </div>
 </footer>
@@ -1502,7 +1510,7 @@ $('#skipLink').addEventListener('click', e => { e.preventDefault(); const m = $(
 /* Scroll reveals and count-up figures */
 window.__badrReveal = true;
 (function(){
-  const els = $$('[data-reveal]'), counters = $$('[data-count]');
+  const els = $$('[data-reveal]'), counters = [];   // counters are handled by the replay module below
   const countUp = el => {
     const end = +el.dataset.count, suffix = el.dataset.suffix || '', start = el.hasAttribute('data-plain') ? Math.max(0, end - 60) : 0, t0 = performance.now(), dur = 1400;
     const fmt = n => (el.hasAttribute('data-plain') ? String(n) : n.toLocaleString('fr-FR')) + suffix;
@@ -1518,31 +1526,58 @@ window.__badrReveal = true;
   els.forEach(el => io.observe(el)); counters.forEach(el => io.observe(el));
 })();
 
-/* Tariff cards: amounts count down to 0 DZD when the card scrolls into view */
+/* Replay: numbers and graphs animate every time they come back on screen.
+   Visibility is checked on scroll/resize (works in installed apps and embedded previews). */
 (function(){
-  const els = $$('.tall-price b[data-from]'); if (!els.length || reduceMotion()) return;
-  const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, '\u00a0');
-  const run = (el, delay) => {
-    if (el.dataset.done) return; el.dataset.done = '1';
-    const from = parseInt(el.dataset.from, 10), dur = 1700;
+  const counts = $$('[data-count]'), downs = $$('.tall-price b[data-from]'), graphs = $$('.curve, .net, .lineart');
+  const fr = n => n.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0');
+  const startOf = el => el.hasAttribute('data-plain') ? Math.max(0, +el.dataset.count - 60) : 0;
+  const fmtCount = (el, n) => (el.hasAttribute('data-plain') ? String(n) : fr(n)) + (el.dataset.suffix || '');
+  // Line drawings: normalise every solid stroke so it can be "drawn"
+  $$('.lineart').forEach(svg => svg.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon').forEach(sh => {
+    if (sh.getAttribute('stroke-dasharray')) sh.setAttribute('data-fade', ''); else { sh.setAttribute('pathLength', '1'); sh.setAttribute('data-draw', ''); }
+  }));
+  if (reduceMotion() || !document.documentElement.classList.contains('js-anim')) { graphs.forEach(g => g.classList.add('is-play')); return; }
+  const tween = (el, from, to, dur, delay, fmt, done) => {
+    const token = (el._run = (el._run || 0) + 1);
     el.textContent = fmt(from);
     setTimeout(() => {
       const t0 = performance.now();
       const tick = now => {
+        if (el._run !== token) return;
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = fmt(Math.round(from * (1 - e)));
-        if (k < 1) requestAnimationFrame(tick); else el.parentNode.classList.add('is-zero');
+        el.textContent = fmt(Math.round(from + (to - from) * e));
+        if (k < 1) requestAnimationFrame(tick); else if (done) done();
       };
       requestAnimationFrame(tick);
     }, delay);
   };
+  const items = [];
+  counts.forEach(el => items.push({ el,
+    play: () => tween(el, startOf(el), +el.dataset.count, 1400, 0, n => fmtCount(el, n)),
+    reset: () => { el._run = (el._run || 0) + 1; el.textContent = fmtCount(el, startOf(el)); } }));
+  downs.forEach((el, n) => items.push({ el,
+    play: () => { el.parentNode.classList.remove('is-zero'); tween(el, +el.dataset.from, 0, 1700, n * 120, fr, () => el.parentNode.classList.add('is-zero')); },
+    reset: () => { el._run = (el._run || 0) + 1; el.parentNode.classList.remove('is-zero'); el.textContent = fr(+el.dataset.from); } }));
+  graphs.forEach(el => items.push({ el,
+    play: () => { el.classList.remove('is-play'); void el.getBoundingClientRect(); el.classList.add('is-play'); },
+    reset: () => el.classList.remove('is-play') }));
+  items.forEach(it => { it.on = false; it.reset(); });
+  let queued = false;
   const check = () => {
+    queued = false;
     const vh = window.innerHeight || document.documentElement.clientHeight;
-    els.forEach((el, n) => { const r = el.getBoundingClientRect(); if (r.top < vh * 0.9 && r.bottom > 0) run(el, n * 120); });
-    if (els.every(el => el.dataset.done)) { removeEventListener('scroll', check); removeEventListener('resize', check); }
+    items.forEach(it => {
+      const r = it.el.getBoundingClientRect();
+      if (!r.width && !r.height) return;                       // hidden view (form page)
+      const inView = r.top < vh * 0.9 && r.bottom > vh * 0.1, gone = r.bottom < 0 || r.top > vh;
+      if (inView && !it.on) { it.on = true; it.play(); }
+      else if (gone && it.on) { it.on = false; it.reset(); }
+    });
   };
-  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check);
-  check();
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('hashchange', () => setTimeout(check, 60));
+  check(); setTimeout(check, 400);
 })();
 
 /* Commerce slideshow: runs on a timer (no IntersectionObserver, which is unreliable in embedded previews); pauses when the tab is hidden */
