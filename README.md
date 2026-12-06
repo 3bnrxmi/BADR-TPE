@@ -20,12 +20,12 @@ Ouvrir `index.html` dans un navigateur. Aucun serveur n'est nécessaire.
 ## Configuration (en haut du script, dans `index.html`)
 
 ```js
-const CONTACT = { whatsapp: '', email: '' };   // ex. whatsapp: '+213555123456', email: 'tpe@badr.dz'
+const CONTACT = { email: '' };                  // ex. email: 'tpe@badr.dz'
 const ADVISOR_PIN = '7845';                     // code de l'Espace conseiller
 ```
 
-- **CONTACT** : destinataires des demandes. Après l'enregistrement, le commerçant envoie sa demande par WhatsApp ou par e-mail avec un message déjà rempli. Tant que les champs sont vides, WhatsApp laisse choisir le contact et l'e-mail s'ouvre sans destinataire.
-- **ADVISOR_PIN** : code à 4 chiffres de l'« Espace conseiller » (registre, export). C'est une protection légère : le code est lisible dans le fichier, il évite seulement que les commerçants tombent sur ces outils par hasard.
+- **CONTACT** : adresse qui reçoit les demandes. Après l'enregistrement, le commerçant envoie sa demande par e-mail avec un message déjà rempli. Tant que l'adresse est vide, l'e-mail s'ouvre sans destinataire.
+- **ADVISOR_PIN** : code à 4 chiffres de l'« Espace conseiller » (registre, export, statut de traitement : « En cours » ou « TPE installé », confirmé par un appui de 2 secondes). C'est une protection légère : le code est lisible dans le fichier, il évite seulement que les commerçants tombent sur ces outils par hasard.
 
 ## Wilaya de Blida et agences
 

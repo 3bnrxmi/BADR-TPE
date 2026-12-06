@@ -1129,6 +1129,31 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .field-hint{display:flex;align-items:flex-start;gap:6px;margin:8px 2px 2px;font-size:12.5px;line-height:1.45;color:#2e5a43}
 .field-hint .icon{flex:none;width:15px;height:15px;margin-top:1px;color:var(--green)}
 .field-hint[hidden]{display:none}
+/* v42 treatment status + reorganised customer cards */
+.send-btns--one{grid-template-columns:1fr}
+.ccard-title .status{display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.status--wait{background:#fdf3d4;color:#6b4d00}
+.status--wait i{width:7px;height:7px;border-radius:50%;background:#d6a928}
+.status--done{background:#dff3e7;color:#0b6b3c}
+.status--done .icon{width:13px;height:13px}
+.ccard:has(.status--done){border-top-color:#1f8a4c}
+.ccard:has(.status--wait){border-top-color:#d6a928}
+.card-actions{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px;margin-top:12px}
+.card-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;text-decoration:none}
+.card-actions .icon{width:17px;height:17px}
+.hold--install{height:56px;margin-top:10px;border-color:var(--green);color:var(--green);font-size:15px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold--install .hold-fill{background:var(--green)}
+.hold--install .hold-label{display:flex;align-items:center;justify-content:center;gap:8px}
+.hold--install .icon{width:18px;height:18px}
+.hold--install.is-done .hold-fill{transform:scaleX(1)}.hold--install.is-done .hold-label--over{clip-path:inset(0 0 0 0)}
+.hold--install:focus-visible{outline:3px solid rgba(31,138,76,.4)}
+.ccard .hold-hint{margin:6px 0 0!important}
+.installed-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:48px;border-radius:12px;background:#eef8f2;color:#0b6b3c;font-weight:700;font-size:14px}
+.installed-line .icon{width:18px;height:18px}
+.reg-summary{display:flex;flex-wrap:wrap;gap:8px;max-width:980px;margin:0 auto 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #cfe3d7;border-radius:999px;background:#fff;color:#1b3024;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#eef4f0;font-size:12px}
+.chip.is-on{background:var(--green);border-color:var(--green);color:#fff}.chip.is-on b{background:rgba(255,255,255,.22);color:#fff}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1471,9 +1496,8 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
           <div class="receipt-actions" id="receiptActions" hidden>
             <div class="send-box">
               <h3>Envoyez votre demande à BADR</h3>
-              <p>Votre demande est prête : choisissez comment l’envoyer, le message est déjà rempli.</p>
-              <div class="send-btns">
-                <a class="btn btn--wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Envoyer par WhatsApp</a>
+              <p>Votre demande est prête : le message est déjà rempli, il ne reste qu’à l’envoyer.</p>
+              <div class="send-btns send-btns--one">
                 <a class="btn" id="sendMail" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Envoyer par e-mail</a>
               </div>
             </div>
@@ -1500,6 +1524,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div></div>
   </div>
   <section class="requests" id="localRegister" hidden aria-label="Demandes enregistrées">
+    <div class="reg-summary" id="regSummary" role="group" aria-label="Filtrer par statut"></div>
     <div class="cards" id="recordsBody"></div>
     <p class="note">L’historique des modifications est conservé dans chaque fiche. Les données sont enregistrées uniquement dans le navigateur de cet appareil et ne sont pas synchronisées entre les appareils.</p>
   </section>
@@ -1578,7 +1603,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v41</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v42</span></span>
     </div>
   </div>
 </footer>
@@ -1590,9 +1615,9 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
    Configuration
    ========================================================= */
 /* ---- À CONFIGURER ------------------------------------------------------
-   Destinataires des demandes (laisser vide tant qu'ils ne sont pas connus :
-   WhatsApp laissera alors choisir le contact, l'e-mail s'ouvrira sans destinataire). */
-const CONTACT = { whatsapp: '', email: '' };   // ex. whatsapp: '+213555123456', email: 'tpe@badr.dz'
+   Adresse qui reçoit les demandes (laisser vide tant qu'elle n'est pas connue :
+   l'e-mail s'ouvrira alors sans destinataire). */
+const CONTACT = { email: '' };                    // ex. email: 'tpe@badr.dz'
 const ADVISOR_PIN = '7845';                       // code de l'Espace conseiller (à changer)
 /* ------------------------------------------------------------------------ */
 const REQUIRE_FIELDS = true;                                   // false = allow empty test records
@@ -2401,12 +2426,11 @@ function requestText(r){
     'Envoyé depuis le site BADR · TPE le ' + r.createdAt].filter((x, i, a) => x || (a[i - 1] && a[i - 1] !== '')).join('\n').trim();
 }
 function prepareSend(r){
-  const text = requestText(r), wa = str(CONTACT.whatsapp).replace(/\D/g, '');
-  $('#sendWa').href = 'https://wa.me/' + (wa ? wa : '') + '?text=' + encodeURIComponent(text);
+  const text = requestText(r);
   $('#sendMail').href = 'mailto:' + encodeURIComponent(str(CONTACT.email)).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Demande de TPE BADR — ' + (r.business || r.id) + ' (' + r.id + ')') + '&body=' + encodeURIComponent(text);
   $('#nsSent').classList.remove('is-done'); $('#nsCall span').textContent = 'Un conseiller vous rappelle' + (r.callback && r.callback !== 'Indifférent' ? ' (' + r.callback.toLowerCase() + ')' : '');
 }
-['sendWa', 'sendMail'].forEach(idx => $('#' + idx).addEventListener('click', () => { $('#nsSent').classList.add('is-done'); }));
+$('#sendMail').addEventListener('click', () => { $('#nsSent').classList.add('is-done'); });
 async function printReceipt(r){
   const run = ++printRun; receiptShown = true;
   const vals = {id: r.id, date: r.createdAt, business: r.business, contact: r.contact, phone: formatPhone(r.phone), wilaya: r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : '', commune: r.commune, activity: r.activity, quantity: r.quantity + ' TPE', account: r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount, agency: r.agency, callback: r.callback};
@@ -2515,9 +2539,13 @@ const recordsBody = $('#recordsBody'), registerPanel = $('#localRegister'), togg
 let editingId = null;
 const cardById = id => $$('.ccard[data-id]', recordsBody).find(el => el.dataset.id === id);
 const isEdited = r => (r.history || []).some(h => h.action === 'Modification');
+const isInstalled = r => r.status === 'installed';
+const statusLabel = r => (isInstalled(r) ? 'TPE installé' : 'En cours');
+let regFilter = 'all';
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
-  return `<div class="ccard-head"><div class="ccard-title"><h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
+  const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>` : `<span class="status status--wait"><i></i>En cours</span>`;
+  return `<div class="ccard-head"><div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
 }
 function cardHtml(r){
   if (r.id === editingId) {
@@ -2530,16 +2558,33 @@ function cardHtml(r){
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
     <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
-    <div class="contact-actions">${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}<button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>Modifier</button><button type="button" class="btn btn--neutral more-btn" data-more aria-expanded="false" aria-label="Plus d’actions pour ${who}">⋯</button></div>
+    <div class="card-actions">
+      ${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}
+      <button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>${icon('note')}<span>Modifier</span></button>
+      <button type="button" class="btn btn--neutral more-btn" data-more aria-expanded="false" aria-label="Plus d’actions pour ${who}">⋯</button>
+    </div>
     <div class="record-actions" hidden>
-      ${tel ? `<a class="btn" href="sms:${esc(tel)}">${icon('message')}<span>Message</span></a>` : ''}
+      ${tel ? `<a class="btn btn--neutral" href="sms:${esc(tel)}">${icon('message')}<span>SMS</span></a>` : ''}
       <button type="button" class="btn btn--neutral" data-act="txt">TXT</button>
       <button type="button" class="btn btn--neutral" data-act="csv">CSV</button>
+      ${isInstalled(r) ? `<button type="button" class="btn btn--neutral" data-act="reopen">Remettre en cours</button>` : ''}
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
-    </div></article>`;
+    </div>
+    ${isInstalled(r)
+      ? `<div class="installed-line">${icon('check')}<span>TPE installé le ${esc(r.installedAt || '—')}</span></div>`
+      : `<button type="button" class="hold hold--install" data-install aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">${icon('terminal')}Maintenir : TPE installé</span><span class="hold-label hold-label--over" aria-hidden="true">${icon('terminal')}Maintenir : TPE installé</span></button><p class="hold-hint" id="hint-${esc(r.id)}">Maintenez 2 secondes pour confirmer l’installation.</p>`}
+  </article>`;
+}
+function renderSummary(){
+  const box = $('#regSummary'); if (!box) return;
+  const done = records.filter(isInstalled).length, wait = records.length - done;
+  const chip = (k, label, n) => `<button type="button" class="chip${regFilter === k ? ' is-on' : ''}" data-filter="${k}" aria-pressed="${regFilter === k}">${label}<b>${n}</b></button>`;
+  box.innerHTML = chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'TPE installés', done);
 }
 function renderRecords(){
-  recordsBody.innerHTML = records.length ? records.slice().reverse().map(cardHtml).join('') : '<p class="empty">Aucune inscription enregistrée.</p>';
+  renderSummary();
+  const list = records.slice().reverse().filter(r => regFilter === 'all' || (regFilter === 'installed') === isInstalled(r));
+  recordsBody.innerHTML = list.length ? list.map(cardHtml).join('') : `<p class="empty">${records.length ? 'Aucune demande dans ce filtre.' : 'Aucune inscription enregistrée.'}</p>`;
   const ef = $('[data-edit-form]', recordsBody);
   if (ef) { enhanceCombos(ef); refreshCommuneSelects(); $$('.stepper input', ef).forEach(syncStepper); onEnter(ef, () => saveEdit(ef)); }
 }
@@ -2599,26 +2644,57 @@ recordsBody.addEventListener('click', e => {
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
   else if (btn.dataset.act === 'csv') download('BADR_TPE_' + r.id + '.csv', toCsv([r]), 'text/csv');
   else if (btn.dataset.act === 'delete') openDelete(id);
+  else if (btn.dataset.act === 'reopen') setStatus(id, false);
   else if (btn.dataset.act === 'edit' && !editingId) {
     morphCard(id, () => { editingId = id; renderRecords(); const b = $('#edit_business'); if (b) b.focus({preventScroll: true}); }, {scroll: true});
   }
 });
 recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) clearInvalid(e.target); });
+$('#regSummary').addEventListener('click', e => { const c = e.target.closest('[data-filter]'); if (!c) return; regFilter = c.dataset.filter; renderRecords(); });
+async function setStatus(id, installed){
+  const i = records.findIndex(r => r.id === id); if (i < 0) return;
+  const old = records[i], now = nowFr(), list = records.slice();
+  list[i] = Object.assign({}, old, {status: installed ? 'installed' : 'pending', installedAt: installed ? now : '', updatedAt: now,
+    history: (old.history || []).concat({date: now, action: installed ? 'TPE installé' : 'Remis en cours'})});
+  try { await saveRecords(list); morphCard(id, () => renderRecords(), {settle: true}); }
+  catch (err) { showNotice('Mise à jour impossible : ' + storageErrorText(err)); }
+}
+/* Hold 2 s on « TPE installé » to confirm (pointer + keyboard) */
+let instTimer = null, instBtn = null;
+function startInstall(btn){
+  if (instTimer || btn.classList.contains('is-done')) return;
+  instBtn = btn; btn.classList.add('is-holding');
+  instTimer = setTimeout(() => {
+    instTimer = null; btn.classList.remove('is-holding'); btn.classList.add('is-done');
+    const id = btn.closest('.ccard').dataset.id;
+    setTimeout(() => setStatus(id, true), reduceMotion() ? 0 : 250);
+  }, DELETE_HOLD_MS);
+}
+function cancelInstall(){ if (!instTimer) return; clearTimeout(instTimer); instTimer = null; if (instBtn) instBtn.classList.remove('is-holding'); instBtn = null; }
+recordsBody.addEventListener('pointerdown', e => {
+  const btn = e.target.closest('[data-install]'); if (!btn || e.button !== 0 || !e.isPrimary) return;
+  e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+  startInstall(btn);
+});
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => recordsBody.addEventListener(t, e => { if (e.target.closest && e.target.closest('[data-install]')) cancelInstall(); }));
+recordsBody.addEventListener('contextmenu', e => { if (e.target.closest('[data-install]')) e.preventDefault(); });
+recordsBody.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('[data-install]'); if (b && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); startInstall(b); } });
+recordsBody.addEventListener('keyup', e => { const b = e.target.closest && e.target.closest('[data-install]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cancelInstall(); } });
 
 /* =========================================================
    Export (TXT / CSV, download or copy)
    ========================================================= */
-const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Agence du compte', 'accountAgency'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence de suivi', 'agency'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
+const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Agence du compte', 'accountAgency'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence de suivi', 'agency'], ['Statut', 'status'], ['Date installation', 'installedAt'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
 // Quote cells and neutralise spreadsheet formulas (CSV injection) without touching phone numbers.
 function csvCell(v){ let s = str(v); if (/^[=@\t\r]/.test(s) || /^[+-](?!\d+$)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 function toCsv(list){
-  return [COLS.map(c => csvCell(c[0])).join(';')].concat(list.map(r => COLS.map(([, k]) => csvCell(k === 'consent' ? (r.consent ? 'Oui' : 'Non') : r[k])).join(';'))).join('\r\n');
+  return [COLS.map(c => csvCell(c[0])).join(';')].concat(list.map(r => COLS.map(([, k]) => csvCell(k === 'consent' ? (r.consent ? 'Oui' : 'Non') : k === 'status' ? statusLabel(r) : r[k])).join(';'))).join('\r\n');
 }
 function toTxt(list){
   if (!list.length) return 'Aucun client enregistré.';
   const labels = COLS.filter(c => c[1] !== 'consent');
   return list.map((r, i) => [list.length > 1 ? 'CLIENT ' + (i + 1) : 'FICHE CLIENT BADR TPE', '====================']
-    .concat(labels.map(([l, k]) => l + ' : ' + str(r[k])), ['', 'HISTORIQUE'], (r.history || []).map(h => '  [' + str(h.date) + '] ' + (h.action || 'Modification')))
+    .concat(labels.map(([l, k]) => l + ' : ' + (k === 'status' ? statusLabel(r) : str(r[k]))), ['', 'HISTORIQUE'], (r.history || []).map(h => '  [' + str(h.date) + '] ' + (h.action || 'Modification')))
     .join('\r\n')).join('\r\n\r\n');
 }
 function download(name, text, type){
