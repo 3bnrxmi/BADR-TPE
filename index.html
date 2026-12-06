@@ -1107,6 +1107,21 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .consent[hidden],.submit[hidden]{display:none!important}
 @media (max-width:640px){.seg label{min-width:0}.seg span{padding:0 8px;font-size:14.5px;white-space:nowrap}}
 .registration-view .section-head h1{margin:8px 0 10px;font-size:clamp(25px,4vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:500;color:var(--ink,#0e1a14)}
+/* v40 smooth scrolling: no live blur over animated layers, transform-only motion */
+.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.97)!important;padding-top:calc(9px + env(safe-area-inset-top))!important}
+.tall,.feats .tall.feat,.hcard,.convert,.registration-view .panel,.hx-nfc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.feats .tall.feat{background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.26) 45%,rgba(255,255,255,.16) 100%)}
+.registration-view .panel{background:rgba(255,255,255,.9)}
+@keyframes auroraShift{from{transform:scale(1)}to{transform:scale(1.04)}}
+.aurora-bg,.feats .aurora-bg::before{will-change:transform;backface-visibility:hidden}
+.aurora,.feats,.registration-view,.band--app,.hx{contain:paint}
+@keyframes hxPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+.hx-nfc::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:hxRing 2.4s ease-out infinite;pointer-events:none}
+@keyframes hxRing{from{transform:scale(1);opacity:.8}to{transform:scale(1.45);opacity:0}}
+/* touch devices: keep the page still while scrolling */
+@media (hover:none),(max-width:900px){
+  .aurora-bg,.feats .aurora-bg::before,.sphere,.hx-float,.float{animation:none!important}
+}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1572,7 +1587,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v39</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v40</span></span>
     </div>
   </div>
 </footer>
