@@ -1405,6 +1405,35 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   .hx-rings::after{animation:hxRipple 3.6s cubic-bezier(.2,.6,.3,1) infinite!important}
   .hx{will-change:transform!important}   /* the ripple's overlap stays inside the hero layer */
 }
+/* v55 — « Moins d'espèces » : les billets fondent et deviennent une carte BADR qui paie sur le TPE */
+.fx-cash2 .bill rect{fill:rgba(255,255,255,.14);stroke:#fff;stroke-width:1.8}.fx-cash2 .bill circle,.fx-cash2 .bill path{fill:none;stroke:#fff;stroke-width:1.5}
+.fx-cash2 .bill{transform-box:fill-box;transform-origin:center}
+.fx-cash2 .lbl{font-size:12px;font-weight:700;fill:#fff;letter-spacing:.04em}
+.fx-cash2 .ln{stroke:#fff}
+.fx-cash2 .waves path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.fx-cash2 .ok circle{fill:#fff}.fx-cash2 .ok path{fill:none;stroke:#065f46;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fx-cash2 .ok text{font-size:11.5px;font-weight:800;fill:#fff}
+.fx-cash2 .ok{transform-box:fill-box;transform-origin:center}
+.fx-cash2 .card rect:first-child{fill:rgba(255,255,255,.28);stroke:#fff;stroke-width:2}
+.fx-cash2 .card .chip{fill:#fff;opacity:.9}.fx-cash2 .card .nfc,.fx-cash2 .card .stripe{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.fx-cash2 .card text{font-size:9.5px;font-weight:800;fill:#fff;letter-spacing:.08em}
+.fx-cash2 .card{transform:translate(158px,62px) rotate(-10deg)}
+.fx-cash2 .bills,.fx-cash2 .l-cash{opacity:.0}
+/* lecture (rejouée à chaque retour à l'écran) */
+.js-anim .fx-cash2:not(.is-play) .card,.js-anim .fx-cash2:not(.is-play) .ok,.js-anim .fx-cash2:not(.is-play) .waves{opacity:0}
+.js-anim .fx-cash2 .bills,.js-anim .fx-cash2 .l-cash{opacity:1}
+.js-anim .fx-cash2.is-play .b2{animation:fxMelt .55s cubic-bezier(.5,0,.75,0) both .7s}
+.js-anim .fx-cash2.is-play .b1{animation:fxMelt .55s cubic-bezier(.5,0,.75,0) both .95s}
+.js-anim .fx-cash2.is-play .b0{animation:fxMelt .55s cubic-bezier(.5,0,.75,0) both 1.2s}
+.js-anim .fx-cash2.is-play .l-cash{animation:fxOut .4s ease both 1.3s}
+.js-anim .fx-cash2.is-play .card{animation:fxCardMorph 1.5s cubic-bezier(.3,1.1,.4,1) both 1.55s}
+.js-anim .fx-cash2.is-play .waves{animation:fxWaves .9s ease-out both 2.9s}
+.js-anim .fx-cash2.is-play .ok{animation:vxPop .45s cubic-bezier(.3,1.6,.5,1) both 3.25s}
+@keyframes fxMelt{to{transform:translate(8px,6px) scale(.15);opacity:0}}
+@keyframes fxOut{to{opacity:0}}
+@keyframes fxCardMorph{0%{transform:translate(86px,113px) scale(.25);opacity:0}25%{transform:translate(86px,113px) scale(1.08);opacity:1}40%{transform:translate(86px,113px) scale(1) rotate(0)}100%{transform:translate(158px,62px) rotate(-10deg);opacity:1}}
+@keyframes fxWaves{0%{opacity:0;transform:translateX(-6px)}50%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fx-cash2 .bills,.fx-cash2 .l-cash{opacity:0!important}.fx-cash2 .card,.fx-cash2 .ok,.fx-cash2 .waves{opacity:1!important;animation:none!important}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1583,14 +1612,16 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
    <g class="typing"><circle cx="171" cy="121" r="4.5"/><circle cx="187" cy="121" r="4.5"/><circle cx="203" cy="121" r="4.5"/></g>
    <g class="done"><circle cx="94" cy="121" r="9"/><path d="M89.8 121l3 3 5.4-6"/><text x="110" y="126">Résolu par votre conseiller</text></g></g>
 </svg></article>
-      <article class="tall feat" data-reveal style="--d:0.30s"><h3>Moins d’espèces en caisse</h3><p>Moins de monnaie à rendre, moins de risques.</p><svg class="vxl fx fx-cash" viewBox="0 0 320 170" aria-hidden="true">
-  <path class="ln dr" d="M30 92H160V160H30Z" pathLength="1"/><path class="ln dr" d="M22 92H168" pathLength="1"/>
-  <g class="bill b0"><rect x="52" y="120" width="78" height="30" rx="4"/><circle cx="91" cy="135" r="7"/></g><g class="bill b1"><rect x="55" y="111" width="78" height="30" rx="4"/><circle cx="94" cy="126" r="7"/></g><g class="bill b2"><rect x="58" y="102" width="78" height="30" rx="4"/><circle cx="97" cy="117" r="7"/></g><g class="bill b3"><rect x="61" y="93" width="78" height="30" rx="4"/><circle cx="100" cy="108" r="7"/></g>
-  <text class="lbl" x="196" y="64">Paiements carte</text>
-  <rect class="gauge-bg" x="196" y="76" width="100" height="16" rx="8"/>
-  <rect class="gauge" x="196" y="76" width="100" height="16" rx="8"/>
-  <text class="pct" x="196" y="128">80 %</text>
-  <text class="lbl2" x="196" y="148">des ventes par carte</text>
+      <article class="tall feat" data-reveal style="--d:0.30s"><h3>Moins d’espèces en caisse</h3><p>Moins de monnaie à rendre, moins de risques.</p><svg class="vxl fx fx-cash2" viewBox="0 0 320 170" aria-hidden="true">
+  <g class="bills"><g class="bill b0"><rect x="46" y="112" width="80" height="34" rx="5"/><circle cx="86" cy="129" r="7.5"/><path d="M56 120v18M116 120v18"/></g><g class="bill b1"><rect x="40" y="96" width="80" height="34" rx="5"/><circle cx="80" cy="113" r="7.5"/><path d="M50 104v18M110 104v18"/></g><g class="bill b2"><rect x="52" y="80" width="80" height="34" rx="5"/><circle cx="92" cy="97" r="7.5"/><path d="M62 88v18M122 88v18"/></g></g>
+  <text class="lbl l-cash" x="86" y="164" text-anchor="middle">Espèces</text>
+  <path class="ln dr" d="M232 30h52a10 10 0 0 1 10 10v114a10 10 0 0 1-10 10h-52a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10Z" pathLength="1"/>
+  <path class="ln dr" d="M236 30v-8h44v8" pathLength="1"/>
+  <rect class="ln dr" x="231" y="44" width="54" height="50" rx="5" pathLength="1"/>
+  <path class="ln dr" d="M236 108h10M253 108h10M270 108h10M236 120h10M253 120h10M270 120h10M236 132h10M253 132h10M270 132h10" pathLength="1"/>
+  <g class="waves"><path d="M208 52a10 10 0 0 1 0 14"/><path d="M214 47a17 17 0 0 1 0 24"/></g>
+  <g class="ok"><circle cx="258" cy="63" r="10"/><path d="M253.2 63.2l3.3 3.3 6.2-6.6"/><text x="258" y="88" text-anchor="middle">Payé</text></g>
+  <g class="card"><rect x="-38" y="-24" width="76" height="48" rx="7"/><rect class="chip" x="-28" y="-9" width="13" height="10" rx="2"/><path class="nfc" d="M-8 -6a5 5 0 0 1 0 8M-4 -9a10 10 0 0 1 0 14"/><path class="stripe" d="M-28 12h34"/><text x="28" y="-11" text-anchor="end">BADR</text></g>
 </svg></article>
     </div>
   </div>
