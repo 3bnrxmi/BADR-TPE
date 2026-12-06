@@ -1246,6 +1246,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 #receiptActions:not([hidden]) #newRequestBtn{animation:fadeUp .45s ease-out .75s both}
 @keyframes sendPop{0%{opacity:0;transform:translateY(18px) scale(.92)}60%{opacity:1}100%{opacity:1;transform:none}}
 .reg-summary{display:block!important;max-width:980px;margin:0 auto 14px}
+.reg-summary[hidden]{display:none!important}
 .seg-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;background:#fff;border:1px solid #dbe7df;box-shadow:0 1px 2px rgba(16,40,28,.05)}
 .seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:#065f46;box-shadow:0 4px 12px -4px rgba(6,95,70,.5);transform:translateX(calc(var(--i)*100%));transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
 .seg-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 6px;border:0;background:none;border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;color:#33463c;cursor:pointer;transition:color .25s}
@@ -1280,6 +1281,79 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .tpe-box:not(.is-open) .tpe-body{display:none}
 .tpe-box.is-open .tpe-body{margin-top:10px;animation:fadeUp .28s ease-out both}
 @media (prefers-reduced-motion:reduce){.seg-ind,.chev{transition:none}#receiptActions .send-box,#receiptActions .next-steps li,#receiptActions #newRequestBtn,.ccard-body,.tpe-body{animation:none!important}}
+/* v47 — assistant 4 étapes, champs guidés, outils du registre, suivi, corbeille */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wiz-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px;font-size:13px;font-weight:700;color:#1f2937}
+.wiz-head b{font-size:12px;color:#065f46;font-variant-numeric:tabular-nums}
+.wiz-track{position:relative;height:6px;border-radius:99px;background:#e3eee7;overflow:hidden;margin-bottom:18px}
+.wiz-track i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#065f46,#14a06b);transform-origin:0 50%;transform:scaleX(var(--p,.25));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wiz ol{grid-template-columns:repeat(4,1fr)!important}
+.wiz-bar{left:12.5%!important;right:12.5%!important;top:calc(16px + 41px)!important}
+.wiz li span{font-size:12px;text-align:center}
+.fhint{display:block;margin:6px 2px 0;font-size:12.5px;color:#5d6f65;line-height:1.35}
+.is-invalid~.fhint,.phone-input:has(.is-invalid)~.fhint{display:none}
+.control.is-ok,.combo-trigger.is-ok{border-color:#3fa874!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-right:42px!important}
+.combo-trigger.is-ok{background-position:right 44px center!important}
+.phone-input:has(.control.is-ok){border-color:#3fa874!important}
+.review{display:grid;gap:12px}
+.rv-intro{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:13.5px;font-weight:700}
+.rv-intro .icon{width:18px;height:18px}
+.rv-block{border:1px solid #dbe7df;border-radius:14px;background:#fff;padding:12px 14px;animation:fadeUp .35s ease-out both}
+.rv-block:nth-child(3){animation-delay:.06s}.rv-block:nth-child(4){animation-delay:.12s}
+.rv-block header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rv-block h4{margin:0;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#065f46}
+.rv-edit{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #dbe7df;background:#f9fafb;color:#1f2937;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.rv-edit .icon{width:15px;height:15px}
+.rv-block dl{margin:0;display:grid;gap:0}
+.rv-block dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed #e3eee7;font-size:13.5px}
+.rv-block dl div:first-child{border-top:0}
+.rv-block dt{color:#5d6f65}.rv-block dd{margin:0;font-weight:700;color:#1f2937;text-align:right}
+.reg-tools{max-width:980px;margin:0 auto 10px;display:grid;gap:8px}
+.reg-search{position:relative;display:block}
+.reg-search .icon{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:#5d6f65;pointer-events:none}
+.reg-search input{width:100%;min-height:48px;padding:0 14px 0 42px;border:1px solid #dbe7df;border-radius:14px;background:#fff;font:inherit;font-size:15px;color:#1f2937;outline:0;-webkit-appearance:none;appearance:none}
+.reg-search input:focus{border-color:#065f46;box-shadow:0 0 0 3px rgba(6,95,70,.14)}
+.reg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reg-sel .combo-trigger{min-height:46px!important;border-radius:14px!important;border-color:#dbe7df!important;font-size:13.5px!important;padding-left:14px!important}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #dbe7df;background:#fff;color:#1f2937;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.tool-btn .icon{width:17px;height:17px}
+.tool-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#f3f4f6;font-size:11.5px}
+.tool-btn.is-on{background:#92400e;border-color:#92400e;color:#fff}.tool-btn.is-on b{background:rgba(255,255,255,.2);color:#fff}
+#regFold.is-open .chev{transform:rotate(180deg)}
+.tool-btn[hidden]{display:none}
+.reg-row--btns:has(#regFold[hidden]){grid-template-columns:1fr}
+.ccard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f3f4f6;color:#374151;font-size:11.5px;font-weight:700}
+.tag .icon{width:13px;height:13px}
+.tag--late{background:#fef2f2;color:#b91c1c}
+.tag--stage{background:#ecfdf5;color:#065f46}
+.tag--rdv{background:#fffbeb;color:#92400e}
+.tag--trash{background:#fff7ed;color:#92400e}
+.follow{margin-top:12px;padding:14px;border:1px solid #dbe7df;border-radius:14px;background:#fff}
+.follow h5{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#1f2937}
+.follow h5 .icon{width:17px;height:17px;color:#065f46}
+.follow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.follow-steps button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding:6px 4px;border-radius:12px;border:1px solid #dbe7df;background:#f9fafb;color:#374151;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.follow-steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5e7eb;font-style:normal;font-size:11px;transition:inherit}
+.follow-steps .is-past{color:#065f46;border-color:#bfe3d0;background:#f0fdf6}.follow-steps .is-past i{background:#bfe3d0}
+.follow-steps .is-on{background:#065f46;border-color:#065f46;color:#fff}.follow-steps .is-on i{background:#e6b800;color:#1f2937}
+.follow-field{display:grid;gap:6px;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5d6f65}
+.follow-field>span{display:flex;align-items:center;gap:6px}.follow-field .icon{width:15px;height:15px}
+.follow-field .control{min-height:46px;font-size:15px;text-transform:none;letter-spacing:0;font-weight:500}
+.follow-field textarea.control{resize:vertical;min-height:70px;line-height:1.4}
+.follow--note .follow-field{margin-top:0}
+.note-bar{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:8px}
+.note-bar[hidden]{display:none}.note-bar .btn{min-height:44px}
+.trash-note{display:flex;align-items:center;gap:8px;max-width:980px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;background:#fff7ed;color:#92400e;font-size:13px;font-weight:600}
+.trash-note .icon{width:16px;height:16px}
+.ccard--trash .ccard-mini,.ccard--trash .ccard-toggle{display:none}
+.ccard--trash{opacity:.92}
+.trash-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
+.trash-actions .btn{min-height:46px}
+.modal-sep{margin:8px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12.5px;color:#5d6f65;text-align:center}
+.lock-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:200;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:14px;background:#1f2937;color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.lock-toast.is-on{transform:translate(-50%,0)}
+.lock-toast .icon{width:18px;height:18px;color:#e6b800;flex:none}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1571,10 +1645,12 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 
     <div class="panel">
       <h2>Demander à être recontacté</h2>
-      <p class="sub">3 étapes, environ 1 minute. Les champs marqués <span class="req">*</span> sont obligatoires.</p>
+      <p class="sub">4 étapes, environ 1 minute. Les champs marqués <span class="req">*</span> sont obligatoires.</p>
       <div class="wiz" aria-label="Étapes de la demande">
+        <div class="wiz-head"><span id="wizLabel" aria-live="polite">Étape 1 sur 4 · Commerce</span><b id="wizPct">25 %</b></div>
+        <div class="wiz-track" aria-hidden="true"><i id="wizTrack"></i></div>
         <div class="wiz-bar" id="wizBar" aria-hidden="true"><i></i></div>
-        <ol id="wizSteps"><li class="is-on" aria-current="step"><b>1</b><span>Commerce</span></li><li><b>2</b><span>Contact</span></li><li><b>3</b><span>Adresse</span></li></ol>
+        <ol id="wizSteps"><li class="is-on" aria-current="step"><b>1</b><span>Commerce</span></li><li><b>2</b><span>Contact</span></li><li><b>3</b><span>Adresse</span></li><li><b>4</b><span>Vérification</span></li></ol>
       </div>
       <form id="leadForm" novalidate>
         <div class="fields" id="leadFields"></div>
@@ -1650,6 +1726,17 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div></div>
   </div>
   <section class="requests" id="localRegister" hidden aria-label="Demandes enregistrées">
+    <div class="reg-tools" id="regTools">
+      <label class="reg-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Rechercher</span><input type="search" id="regSearch" placeholder="Nom, téléphone, réf., commune…" autocomplete="off" spellcheck="false"></label>
+      <div class="reg-row">
+        <div class="reg-sel"><span class="sr-only" id="regAgencyL">Agence</span><select id="regAgency" data-combo="plain" aria-labelledby="regAgencyL"><option value="all" selected>Toutes les agences</option><option value="AFI 425 Blida">AFI 425 Blida</option><option value="ALE 426 Blida">ALE 426 Blida</option><option value="ALE 427 Ouled Yaïch">ALE 427 Ouled Yaïch</option><option value="ALE 428 Meftah">ALE 428 Meftah</option><option value="ALE 429 Boufarik">ALE 429 Boufarik</option><option value="ALE 430 Bouinan">ALE 430 Bouinan</option><option value="ALE 435 El Affroun">ALE 435 El Affroun</option><option value="ALE 436 Larbaa">ALE 436 Larbaa</option><option value="ALE 441 Mouzaïa">ALE 441 Mouzaïa</option><option value="ALE 444 Bougara">ALE 444 Bougara</option><option value="ALE 447 Blida">ALE 447 Blida</option></select></div>
+        <div class="reg-sel"><span class="sr-only" id="regSortL">Trier</span><select id="regSort" data-combo="plain" aria-labelledby="regSortL"><option value="new">Plus récentes</option><option value="old">Plus anciennes</option><option value="wait">Plus de TPE en attente</option><option value="rdv">RDV le plus proche</option></select></div>
+      </div>
+      <div class="reg-row reg-row--btns">
+        <button type="button" class="tool-btn" id="regFold"><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span>Tout ouvrir</span></button>
+        <button type="button" class="tool-btn" id="regTrash" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Corbeille</span><b id="trashCount">0</b></button>
+      </div>
+    </div>
     <div class="reg-summary" id="regSummary" role="group" aria-label="Filtrer par statut"></div>
     <div class="cards" id="recordsBody"></div>
     <p class="note">L’historique des modifications est conservé dans chaque fiche. Les données sont enregistrées uniquement dans le navigateur de cet appareil et ne sont pas synchronisées entre les appareils.</p>
@@ -1663,14 +1750,14 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     <div class="delete-before">
       <h3 id="deleteTitle">Supprimer cette inscription ?</h3>
       <div class="warning"><div class="warning-icon" aria-hidden="true">!</div><div><strong id="deleteName">Inscription client</strong><small id="deleteRef">Cette action est définitive.</small></div></div>
-      <p>La fiche client et tout son historique seront supprimés de ce navigateur.</p>
+      <p id="deleteText">La fiche ira dans la corbeille : elle reste récupérable pendant 30 jours.</p>
       <button type="button" class="hold" id="deleteHold" aria-describedby="deleteHint"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">Supprimer</span><span class="hold-label hold-label--over" aria-hidden="true">Supprimer</span></button>
       <p class="hold-hint" id="deleteHint">Maintenez le bouton pendant 2 secondes pour confirmer.</p>
     </div>
     <div class="delete-success" role="status" aria-live="polite">
       <svg class="trash" viewBox="0 0 100 100" aria-hidden="true"><path class="t-handle" pathLength="1" d="M35 20h30"/><path class="t-lid" pathLength="1" d="M18 29h64"/><path class="t-body" pathLength="1" d="M27 31l5 54h36l5-54"/><path class="t-x" pathLength="1" d="M41 47l18 18"/><path class="t-x" pathLength="1" d="M59 47L41 65"/></svg>
       <h3>Suppression réussie !</h3>
-      <p>L’inscription et son historique ont été supprimés.</p>
+      <p id="deleteDone">La fiche a été placée dans la corbeille.</p>
     </div>
   </div>
 </dialog>
@@ -1697,6 +1784,10 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
       <button type="button" class="btn" data-export="txt">TXT</button>
       <button type="button" class="btn" data-export="csv">CSV</button>
       <button type="button" class="btn btn--ghost span-2" data-export="copy">Copier (pour Excel ou e-mail)</button>
+      <p class="modal-sep span-2">Sauvegarde complète de l’appareil (toutes les fiches, historique et corbeille)</p>
+      <button type="button" class="btn btn--neutral" data-export="backup">Sauvegarder</button>
+      <button type="button" class="btn btn--neutral" data-export="restore">Restaurer</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
       <button type="button" class="btn btn--neutral span-2" data-close>Annuler</button>
     </div>
     <p class="modal-status" id="exportStatus" role="status" aria-live="polite"></p>
@@ -2085,8 +2176,10 @@ syncHeader();
 const wilayaOptions = sel => '<option value="">Choisir une wilaya…</option>' + WILAYAS.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${c} — ${esc(n)}</option>`).join('');
 const agencyOptions = (sel, near) => '<option value="">Choisir une agence…</option>' + AGENCIES.map(a => `<option value="${esc(a)}"${a === sel ? ' selected' : ''}>${esc(a)}${a === near ? ' · la plus proche' : ''}</option>`).join('');
 const activityOptions = sel => '<option value="">Choisir…</option>' + ACTIVITIES.map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
+const HINTS = {business: 'Le nom inscrit sur votre enseigne.', phone: '9 chiffres, commence par 5, 6 ou 7.', email: 'Pour recevoir une copie de la demande.', address: 'Ex. Cité 100 logements, près de la poste.', rc: 'Si vous l’avez sous la main, sinon laissez vide.', lastName: '', firstName: ''};
 function fieldsHtml(p, r = {}){
   const id = n => p + n;
+  const hint = n => HINTS[n] ? `<small class="fhint">${HINTS[n]}</small>` : '';
   const lbl = (n, ic, text, req = true) => `<label class="field-label" for="${id(n)}">${icon(ic)}<span>${text}</span>${req ? '<span class="req" aria-hidden="true">*</span>' : '<span class="opt">facultatif</span>'}</label>`;
   const input = (n, attrs, val) => `<input class="control" id="${id(n)}" name="${n}" value="${esc(val)}" ${attrs}>`;
   const seg = (n, ic, text, opts, val, req) => `<fieldset class="seg-field" id="${id(n)}" data-radio="${n}"><legend class="field-label">${icon(ic)}<span>${text}</span>${req ? '<span class="req" aria-hidden="true">*</span>' : ''}</legend><div class="seg">${opts.map(o => `<label><input type="radio" name="${n}" value="${esc(o)}"${o === val ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
@@ -2094,7 +2187,7 @@ function fieldsHtml(p, r = {}){
   const lastName = r.lastName !== undefined ? r.lastName : (!r.firstName ? r.contact : '');
   return `
   <div class="step-group" data-step="1">
-    <div class="fcell full">${lbl('business', 'shop', 'Raison sociale')}${input('business', 'maxlength="120" placeholder="Nom du commerce…" autocomplete="organization"', r.business)}</div>
+    <div class="fcell full">${lbl('business', 'shop', 'Raison sociale')}${input('business', 'maxlength="120" placeholder="Nom du commerce…" autocomplete="organization"', r.business)}${hint('business')}</div>
     <div class="fcell">${lbl('activity', 'chart', 'Secteur d’activité')}<select class="control" id="${id('activity')}" name="activity" data-combo="plain">${activityOptions(r.activity || '')}</select></div>
     <div class="fcell">${lbl('quantity', 'terminal', 'Nombre de TPE')}<div class="stepper">
       <button type="button" data-step="-1" aria-label="Diminuer le nombre de TPE"${qty <= QTY_MIN ? ' disabled' : ''}>−</button>
@@ -2103,13 +2196,13 @@ function fieldsHtml(p, r = {}){
     </div></div>
     <div class="fcell full">${seg('hasAccount', 'bank', 'Avez-vous un compte BADR ?', ['Oui', 'Non'], r.hasAccount, true)}</div>
     <div class="fcell full" data-when-account${r.hasAccount === 'Oui' ? '' : ' hidden'}>${lbl('accountAgency', 'bank', 'Dans quelle agence ?')}<select class="control" id="${id('accountAgency')}" name="accountAgency" data-combo="plain">${agencyOptions(r.accountAgency || '', '')}</select></div>
-    <div class="fcell full">${lbl('rc', 'note', 'N° du registre de commerce', false)}${input('rc', 'maxlength="40" placeholder="Ex. 09/00-1234567 A 22" autocomplete="off" spellcheck="false"', r.rc)}</div>
+    <div class="fcell full">${lbl('rc', 'note', 'N° du registre de commerce', false)}${input('rc', 'maxlength="40" placeholder="Ex. 09/00-1234567 A 22" autocomplete="off" spellcheck="false"', r.rc)}${hint('rc')}</div>
   </div>
   <div class="step-group" data-step="2">
     <div class="fcell">${lbl('lastName', 'user', 'Nom')}${input('lastName', 'maxlength="60" placeholder="Nom de famille…" autocomplete="family-name"', lastName)}</div>
     <div class="fcell">${lbl('firstName', 'user', 'Prénom')}${input('firstName', 'maxlength="60" placeholder="Prénom…" autocomplete="given-name"', r.firstName)}</div>
-    <div class="fcell">${lbl('phone', 'phone', 'Téléphone mobile')}<div class="phone-input"><span class="phone-prefix" aria-hidden="true">🇩🇿 <b>+213</b></span>${input('phone', `type="tel" inputmode="numeric" maxlength="10" placeholder="5XXXXXXXX" autocomplete="tel-national" aria-describedby="${id('phoneHint')}"`, normalizePhone(r.phone))}</div><span class="visually-hidden" id="${id('phoneHint')}">9 chiffres après +213, commençant par 5, 6 ou 7.</span></div>
-    <div class="fcell">${lbl('email', 'mail', 'Adresse e-mail', false)}${input('email', 'type="email" maxlength="160" placeholder="exemple@domaine.com" autocomplete="email" spellcheck="false"', r.email)}</div>
+    <div class="fcell">${lbl('phone', 'phone', 'Téléphone mobile')}<div class="phone-input"><span class="phone-prefix" aria-hidden="true">🇩🇿 <b>+213</b></span>${input('phone', `type="tel" inputmode="numeric" maxlength="10" placeholder="5XXXXXXXX" autocomplete="tel-national" aria-describedby="${id('phoneHint')}"`, normalizePhone(r.phone))}</div><span class="visually-hidden" id="${id('phoneHint')}">9 chiffres après +213, commençant par 5, 6 ou 7.</span>${hint('phone')}</div>
+    <div class="fcell">${lbl('email', 'mail', 'Adresse e-mail', false)}${input('email', 'type="email" maxlength="160" placeholder="exemple@domaine.com" autocomplete="email" spellcheck="false"', r.email)}${hint('email')}</div>
     <div class="fcell full">${seg('callback', 'calendar', 'Quand préférez-vous être rappelé ?', ['Matin', 'Après-midi', 'Indifférent'], r.callback || 'Indifférent', false)}</div>
   </div>
   <div class="step-group" data-step="3">
@@ -2117,7 +2210,7 @@ function fieldsHtml(p, r = {}){
       <div class="fcell"><span class="field-label">${icon('pin')}<span>Wilaya</span></span><div class="control control--static"><b>09</b>Blida</div><input type="hidden" name="wilaya" value="09"></div>
       <div class="fcell">${lbl('commune', 'city', 'Commune')}<select class="control" id="${id('commune')}" name="commune" data-combo="search" data-search-placeholder="Rechercher une commune…" data-selected="${esc(r.commune)}"><option value="">Choisir d’abord une wilaya…</option></select></div>
     </div>
-    <div class="fcell full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}</div>
+    <div class="fcell full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}${hint('address')}</div>
     <div class="fcell full">${lbl('agency', 'bank', 'Agence BADR qui suivra votre demande')}<select class="control" id="${id('agency')}" name="agency" data-combo="plain" data-auto="${r.agency ? '' : '1'}">${agencyOptions(r.agency || '', NEAREST_AGENCY[r.commune] || '')}</select><p class="field-hint" data-agency-hint${NEAREST_AGENCY[r.commune] ? '' : ' hidden'}>${icon('pin')}<span>Agence la plus proche de ${esc(r.commune || '')} : <b>${esc(NEAREST_AGENCY[r.commune] || '')}</b>. Vous pouvez en choisir une autre.</span></p></div>
   </div>`;
 }
@@ -2135,7 +2228,7 @@ function readForm(f){
 }
 
 const form = $('#leadForm'), submitBtn = $('#submitBtn'), message = $('#message');
-$('#leadFields').innerHTML = fieldsHtml('', {});
+$('#leadFields').innerHTML = fieldsHtml('', {}) + '<div class="step-group" data-step="4"><div class="fcell full"><div class="review" id="review" aria-live="polite"></div></div></div>';
 
 /* Quantity steppers */
 function syncStepper(input){
@@ -2421,6 +2514,10 @@ document.addEventListener('change', e => {
   const fs = e.target.closest && e.target.closest('fieldset.seg-field');
   if (fs && fs.classList.contains('is-invalid')) clearInvalid(fs);
 });
+const fieldOk = x => { const v = str(x.value).trim(); if (!v) return false; if (x.name === 'phone') return /^[5-7]\d{8}$/.test(normalizePhone(v)); if (x.name === 'email') return x.checkValidity(); return x.name !== 'quantity' && v.length >= 2; };
+const markOk = x => { if (x && x.matches && x.matches('input.control')) x.classList.toggle('is-ok', fieldOk(x)); };
+document.addEventListener('input', e => markOk(e.target));
+document.addEventListener('change', e => { const t = e.target; if (t.matches && t.matches('select[data-combo]') && t.closest('form')) { const c = t.closest('.combo'), tr = c && $('.combo-trigger', c); if (tr) tr.classList.toggle('is-ok', !!t.value); } });
 form.addEventListener('input', e => {
   if (e.target.classList.contains('is-invalid')) clearInvalid(e.target);
   if (e.target.id === 'consent') { $('#consentLabel').classList.remove('is-invalid'); clearInvalid(e.target); }
@@ -2490,6 +2587,10 @@ async function saveRecords(list){
   }
   records = list;   // memory mode
 }
+async function purgeTrash(){
+  const lim = Date.now() - TRASH_DAYS * DAY, keep = records.filter(r => !r.deletedAt || r.deletedAt > lim);
+  if (keep.length !== records.length) { try { await saveRecords(keep); } catch (_) {} }
+}
 async function initStorage(){
   if (location.protocol === 'file:') {
     try { records = compact(readLS()); setMode('file'); } catch (err) { setMode('memory', err); }
@@ -2508,6 +2609,7 @@ async function initStorage(){
       try { records = compact(readLS()); setMode('localStorage', err); } catch (fb) { setMode('memory', fb); }
     }
   }
+  await purgeTrash();
   renderRecords();
 }
 const storageReady = () => storageInit || (storageInit = initStorage());
@@ -2582,7 +2684,8 @@ function resetLeadForm(){
   if (form.elements.agency) { form.elements.agency.dataset.auto = '1'; }
   const accCell = $('[data-when-account]', form); if (accCell) accCell.hidden = true;
   const hint = $('[data-agency-hint]', form); if (hint) hint.hidden = true;
-  $$('input.control', form).forEach(x => { delete x.dataset.touched; });
+  $$('input.control', form).forEach(x => { delete x.dataset.touched; x.classList.remove('is-ok'); });
+  $$('.combo-trigger.is-ok', form).forEach(x => x.classList.remove('is-ok'));
   $$('.stepper input', form).forEach(syncStepper);
   $$('select[data-combo]', form).forEach(syncCombo);
   fillCommunes(form.elements.commune, '09'); suggestAgency(form);
@@ -2639,9 +2742,13 @@ function showStep(n, focus){
   wizStep = n;
   $$('#leadFields > .step-group').forEach(g => { g.hidden = +g.dataset.step !== n; });
   wizSteps.forEach((li, i) => { li.classList.toggle('is-on', i + 1 === n); li.classList.toggle('is-done', i + 1 < n); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-  $('#wizBar').style.setProperty('--p', ((n - 1) / 2));
-  wizBack.hidden = n === 1; wizNext.hidden = n === 3;
-  $('#consentLabel').hidden = n !== 3; submitBtn.hidden = n !== 3;
+  $('#wizBar').style.setProperty('--p', ((n - 1) / 3));
+  $('#wizTrack').style.setProperty('--p', n / 4);
+  $('#wizLabel').textContent = `Étape ${n} sur 4 · ${WIZ_NAMES[n - 1]}`; $('#wizPct').textContent = (n * 25) + ' %';
+  wizBack.hidden = n === 1; wizNext.hidden = n === 4;
+  wizNext.firstChild.textContent = n === 3 ? 'Vérifier' : 'Suivant';
+  $('#consentLabel').hidden = n !== 4; submitBtn.hidden = n !== 4;
+  if (n === 4) renderReview();
   setMessage('');
   if (focus) {
     const top = $('.panel').getBoundingClientRect().top - headerHeight() - 12;
@@ -2650,16 +2757,26 @@ function showStep(n, focus){
     if (first) setTimeout(() => first.focus({preventScroll: true}), reduceMotion() ? 0 : 250);
   }
 }
+const WIZ_NAMES = ['Commerce', 'Contact', 'Adresse', 'Vérification'];
+function renderReview(){
+  const d = readForm(form), row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
+  const block = (n, title, rows) => `<section class="rv-block"><header><h4>${title}</h4><button type="button" class="rv-edit" data-goto="${n}">${icon('note')}Modifier</button></header><dl>${rows}</dl></section>`;
+  $('#review').innerHTML = `<p class="rv-intro">${icon('check')}Vérifiez vos informations avant d’envoyer la demande.</p>`
+    + block(1, 'Commerce', row('Raison sociale', d.business) + row('Activité', d.activity) + row('Nombre de TPE', d.quantity + ' TPE') + row('Compte BADR', d.hasAccount === 'Oui' ? 'Oui · ' + d.accountAgency : d.hasAccount) + (d.rc ? row('Registre de commerce', d.rc) : ''))
+    + block(2, 'Contact', row('Responsable', d.contact) + row('Téléphone', formatPhone(d.phone)) + (d.email ? row('E-mail', d.email) : '') + row('Rappel', d.callback || 'Indifférent'))
+    + block(3, 'Adresse', row('Commune', d.commune ? d.commune + ' (Blida)' : '') + row('Adresse', d.address) + row('Agence de suivi', d.agency));
+}
+$('#leadFields').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) showStep(+b.dataset.goto, true); });
 function wizGo(n){
   if (n > wizStep) { const invalid = validate(form, false); if (invalid.length) { setMessage(invalidMessage(invalid), 'error'); return; } }
-  showStep(Math.max(1, Math.min(3, n)), true);
+  showStep(Math.max(1, Math.min(4, n)), true);
 }
 wizNext.addEventListener('click', () => wizGo(wizStep + 1));
 wizBack.addEventListener('click', () => wizGo(wizStep - 1));
 wizSteps.forEach((li, i) => li.addEventListener('click', () => { if (i + 1 < wizStep) wizGo(i + 1); }));
 showStep(1, false);
 submitBtn.addEventListener('click', submitLead);
-onEnter(form, () => (wizStep < 3 ? wizGo(wizStep + 1) : submitLead()));
+onEnter(form, () => (wizStep < 4 ? wizGo(wizStep + 1) : submitLead()));
 $('#newRequestBtn').addEventListener('click', newRequest);
 
 /* =========================================================
@@ -2678,15 +2795,45 @@ let regFilter = 'all';
 const openCards = new Set(), tpeState = new Map();   // fiches ouvertes / sections TPE ouvertes-fermées (choix du conseiller)
 const CHEV = '<svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>';
 const tpeOpen = r => tpeState.has(r.id) ? tpeState.get(r.id) : !isInstalled(r);
+let regQuery = '', regAgency = '', regSort = 'new', showTrash = false;
+const TRASH_DAYS = 30, LATE_DAYS = 7, DAY = 864e5;
+const liveRecs = () => records.filter(r => !r.deletedAt), trashed = () => records.filter(r => r.deletedAt);
+const foldTxt = v => str(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function frTime(t){ const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(str(t)); return m ? new Date(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime() : NaN; }
+function created(r){ const t = frTime(r.createdAt); if (!isNaN(t)) return t; const b = parseInt(str(r.id).split('-')[1], 36); return isNaN(b) ? 0 : b; }
+function ageLabel(ms){ const d = Math.floor(ms / DAY); if (d <= 0) { const h = Math.floor(ms / 36e5); return h <= 0 ? 'à l’instant' : `il y a ${h} h`; } return d === 1 ? 'hier' : `il y a ${d} j`; }
+const rdvTime = r => (r.rdvDate ? new Date(r.rdvDate + 'T23:59:59').getTime() : NaN);
+const rdvFr = r => (r.rdvDate ? r.rdvDate.split('-').reverse().join('/') : '');
+const STAGES = [['new', 'Nouvelle'], ['called', 'Client appelé'], ['rdv', 'RDV fixé']];
+const stageOf = r => r.stage || 'new';
+function matches(r){
+  if (regAgency && r.agency !== regAgency) return false;
+  if (!regQuery) return true;
+  const q = foldTxt(regQuery), qd = regQuery.replace(/\D/g, '').replace(/^(213|0)/, '');
+  return [r.business, r.contact, r.id, r.commune, r.activity, r.agency, r.address].some(v => foldTxt(v).includes(q)) || (qd.length >= 3 && str(r.phone).replace(/\D/g, '').includes(qd));
+}
+function sorted(list){
+  const by = {new: (a, b) => created(b) - created(a), old: (a, b) => created(a) - created(b),
+    wait: (a, b) => (ordered(b) - instCount(b)) - (ordered(a) - instCount(a)) || created(b) - created(a),
+    rdv: (a, b) => (isNaN(rdvTime(a)) ? 1e15 : rdvTime(a)) - (isNaN(rdvTime(b)) ? 1e15 : rdvTime(b)) || created(b) - created(a)}[regSort];
+  return list.slice().sort(by);
+}
+const viewList = () => sorted(liveRecs().filter(matches).filter(r => regFilter === 'all' || (regFilter === 'installed') === isInstalled(r)));
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
   const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
     : isPartial(r) ? `<span class="status status--part"><i></i>Partiel · ${instCount(r)}/${ordered(r)}</span>`
     : `<span class="status status--wait"><i></i>En cours</span>`;
   const open = r.id === editingId || openCards.has(r.id);
-  const mini = `<div class="ccard-mini" aria-hidden="true"><span><b>${instCount(r)}</b>/${ordered(r)} TPE installés</span><i style="--p:${instCount(r) / ordered(r)}"></i></div>`;
+  const age = Date.now() - created(r), late = !isInstalled(r) && age > LATE_DAYS * DAY, rt = rdvTime(r);
+  const rdvLate = !isInstalled(r) && !isNaN(rt) && rt < Date.now();
+  const badges = r.deletedAt ? `<span class="tag tag--trash">Supprimée ${esc(ageLabel(Date.now() - r.deletedAt))} · effacée dans ${Math.max(0, TRASH_DAYS - Math.floor((Date.now() - r.deletedAt) / DAY))} j</span>`
+    : `<span class="tag${late ? ' tag--late' : ''}" title="Demande reçue le ${esc(r.createdAt || '')}">${icon('calendar')}${esc(ageLabel(age))}</span>`
+    + (!isInstalled(r) && stageOf(r) !== 'new' ? `<span class="tag tag--stage">${stageOf(r) === 'called' ? icon('phone') + 'Client appelé' : icon('check') + 'RDV fixé'}</span>` : '')
+    + (!isInstalled(r) && r.rdvDate ? `<span class="tag${rdvLate ? ' tag--late' : ' tag--rdv'}">${rdvLate ? 'RDV dépassé · ' : 'RDV · '}${esc(rdvFr(r))}</span>` : '');
+  const mini = `<div class="ccard-tags">${badges}</div><div class="ccard-mini" aria-hidden="true"><span><b>${instCount(r)}</b>/${ordered(r)} TPE installés</span><i style="--p:${instCount(r) / ordered(r)}"></i></div>`;
   const tog = r.id === editingId ? '' : `<button type="button" class="ccard-toggle" data-toggle-card aria-expanded="${open}" aria-label="${open ? 'Réduire' : 'Ouvrir'} la fiche ${esc(r.business || '')}">${CHEV}</button>`;
-  return `<div class="ccard-head"${r.id === editingId ? '' : ' data-head'}>${tog}<div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
+  return `<div class="ccard-head"${r.id === editingId ? '' : ' data-head'}>${tog}<div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}${mini}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
 }
 function cardHtml(r){
   if (r.id === editingId) {
@@ -2697,6 +2844,15 @@ function cardHtml(r){
   }
   const d = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
+  if (r.deletedAt) return `<article class="ccard ccard--trash" data-id="${esc(r.id)}">${cardHead(r)}
+    <div class="trash-actions"><button type="button" class="btn" data-act="restore">Restaurer</button><button type="button" class="btn btn--ghost-danger" data-act="purge">Supprimer définitivement</button></div></article>`;
+  const stage = stageOf(r);
+  const follow = isInstalled(r) ? '' : `<section class="follow" aria-label="Suivi du traitement">
+      <h5>${icon('call')}Suivi du traitement</h5>
+      <div class="follow-steps" role="group" aria-label="Étape du suivi">${STAGES.map(([k, l], i) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}" class="${stage === k ? 'is-on' : ''}${STAGES.findIndex(x => x[0] === stage) > i ? ' is-past' : ''}"><i>${i + 1}</i>${l}</button>`).join('')}</div>
+      <label class="follow-field"><span>Date du RDV d’installation</span><input type="date" class="control" data-rdv value="${esc(r.rdvDate || '')}"></label>
+    </section>`;
+  const note = `<section class="follow follow--note" aria-label="Note du conseiller"><label class="follow-field"><span>${icon('note')}Note du conseiller</span><textarea class="control" data-note rows="2" maxlength="600" placeholder="Ex. rappeler jeudi, préfère le matin…">${esc(r.note || '')}</textarea></label><div class="note-bar" hidden><button type="button" class="btn btn--neutral" data-act="note-cancel">Annuler</button><button type="button" class="btn" data-act="note-save">Enregistrer la note</button></div></section>`;
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}${openCards.has(r.id) ? ' is-open' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
     <div class="ccard-body">
     <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('TPE commandés', String(ordered(r)))}${d('TPE installés', String(instCount(r)))}${d('TPE en cours', String(ordered(r) - instCount(r)))}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
@@ -2712,6 +2868,7 @@ function cardHtml(r){
       ${instCount(r) > 0 ? `<button type="button" class="btn btn--neutral" data-act="correct">Corriger l’installation</button>` : ''}
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
     </div>
+    ${follow}${note}
     <section class="tpe-box${isInstalled(r) ? ' is-complete' : ''}${tpeOpen(r) ? ' is-open' : ''}" aria-label="Installation des TPE" data-ordered="${ordered(r)}" data-saved="${instCount(r)}">
       <h5><button type="button" class="tpe-toggle" data-toggle-tpe aria-expanded="${tpeOpen(r)}">${icon('terminal')}<span>Installation des TPE</span><em>${instCount(r)}/${ordered(r)}</em>${CHEV}</button></h5>
       <div class="tpe-body">
@@ -2751,20 +2908,24 @@ function cardHtml(r){
 }
 function renderSummary(){
   const box = $('#regSummary'); if (!box) return;
-  const done = records.filter(isInstalled).length, wait = records.length - done;
+  const base = liveRecs().filter(matches), done = base.filter(isInstalled).length, wait = base.length - done;
+  $('#trashCount').textContent = trashed().length; $('#regTrash').setAttribute('aria-pressed', String(showTrash)); $('#regTrash').classList.toggle('is-on', showTrash);
+  box.hidden = showTrash;
   const chip = (k, label, n) => `<button type="button" class="seg-tab${regFilter === k ? ' is-on' : ''}" data-filter="${k}" role="tab" aria-selected="${regFilter === k}">${label}<b>${n}</b></button>`;
   const idx = {all: 0, pending: 1, installed: 2}[regFilter];
-  const tOrd = records.reduce((a, r) => a + ordered(r), 0), tInst = records.reduce((a, r) => a + instCount(r), 0);
+  const tOrd = base.reduce((a, r) => a + ordered(r), 0), tInst = base.reduce((a, r) => a + instCount(r), 0);
   const pct = tOrd ? Math.round(tInst / tOrd * 100) : 0;
   box.innerHTML = `<div class="seg-tabs" role="tablist" aria-label="Filtrer les demandes" style="--i:${idx}"><span class="seg-ind" aria-hidden="true"></span>`
-    + chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done) + `</div>`
+    + chip('all', 'Toutes', base.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done) + `</div>`
     + `<div class="reg-stats"><div><span>Commandés</span><b>${tOrd}</b></div><div class="ok"><span>Installés</span><b>${tInst}</b></div><div class="wait"><span>En cours</span><b>${tOrd - tInst}</b></div>`
     + `<div class="reg-prog" aria-label="${pct} % des TPE installés"><i style="--p:${pct / 100}"></i><em>${pct} % installés</em></div></div>`;
 }
 function renderRecords(){
   renderSummary();
-  const list = records.slice().reverse().filter(r => regFilter === 'all' || (regFilter === 'installed') === isInstalled(r));
-  recordsBody.innerHTML = list.length ? list.map(cardHtml).join('') : `<p class="empty">${records.length ? 'Aucune demande dans ce filtre.' : 'Aucune inscription enregistrée.'}</p>`;
+  const list = showTrash ? trashed().sort((a, b) => b.deletedAt - a.deletedAt) : viewList();
+  recordsBody.innerHTML = (showTrash ? `<p class="trash-note">${icon('note')}Les fiches restent ${TRASH_DAYS} jours dans la corbeille, puis sont effacées.</p>` : '')
+    + (list.length ? list.map(cardHtml).join('') : `<p class="empty">${showTrash ? 'La corbeille est vide.' : liveRecs().length ? 'Aucune demande ne correspond.' : 'Aucune inscription enregistrée.'}</p>`);
+  syncFold();
   const ef = $('[data-edit-form]', recordsBody);
   if (ef) { enhanceCombos(ef); refreshCommuneSelects(); $$('.stepper input', ef).forEach(syncStepper); onEnter(ef, () => saveEdit(ef)); }
   $$('.tpe-box', recordsBody).forEach(syncInst);
@@ -2816,6 +2977,39 @@ async function saveEdit(f){
     btn.disabled = false; btn.textContent = 'Enregistrer';
   }
 }
+async function updateRecord(id, patch, action){
+  const i = records.findIndex(r => r.id === id); if (i < 0) return;
+  const now = nowFr(), list = records.slice();
+  list[i] = Object.assign({}, records[i], patch, {updatedAt: now, history: (records[i].history || []).concat({date: now, action})});
+  try { await saveRecords(list); morphCard(id, () => renderRecords(), {settle: true}); }
+  catch (err) { showNotice('Mise à jour impossible : ' + storageErrorText(err)); }
+}
+function syncFold(){
+  const cards = $$('.ccard:not(.ccard--trash):not(.is-editing)', recordsBody), b = $('#regFold');
+  const anyClosed = cards.some(c => !c.classList.contains('is-open'));
+  b.hidden = !cards.length || showTrash; b.classList.toggle('is-open', !anyClosed); $('span', b).textContent = anyClosed ? 'Tout ouvrir' : 'Tout replier';
+}
+$('#regFold').addEventListener('click', () => {
+  const cards = $$('.ccard:not(.ccard--trash):not(.is-editing)', recordsBody), open = cards.some(c => !c.classList.contains('is-open'));
+  cards.forEach(c => { c.classList.toggle('is-open', open); open ? openCards.add(c.dataset.id) : openCards.delete(c.dataset.id); const t = $('[data-toggle-card]', c); if (t) t.setAttribute('aria-expanded', String(open)); });
+  syncFold();
+});
+$('#regTrash').addEventListener('click', () => { showTrash = !showTrash; renderRecords(); });
+let searchT = null;
+$('#regSearch').addEventListener('input', e => { clearTimeout(searchT); searchT = setTimeout(() => { regQuery = e.target.value.trim(); renderRecords(); }, 160); });
+$('#regAgency').addEventListener('change', e => { regAgency = e.target.value === 'all' ? '' : e.target.value; renderRecords(); });
+$('#regSort').addEventListener('change', e => { regSort = e.target.value; renderRecords(); });
+enhanceCombos($('#regTools'));
+recordsBody.addEventListener('input', e => {
+  if (!e.target.matches('[data-note]')) return;
+  const card = e.target.closest('.ccard'), r = records.find(x => x.id === card.dataset.id);
+  $('.note-bar', card).hidden = e.target.value.trim() === str(r && r.note).trim();
+});
+recordsBody.addEventListener('change', e => {
+  if (!e.target.matches('[data-rdv]')) return;
+  const id = e.target.closest('.ccard').dataset.id, v = e.target.value;
+  updateRecord(id, v ? {rdvDate: v, stage: 'rdv'} : {rdvDate: ''}, v ? 'RDV d’installation : ' + v.split('-').reverse().join('/') : 'RDV d’installation retiré');
+});
 function toggleCard(card){
   const id = card.dataset.id, on = !card.classList.contains('is-open'), t = $('[data-toggle-card]', card);
   card.classList.toggle('is-open', on); on ? openCards.add(id) : openCards.delete(id);
@@ -2823,16 +3017,21 @@ function toggleCard(card){
   if (!on) card.scrollIntoView({block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth'});
 }
 recordsBody.addEventListener('click', e => {
-  const head = !e.target.closest('button, a, input, summary') && e.target.closest('[data-head]');
+  const head = !e.target.closest('button, a, input, textarea, summary') && e.target.closest('[data-head]');
   if (head) { toggleCard(head.closest('.ccard')); return; }
   const btn = e.target.closest('button'); if (!btn) return;
   const card = btn.closest('.ccard'), id = card && card.dataset.id, r = records.find(x => x.id === id);
   if (btn.matches('[data-cancel]')) { btn.disabled = true; closeEditor(btn.closest('form'), id); return; }
   if (btn.matches('[data-save]')) { saveEdit(btn.closest('form')); return; }
-  if (btn.matches('[data-toggle-card]')) { toggleCard(card); return; }
+  if (btn.matches('[data-toggle-card]')) { toggleCard(card); syncFold(); return; }
+  if (btn.matches('[data-stage]') && r) { const k = btn.dataset.stage; if (k !== stageOf(r)) updateRecord(id, {stage: k}, 'Suivi : ' + STAGES.find(x => x[0] === k)[1]); return; }
   if (btn.matches('[data-toggle-tpe]')) { const box = btn.closest('.tpe-box'), on = !box.classList.contains('is-open'); box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); tpeState.set(id, on); return; }
   if (btn.matches('[data-more]')) { const row = $('.record-actions', card), open = row.hidden; row.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '×' : '⋯'; return; }
   if (!r) return;
+  if (btn.dataset.act === 'note-save') { const v = $('[data-note]', card).value.trim(); updateRecord(id, {note: v}, v ? 'Note du conseiller modifiée' : 'Note du conseiller effacée'); return; }
+  if (btn.dataset.act === 'note-cancel') { $('[data-note]', card).value = r.note || ''; $('.note-bar', card).hidden = true; return; }
+  if (btn.dataset.act === 'restore') { const i = records.findIndex(x => x.id === id), list = records.slice(), now = nowFr(); const o = Object.assign({}, r, {updatedAt: now, history: (r.history || []).concat({date: now, action: 'Restaurée depuis la corbeille'})}); delete o.deletedAt; list[i] = o; saveRecords(list).then(() => { card.classList.add('is-deleting'); setTimeout(renderRecords, reduceMotion() ? 0 : 300); }).catch(err => showNotice(storageErrorText(err))); return; }
+  if (btn.dataset.act === 'purge') { openDelete(id, true); return; }
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
   else if (btn.dataset.act === 'csv') download('BADR_TPE_' + r.id + '.csv', toCsv([r]), 'text/csv');
   else if (btn.dataset.act === 'delete') openDelete(id);
@@ -3002,26 +3201,62 @@ pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDe
 try { if (sessionStorage.getItem('badr_tpe_advisor') === '1') setAdvisor(true); } catch (_) {}
 
 const exportDialog = $('#exportDialog'), exportStatus = $('#exportStatus');
+const exportList = () => viewList();
+function exportScope(){
+  const parts = [regAgency || 'Toutes les agences', {all: 'tous statuts', pending: 'en cours', installed: 'terminées'}[regFilter]];
+  if (regQuery) parts.push('« ' + regQuery + ' »');
+  return parts.join(' · ');
+}
+const exportName = ext => 'BADR_TPE_' + (regAgency ? regAgency.replace(/[^A-Za-z0-9]+/g, '_') : 'toutes_agences') + (regFilter === 'all' ? '' : '_' + regFilter) + '.' + ext;
 $('#openExport').addEventListener('click', () => {
-  $('#exportText').textContent = records.length ? `Choisissez le format d’exportation des ${records.length} inscription(s) :` : 'Aucune inscription à exporter pour le moment.';
-  $$('#exportDialog [data-export]').forEach(b => { b.disabled = !records.length; });
+  const n = exportList().length;
+  $('#exportText').textContent = n ? `${n} fiche(s) · ${exportScope()}. Changez l’agence ou le filtre dans le registre pour exporter une autre sélection.` : 'Aucune fiche dans la sélection actuelle.';
+  $$('#exportDialog [data-export]').forEach(b => { b.disabled = /backup|restore/.test(b.dataset.export) ? (b.dataset.export === 'backup' && !records.length) : !n; });
   exportStatus.textContent = '';
   openModal(exportDialog);
 });
 exportDialog.addEventListener('click', async e => {
   const b = e.target.closest('[data-export]'); if (!b) return;
-  if (b.dataset.export === 'txt') { download('BADR_TPE_tous_les_clients.txt', toTxt(records), 'text/plain'); closeModal(exportDialog); }
-  else if (b.dataset.export === 'csv') { download('BADR_TPE_tous_les_clients.csv', toCsv(records), 'text/csv'); closeModal(exportDialog); }
-  else exportStatus.textContent = (await copyText(toCsv(records))) ? 'Copié ! Collez dans Excel, Google Sheets ou un e-mail.' : 'Copie impossible dans ce navigateur.';
+  if (b.dataset.export === 'txt') { download(exportName('txt'), toTxt(exportList()), 'text/plain'); closeModal(exportDialog); }
+  else if (b.dataset.export === 'csv') { download(exportName('csv'), toCsv(exportList()), 'text/csv'); closeModal(exportDialog); }
+  else if (b.dataset.export === 'backup') { const d = new Date(); download(`BADR_TPE_sauvegarde_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`, JSON.stringify({app: 'BADR-TPE', kind: 'backup', savedAt: d.toISOString(), records}, null, 1), 'application/json'); exportStatus.textContent = `Sauvegarde de ${records.length} fiche(s) téléchargée.`; }
+  else if (b.dataset.export === 'restore') { $('#restoreFile').value = ''; $('#restoreFile').click(); }
+  else exportStatus.textContent = (await copyText(toCsv(exportList()))) ? 'Copié ! Collez dans Excel, Google Sheets ou un e-mail.' : 'Copie impossible dans ce navigateur.';
 });
 
+$('#restoreFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse((await f.text()).replace(/^\uFEFF/, '')), list = Array.isArray(data) ? data : data && data.records;
+    if (!Array.isArray(list) || !list.every(r => r && typeof r.id === 'string')) throw new Error('fichier non reconnu');
+    const map = new Map(records.map(r => [r.id, r])); let added = 0, updated = 0;
+    list.forEach(r => { const cur = map.get(r.id); if (!cur) { map.set(r.id, r); added++; } else if (frTime(r.updatedAt) > frTime(cur.updatedAt)) { map.set(r.id, r); updated++; } });
+    await saveRecords(compact(Array.from(map.values())));
+    renderRecords();
+    exportStatus.textContent = `Restauration terminée : ${added} fiche(s) ajoutée(s), ${updated} mise(s) à jour, ${list.length - added - updated} déjà à jour.`;
+  } catch (err) { exportStatus.textContent = 'Restauration impossible : ' + ((err && err.message) || 'fichier invalide') + '.'; }
+});
+/* Verrouillage automatique de l’espace conseiller après 5 min sans activité */
+const LOCK_MS = 5 * 60 * 1000; let lastActive = Date.now();
+['pointerdown', 'keydown', 'scroll', 'input'].forEach(t => addEventListener(t, () => { lastActive = Date.now(); }, {passive: true, capture: true}));
+function checkIdle(){ if (advisor && Date.now() - lastActive > LOCK_MS) { $$('dialog.modal[open]').forEach(closeModal); setAdvisor(false); showLockToast(); } }
+setInterval(checkIdle, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
+function showLockToast(){
+  let t = $('#lockToast'); if (!t) { t = document.createElement('div'); t.id = 'lockToast'; t.className = 'lock-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.innerHTML = icon('shield') + '<span>Espace conseiller verrouillé après 5 min d’inactivité.</span>'; t.classList.add('is-on');
+  setTimeout(() => t.classList.remove('is-on'), 4200);
+}
 /* Hold-to-delete (pointer + keyboard); long-press menus are suppressed */
 const deleteDialog = $('#deleteDialog'), hold = $('#deleteHold'), hint = $('#deleteHint');
 hold.style.setProperty('--hold-ms', DELETE_HOLD_MS + 'ms');
-let pendingDelete = null, holdTimer = null, holdDone = false, closeTimer = null;
-function openDelete(id){
+let pendingDelete = null, holdTimer = null, holdDone = false, closeTimer = null, purgeMode = false;
+function openDelete(id, purge){
   const r = records.find(x => x.id === id); if (!r) return;
-  pendingDelete = id; holdDone = false; cancelHold(); clearTimeout(closeTimer);
+  pendingDelete = id; purgeMode = !!purge;
+  $('#deleteTitle').textContent = purge ? 'Supprimer définitivement ?' : 'Mettre à la corbeille ?';
+  $('#deleteText').textContent = purge ? 'La fiche et tout son historique seront effacés de cet appareil. Cette action est définitive.' : 'La fiche ira dans la corbeille : elle reste récupérable pendant 30 jours.';
+  $('#deleteDone').textContent = purge ? 'La fiche a été effacée définitivement.' : 'La fiche a été placée dans la corbeille.'; holdDone = false; cancelHold(); clearTimeout(closeTimer);
   deleteDialog.classList.remove('is-success'); hold.disabled = false;
   $('#deleteName').textContent = r.business || 'Commerce sans nom';
   $('#deleteRef').textContent = 'Référence : ' + id;
@@ -3044,7 +3279,11 @@ async function completeHold(){
   const card = cardById(id); if (card) card.classList.add('is-deleting');
   try {
     await wait(reduceMotion() ? 0 : 480);
-    if (records.some(r => r.id === id)) await saveRecords(records.filter(r => r.id !== id));
+    if (records.some(r => r.id === id)) {
+      if (purgeMode) await saveRecords(records.filter(r => r.id !== id));
+      else { const now = nowFr(); await saveRecords(records.map(r => r.id === id ? Object.assign({}, r, {deletedAt: Date.now(), updatedAt: now, history: (r.history || []).concat({date: now, action: 'Mise à la corbeille'})}) : r)); }
+    }
+    openCards.delete(id);
     if (editingId === id) editingId = null;
     renderRecords();
     deleteDialog.classList.add('is-success');
