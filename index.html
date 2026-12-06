@@ -1122,6 +1122,13 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @media (hover:none),(max-width:900px){
   .aurora-bg,.feats .aurora-bg::before,.sphere,.hx-float,.float{animation:none!important}
 }
+/* v41 Blida: static wilaya, agency hint */
+.fcell[hidden]{display:none!important}
+.control--static{display:flex;align-items:center;gap:10px;min-height:50px;background:#f3f8f5;color:#1b3024;font-weight:600;cursor:default}
+.control--static b{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 6px;border-radius:7px;background:#e2f1e7;color:#08633d;font-size:13px}
+.field-hint{display:flex;align-items:flex-start;gap:6px;margin:8px 2px 2px;font-size:12.5px;line-height:1.45;color:#2e5a43}
+.field-hint .icon{flex:none;width:15px;height:15px;margin-top:1px;color:var(--green)}
+.field-hint[hidden]{display:none}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1220,7 +1227,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
       <span class="brand-text" translate="no">BADR · TPE<small translate="yes">Terminal de Paiement Électronique</small></span>
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#tarifs">Tarifs</a><a href="#etapes">Démarches</a><a href="#commerces">Commerces</a><a href="#cartes">Cartes</a><a href="#confiance">BADR</a><a href="#faq">FAQ</a>
+      <a href="#tarifs">Tarifs</a><a href="#etapes">Démarches</a><a href="#commerces">Commerces</a><a href="#cartes">Cartes</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn navcta" href="#registrationView" id="navToggle">Demander un TPE</a>
   </div>
@@ -1388,23 +1395,6 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="band band--principles" id="confiance" aria-labelledby="trustTitle">
-  <div class="wrap">
-    <h2 class="band-h2" id="trustTitle" data-reveal>BADR, une banque de confiance</h2>
-    <div class="principles">
-      <div data-reveal><h3>Banque publique depuis 1982</h3><p>Créée le 13 mars 1982 et détenue à 100 % par l’État algérien, BADR accompagne les commerçants avec un réseau de plus de 340 agences, organisé en 39 directions régionales. Un interlocuteur BADR est présent près de votre point de vente pour étudier votre demande et vous accompagner jusqu’à l’installation du terminal.</p>
-        <a class="btn btn--outline-light" href="#registrationView">Être recontacté</a></div>
-      <div data-reveal style="--d:.08s"><h3>Cadre interbancaire national</h3><p>Les paiements par carte s’inscrivent dans le système monétique interbancaire algérien, encadré par le GIE Monétique. Le terminal traite les cartes compatibles selon les services activés ; les conditions applicables à votre contrat sont confirmées par BADR lors de l’étude de votre dossier.</p></div>
-    </div>
-    <div class="figures" data-reveal>
-      <div><span data-count="1982" data-plain>1982</span><small>Création</small></div>
-      <div><span data-count="340" data-suffix="+">340+</span><small>Agences</small></div>
-      <div><span data-count="39">39</span><small>Directions régionales</small></div>
-    </div>
-  </div>
-</section>
-
-
 <section class="section faq-sec" id="faq">
   <div class="wrap">
     <div class="section-head" data-reveal><h2>Questions fréquentes</h2><p>Ce qu’il faut savoir avant de demander un TPE.</p></div>
@@ -1468,6 +1458,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
                 <div class="receipt-line"><span>Commune</span><strong data-receipt="commune">—</strong></div>
                 <div class="receipt-line"><span>Activité</span><strong data-receipt="activity">—</strong></div>
                 <div class="receipt-line"><span>Compte BADR</span><strong data-receipt="account">—</strong></div>
+                <div class="receipt-line"><span>Agence de suivi</span><strong data-receipt="agency">—</strong></div>
                 <div class="receipt-line"><span>Rappel</span><strong data-receipt="callback">—</strong></div>
                 <div class="receipt-rule"></div>
                 <div class="receipt-line receipt-line--total"><span>Nombre de TPE</span><strong data-receipt="quantity">—</strong></div>
@@ -1571,7 +1562,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
       <nav aria-label="Liens du pied de page">
         <h3>Liens</h3>
         <ul class="footer-links">
-          <li><a href="#confiance">Avantages</a></li>
+          <li><a href="#atouts">Avantages</a></li>
           <li><a href="#tarifs">Conditions tarifaires</a></li>
           <li><a href="#etapes">Fonctionnement</a></li>
           <li><a href="#commerces">Commerces concernés</a></li>
@@ -1587,7 +1578,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v40</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v41</span></span>
     </div>
   </div>
 </footer>
@@ -1619,8 +1610,23 @@ const COMMUNE_TIMEOUT_MS = 12000;
 const QTY_MIN = 1, QTY_MAX = 20, DEFAULT_WILAYA = '';
 const DELETE_HOLD_MS = 2000, FEED_MS = 1750, FEED_STEPS = 10;
 const WILAYAS = [['01','Adrar'],['02','Chlef'],['03','Laghouat'],['04','Oum El Bouaghi'],['05','Batna'],['06','Béjaïa'],['07','Biskra'],['08','Béchar'],['09','Blida'],['10','Bouïra'],['11','Tamanrasset'],['12','Tébessa'],['13','Tlemcen'],['14','Tiaret'],['15','Tizi Ouzou'],['16','Alger'],['17','Djelfa'],['18','Jijel'],['19','Sétif'],['20','Saïda'],['21','Skikda'],['22','Sidi Bel Abbès'],['23','Annaba'],['24','Guelma'],['25','Constantine'],['26','Médéa'],['27','Mostaganem'],['28',"M'Sila"],['29','Mascara'],['30','Ouargla'],['31','Oran'],['32','El Bayadh'],['33','Illizi'],['34','Bordj Bou Arréridj'],['35','Boumerdès'],['36','El Tarf'],['37','Tindouf'],['38','Tissemsilt'],['39','El Oued'],['40','Khenchela'],['41','Souk Ahras'],['42','Tipaza'],['43','Mila'],['44','Aïn Defla'],['45','Naâma'],['46','Aïn Témouchent'],['47','Ghardaïa'],['48','Relizane'],['49','Timimoun'],['50','Bordj Badji Mokhtar'],['51','Ouled Djellal'],['52','Béni Abbès'],['53','In Salah'],['54','In Guezzam'],['55','Touggourt'],['56','Djanet'],['57',"El M'Ghair"],['58','El Meniaa'],['59','Aflou'],['60','Barika'],['61','El Kantara'],['62','Bir El Ater'],['63','El Aricha'],['64','Ksar Chellala'],['65','Aïn Oussera'],['66','Messaad'],['67','Ksar El Boukhari'],['68','Bou Saâda'],['69','El Abiodh Sidi Cheikh']];
+const DEFAULT_WILAYA_CODE = '09';
+const BLIDA_COMMUNES = ['Aïn Romana','Beni Mered','Beni Tamou','Ben Khellil','Blida','Bouarfa','Boufarik','Bougara','Bouinan','Chebli','Chiffa','Chréa','Djebabra','El Affroun','Guerrouaou','Hammam Melouane','Larbaâ','Meftah','Mouzaïa','Oued Djer','Oued El Alleug','Ouled Slama','Ouled Yaïch','Souhane','Soumaâ'];
+const AGENCIES = ['AFI 425 Blida','ALE 426 Blida','ALE 427 Ouled Yaïch','ALE 428 Meftah','ALE 429 Boufarik','ALE 430 Bouinan','ALE 435 El Affroun','ALE 436 Larbaa','ALE 441 Mouzaïa','ALE 444 Bougara','ALE 447 Blida'];
+// Agence suggérée selon la commune (modifiable : le commerçant peut toujours choisir une autre agence).
+const NEAREST_AGENCY = {
+  'Blida': 'ALE 426 Blida', 'Bouarfa': 'ALE 426 Blida', 'Chréa': 'ALE 426 Blida', 'Beni Tamou': 'ALE 447 Blida',
+  'Ouled Yaïch': 'ALE 427 Ouled Yaïch', 'Beni Mered': 'ALE 427 Ouled Yaïch', 'Soumaâ': 'ALE 427 Ouled Yaïch', 'Guerrouaou': 'ALE 427 Ouled Yaïch',
+  'Meftah': 'ALE 428 Meftah', 'Djebabra': 'ALE 428 Meftah',
+  'Boufarik': 'ALE 429 Boufarik', 'Ben Khellil': 'ALE 429 Boufarik', 'Oued El Alleug': 'ALE 429 Boufarik',
+  'Bouinan': 'ALE 430 Bouinan', 'Chebli': 'ALE 430 Bouinan', 'Hammam Melouane': 'ALE 430 Bouinan',
+  'El Affroun': 'ALE 435 El Affroun', 'Oued Djer': 'ALE 435 El Affroun',
+  'Larbaâ': 'ALE 436 Larbaa', 'Souhane': 'ALE 436 Larbaa',
+  'Mouzaïa': 'ALE 441 Mouzaïa', 'Chiffa': 'ALE 441 Mouzaïa', 'Aïn Romana': 'ALE 441 Mouzaïa',
+  'Bougara': 'ALE 444 Bougara', 'Ouled Slama': 'ALE 444 Bougara'
+};
 const ACTIVITIES = ['Alimentation / Supérette','Pharmacie','Restaurant / Café','Habillement','Électronique / Téléphonie','Services','Autre commerce'];
-const FIELD_NAMES = {business: 'Raison sociale', lastName: 'Nom', firstName: 'Prénom', phone: 'Téléphone mobile', email: 'Adresse e-mail', wilaya: 'Wilaya', commune: 'Commune', address: 'Adresse du commerce', activity: 'Secteur d’activité', hasAccount: 'Compte BADR', consent: 'case de consentement'};
+const FIELD_NAMES = {business: 'Raison sociale', lastName: 'Nom', firstName: 'Prénom', phone: 'Téléphone mobile', email: 'Adresse e-mail', wilaya: 'Wilaya', commune: 'Commune', address: 'Adresse du commerce', activity: 'Secteur d’activité', hasAccount: 'Compte BADR', accountAgency: 'Agence du compte', agency: 'Agence BADR', consent: 'case de consentement'};
 
 /* =========================================================
    Helpers
@@ -1927,6 +1933,7 @@ syncHeader();
    Form fields (shared by the main form and the card editor)
    ========================================================= */
 const wilayaOptions = sel => '<option value="">Choisir une wilaya…</option>' + WILAYAS.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${c} — ${esc(n)}</option>`).join('');
+const agencyOptions = (sel, near) => '<option value="">Choisir une agence…</option>' + AGENCIES.map(a => `<option value="${esc(a)}"${a === sel ? ' selected' : ''}>${esc(a)}${a === near ? ' · la plus proche' : ''}</option>`).join('');
 const activityOptions = sel => '<option value="">Choisir…</option>' + ACTIVITIES.map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
 function fieldsHtml(p, r = {}){
   const id = n => p + n;
@@ -1945,6 +1952,7 @@ function fieldsHtml(p, r = {}){
       <button type="button" data-step="1" aria-label="Augmenter le nombre de TPE"${qty >= QTY_MAX ? ' disabled' : ''}>+</button>
     </div></div>
     <div class="fcell full">${seg('hasAccount', 'bank', 'Avez-vous un compte BADR ?', ['Oui', 'Non'], r.hasAccount, true)}</div>
+    <div class="fcell full" data-when-account${r.hasAccount === 'Oui' ? '' : ' hidden'}>${lbl('accountAgency', 'bank', 'Dans quelle agence ?')}<select class="control" id="${id('accountAgency')}" name="accountAgency" data-combo="plain">${agencyOptions(r.accountAgency || '', '')}</select></div>
     <div class="fcell full">${lbl('rc', 'note', 'N° du registre de commerce', false)}${input('rc', 'maxlength="40" placeholder="Ex. 09/00-1234567 A 22" autocomplete="off" spellcheck="false"', r.rc)}</div>
   </div>
   <div class="step-group" data-step="2">
@@ -1956,11 +1964,11 @@ function fieldsHtml(p, r = {}){
   </div>
   <div class="step-group" data-step="3">
     <div class="fcell full pair">
-      <div class="fcell">${lbl('wilaya', 'pin', 'Wilaya')}<select class="control" id="${id('wilaya')}" name="wilaya" data-combo="search" data-search-placeholder="Rechercher une wilaya ou un code…">${wilayaOptions(r.wilayaCode ? padCode(r.wilayaCode) : DEFAULT_WILAYA)}</select></div>
+      <div class="fcell"><span class="field-label">${icon('pin')}<span>Wilaya</span></span><div class="control control--static"><b>09</b>Blida</div><input type="hidden" name="wilaya" value="09"></div>
       <div class="fcell">${lbl('commune', 'city', 'Commune')}<select class="control" id="${id('commune')}" name="commune" data-combo="search" data-search-placeholder="Rechercher une commune…" data-selected="${esc(r.commune)}"><option value="">Choisir d’abord une wilaya…</option></select></div>
     </div>
     <div class="fcell full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}</div>
-    <div class="fcell full">${lbl('agency', 'bank', 'Agence BADR la plus proche', false)}${input('agency', 'maxlength="120" placeholder="Ex. Agence de Boufarik" autocomplete="off"', r.agency)}</div>
+    <div class="fcell full">${lbl('agency', 'bank', 'Agence BADR qui suivra votre demande')}<select class="control" id="${id('agency')}" name="agency" data-combo="plain" data-auto="${r.agency ? '' : '1'}">${agencyOptions(r.agency || '', NEAREST_AGENCY[r.commune] || '')}</select><p class="field-hint" data-agency-hint${NEAREST_AGENCY[r.commune] ? '' : ' hidden'}>${icon('pin')}<span>Agence la plus proche de ${esc(r.commune || '')} : <b>${esc(NEAREST_AGENCY[r.commune] || '')}</b>. Vous pouvez en choisir une autre.</span></p></div>
   </div>`;
 }
 function readForm(f){
@@ -1972,7 +1980,7 @@ function readForm(f){
     phone: digits ? '+213' + digits : '', email: g('email'),
     wilaya: wilayaName(code), wilayaCode: code, commune: g('commune'),
     address: g('address'), activity: g('activity'), quantity: String(clampQty(g('quantity'))),
-    hasAccount: radio('hasAccount'), rc: g('rc'), callback: radio('callback'), agency: g('agency')
+    hasAccount: radio('hasAccount'), accountAgency: radio('hasAccount') === 'Oui' ? g('accountAgency') : '', rc: g('rc'), callback: radio('callback'), agency: g('agency')
   };
 }
 
@@ -2002,7 +2010,7 @@ document.addEventListener('input', e => {   // phone: digits only
 /* =========================================================
    Communes: the list always depends on the selected wilaya
    ========================================================= */
-let communes = [], communeState = 'idle', communePromise = null;
+let communes = BLIDA_COMMUNES.map(n => ({name_fr: n, wilaya_code: '09'})), communeState = 'ready', communePromise = null;   // Blida only: list built in
 OLD_COMMUNE_CACHE_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
 const validCommunes = list => Array.isArray(list) && list.length >= 1400 && list.some(c => c.wilaya_code === '69');
 function normalizeCommunes(json){
@@ -2194,7 +2202,7 @@ document.addEventListener('pointerdown', e => { if (openWrap && !openWrap.contai
 addEventListener('resize', () => { if (openWrap && finePointer()) closeCombo(openWrap, false); });   // touch: resize = keyboard
 
 enhanceCombos(form);
-loadCommunes();
+loadCommunes(); refreshCommuneSelects();
 
 /* =========================================================
    Validation
@@ -2217,12 +2225,12 @@ function markInvalid(el, text){
 function validate(f, withConsent){
   $$('.is-invalid', f).forEach(clearInvalid);
   if (f === form) clearInvalid($('#consent'));
-  const hiddenStep = x => !!(x && x.closest && x.closest('.step-group[hidden]'));
+  const hiddenStep = x => !!(x && x.closest && x.closest('.step-group[hidden], .fcell[hidden]'));
   const el = n => (n === 'hasAccount' ? f.querySelector('[data-radio="hasAccount"]') : f.elements[n]);
   const bad = [], val = n => (n === 'hasAccount' ? (f.querySelector('input[name="hasAccount"]:checked') || {}).value || '' : (el(n) ? str(el(n).value).trim() : ''));
   const flag = (n, text) => { const x = el(n); if (x && !hiddenStep(x) && !x.classList.contains('is-invalid')) { markInvalid(x, text || 'Champ obligatoire.'); x.name = x.name || n; bad.push(x); } };
   if (REQUIRE_FIELDS) {
-    ['business', 'activity', 'hasAccount', 'lastName', 'firstName', 'phone', 'wilaya', 'address'].forEach(n => { if (!val(n)) flag(n, n === 'hasAccount' ? 'Choisissez Oui ou Non.' : ''); });
+    ['business', 'activity', 'hasAccount', 'accountAgency', 'lastName', 'firstName', 'phone', 'wilaya', 'address', 'agency'].forEach(n => { if (!val(n)) flag(n, n === 'hasAccount' ? 'Choisissez Oui ou Non.' : ''); });
     if (!val('commune') && el('commune') && !el('commune').disabled) flag('commune');   // never block on a list that can't open
   }
   if (val('phone') && !/^[5-7]\d{8}$/.test(normalizePhone(val('phone')))) flag('phone', FIELD_HINTS.phone);
@@ -2387,9 +2395,9 @@ function feedPaper(){
 function requestText(r){
   const L = (k, v) => (v ? k + ' : ' + v : '');
   return ['Demande de TPE BADR — Réf. ' + r.id, '',
-    L('Commerce', r.business), L('Secteur', r.activity), L('Nombre de TPE', r.quantity), L('Compte BADR', r.hasAccount), L('Registre de commerce', r.rc), '',
+    L('Commerce', r.business), L('Secteur', r.activity), L('Nombre de TPE', r.quantity), L('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui — ' + r.accountAgency : r.hasAccount), L('Registre de commerce', r.rc), '',
     L('Responsable', r.contact), L('Téléphone', formatPhone(r.phone)), L('E-mail', r.email), L('Rappel souhaité', r.callback), '',
-    L('Wilaya', r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : ''), L('Commune', r.commune), L('Adresse', r.address), L('Agence BADR', r.agency), '',
+    L('Wilaya', r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : ''), L('Commune', r.commune), L('Adresse', r.address), L('Agence de suivi', r.agency), '',
     'Envoyé depuis le site BADR · TPE le ' + r.createdAt].filter((x, i, a) => x || (a[i - 1] && a[i - 1] !== '')).join('\n').trim();
 }
 function prepareSend(r){
@@ -2401,7 +2409,7 @@ function prepareSend(r){
 ['sendWa', 'sendMail'].forEach(idx => $('#' + idx).addEventListener('click', () => { $('#nsSent').classList.add('is-done'); }));
 async function printReceipt(r){
   const run = ++printRun; receiptShown = true;
-  const vals = {id: r.id, date: r.createdAt, business: r.business, contact: r.contact, phone: formatPhone(r.phone), wilaya: r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : '', commune: r.commune, activity: r.activity, quantity: r.quantity + ' TPE', account: r.hasAccount, callback: r.callback};
+  const vals = {id: r.id, date: r.createdAt, business: r.business, contact: r.contact, phone: formatPhone(r.phone), wilaya: r.wilaya ? padCode(r.wilayaCode) + ' — ' + r.wilaya : '', commune: r.commune, activity: r.activity, quantity: r.quantity + ' TPE', account: r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount, agency: r.agency, callback: r.callback};
   prepareSend(r);
   $$('[data-receipt]', receipt).forEach(el => { el.textContent = vals[el.dataset.receipt] || '—'; });
   $('#receiptQr').innerHTML = QR.svg(r.id, 'QR code de la référence ' + r.id);
@@ -2417,11 +2425,13 @@ async function printReceipt(r){
 }
 function resetLeadForm(){
   form.reset();
+  if (form.elements.agency) { form.elements.agency.dataset.auto = '1'; }
+  const accCell = $('[data-when-account]', form); if (accCell) accCell.hidden = true;
+  const hint = $('[data-agency-hint]', form); if (hint) hint.hidden = true;
   $$('input.control', form).forEach(x => { delete x.dataset.touched; });
   $$('.stepper input', form).forEach(syncStepper);
-  form.elements.wilaya.value = DEFAULT_WILAYA;
   $$('select[data-combo]', form).forEach(syncCombo);
-  fillCommunes(form.elements.commune, DEFAULT_WILAYA);
+  fillCommunes(form.elements.commune, '09'); suggestAgency(form);
 }
 function newRequest(){
   resetPrinter(); setMessage(''); showStep(1, false);
@@ -2449,6 +2459,24 @@ async function submitLead(){
     resetPrinter();
     setMessage('Enregistrement impossible : ' + storageErrorText(err), 'error'); console.error('BADR TPE save:', err);
   } finally { saving = false; }
+}
+/* Compte BADR → agence du compte ; commune → agence la plus proche (suggestion modifiable) */
+document.addEventListener('change', e => {
+  const t = e.target, f = t.form; if (!f) return;
+  if (t.name === 'hasAccount') {
+    const cell = $('[data-when-account]', f), on = t.value === 'Oui' && t.checked;
+    if (cell) { cell.hidden = !on; const sel = $('select', cell); if (!on && sel) { sel.value = ''; syncCombo(sel); clearInvalid(sel); } }
+  }
+  if (t.name === 'commune') suggestAgency(f);
+  if (t.name === 'agency') { t.dataset.auto = ''; }
+});
+function suggestAgency(f){
+  const sel = f.elements.agency, near = NEAREST_AGENCY[f.elements.commune.value] || '', hint = $('[data-agency-hint]', f);
+  if (!sel) return;
+  const keep = sel.dataset.auto === '1' ? near : (sel.value || near);
+  sel.innerHTML = agencyOptions(keep, near); sel.value = keep; syncCombo(sel);
+  if (keep) clearInvalid(sel);
+  if (hint) { hint.hidden = !near; if (near) $('span', hint).innerHTML = `Agence la plus proche de ${esc(f.elements.commune.value)} : <b>${esc(near)}</b>. Vous pouvez en choisir une autre.`; }
 }
 /* 3-step wizard (main form only) */
 const wizSteps = $$('#wizSteps li'), wizBack = $('#wizBack'), wizNext = $('#wizNext');
@@ -2501,7 +2529,7 @@ function cardHtml(r){
   const d = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
-    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}${d('Compte BADR', r.hasAccount)}${d('Agence', r.agency)}${d('Registre de commerce', r.rc)}</dl>
+    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
     <div class="contact-actions">${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}<button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>Modifier</button><button type="button" class="btn btn--neutral more-btn" data-more aria-expanded="false" aria-label="Plus d’actions pour ${who}">⋯</button></div>
     <div class="record-actions" hidden>
       ${tel ? `<a class="btn" href="sms:${esc(tel)}">${icon('message')}<span>Message</span></a>` : ''}
@@ -2580,7 +2608,7 @@ recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is
 /* =========================================================
    Export (TXT / CSV, download or copy)
    ========================================================= */
-const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence BADR', 'agency'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
+const COLS = [['Référence', 'id'], ['Commerce', 'business'], ['Responsable', 'contact'], ['Téléphone', 'phone'], ['E-mail', 'email'], ['Wilaya', 'wilaya'], ['Commune', 'commune'], ['Adresse', 'address'], ['Secteur', 'activity'], ['Nombre TPE', 'quantity'], ['Compte BADR', 'hasAccount'], ['Agence du compte', 'accountAgency'], ['Registre de commerce', 'rc'], ['Rappel souhaité', 'callback'], ['Agence de suivi', 'agency'], ['Consentement', 'consent'], ['Date inscription', 'createdAt'], ['Dernière modification', 'updatedAt']];
 // Quote cells and neutralise spreadsheet formulas (CSV injection) without touching phone numbers.
 function csvCell(v){ let s = str(v); if (/^[=@\t\r]/.test(s) || /^[+-](?!\d+$)/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 function toCsv(list){

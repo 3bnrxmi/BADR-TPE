@@ -27,6 +27,13 @@ const ADVISOR_PIN = '7845';                     // code de l'Espace conseiller
 - **CONTACT** : destinataires des demandes. Après l'enregistrement, le commerçant envoie sa demande par WhatsApp ou par e-mail avec un message déjà rempli. Tant que les champs sont vides, WhatsApp laisse choisir le contact et l'e-mail s'ouvre sans destinataire.
 - **ADVISOR_PIN** : code à 4 chiffres de l'« Espace conseiller » (registre, export). C'est une protection légère : le code est lisible dans le fichier, il évite seulement que les commerçants tombent sur ces outils par hasard.
 
+## Wilaya de Blida et agences
+
+Le site est réservé à la wilaya de Blida (25 communes, liste intégrée, sans connexion requise) et à ses 11 agences : AFI 425 Blida, ALE 426 Blida, ALE 427 Ouled Yaïch, ALE 428 Meftah, ALE 429 Boufarik, ALE 430 Bouinan, ALE 435 El Affroun, ALE 436 Larbaa, ALE 441 Mouzaïa, ALE 444 Bougara, ALE 447 Blida.
+
+- **Agence de suivi** : proposée automatiquement selon la commune (`NEAREST_AGENCY` dans le script, modifiable), le commerçant peut en choisir une autre.
+- **Agence du compte** : demandée quand le commerçant répond « Oui » à « Avez-vous un compte BADR ? ».
+
 ## Publication et application Android
 
 Le site est une application web installable (PWA) :
