@@ -1028,25 +1028,47 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @keyframes fxGauge{from{transform:scaleX(0)}to{transform:scaleX(.8)}}
 .fx .bill,.fx .tpe,.fx .card,.fx .row,.fx .ans,.fx .typing circle{transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
-/* v33b each feature card carries its own aurora bottom */
+/* v34 feature cards: frosted glass over an animated aurora, white line art only */
 .feats{background:#eef8f2}
-.feats .aurora-bg{display:none}
-.tall.feat{--a1:#34c07a;--a2:#f2d56a;--a3:#5cb9c8;background:
-  linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.8) 24%,rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 60%),
-  radial-gradient(70% 55% at 18% 100%,var(--a1) 0,transparent 72%),
-  radial-gradient(60% 50% at 60% 96%,var(--a2) 0,transparent 70%),
-  radial-gradient(60% 55% at 100% 78%,var(--a3) 0,transparent 70%),
-  linear-gradient(180deg,#e9f6ee,#bfe5cf)}
-.tall.feat:nth-child(2){--a1:#2fb36f;--a2:#e9cf5f;--a3:#7cc9a0}
-.tall.feat:nth-child(3){--a1:#46c88a;--a2:#9fd8c9;--a3:#4ea9c0}
-.tall.feat:nth-child(4){--a1:#2fae68;--a2:#f0d46c;--a3:#6dc49a}
-.tall.feat:nth-child(5){--a1:#3cbf7e;--a2:#f5dc7a;--a3:#5fb3c9}
-.tall.feat:nth-child(6){--a1:#35b874;--a2:#86d1b8;--a3:#4aa6bf}
-.fx{filter:drop-shadow(0 1px 2px rgba(6,60,30,.4))}
-.fx-total .row text{font-weight:700}
-.tall.feat{padding-bottom:26px}
-.fx-chat>path.ln{fill:rgba(20,120,70,.55)}
-.fx-cash .lbl{fill:#0e5e36}
+.feats .aurora-bg{display:block;left:3%;right:3%;top:3%;bottom:-4%;border-radius:40px;overflow:hidden;background:
+  radial-gradient(38% 42% at 18% 28%,rgba(15,174,98,.8),transparent 70%),
+  radial-gradient(34% 40% at 62% 22%,rgba(244,197,66,.85),transparent 70%),
+  radial-gradient(36% 44% at 90% 38%,rgba(14,120,160,.6),transparent 70%),
+  radial-gradient(40% 44% at 22% 78%,rgba(14,150,90,.8),transparent 70%),
+  radial-gradient(36% 40% at 58% 82%,rgba(244,197,66,.8),transparent 70%),
+  radial-gradient(40% 46% at 92% 84%,rgba(20,130,170,.6),transparent 70%),
+  linear-gradient(180deg,#cfeadb,#b6e0c9)}
+.feats .aurora-bg::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(22% 26% at 30% 40%,rgba(255,255,255,.55),transparent 70%),
+  radial-gradient(20% 24% at 75% 60%,rgba(255,240,190,.55),transparent 70%),
+  radial-gradient(24% 26% at 45% 85%,rgba(120,220,170,.6),transparent 70%);animation:featDrift 16s ease-in-out infinite alternate}
+@keyframes featDrift{0%{transform:translate(-4%,-3%) rotate(0)}50%{transform:translate(4%,2%) rotate(6deg)}100%{transform:translate(-2%,4%) rotate(-4deg)}}
+.feats .tall.feat{background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,.08) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 60px -40px rgba(6,60,30,.45);padding-bottom:26px}
+.feats .tall.feat h3{color:#0b1f15}
+.feats .tall.feat p{color:#173a28}
+/* white-only line art */
+.feats .fx{filter:drop-shadow(0 1px 2px rgba(6,50,28,.35))}
+.feats .fx text{fill:#fff!important}
+.feats .fx .scr{fill:rgba(255,255,255,.14);stroke:#fff;stroke-width:2}
+.feats .fx-nfc .st-ok circle,.feats .fx-timer .paid circle,.feats .fx-shop .badge circle,.feats .fx-chat .done circle{fill:none;stroke:#fff;stroke-width:2}
+.feats .fx-nfc .card .chip{fill:rgba(255,255,255,.75)}
+.feats .fx-nfc .card rect:first-child{fill:rgba(255,255,255,.12)}
+.feats .fx-timer .ring{stroke:#fff}
+.feats .fx-timer .ring-bg{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.45)}
+.feats .fx-shop .badge rect{fill:rgba(255,255,255,.14);stroke:#fff;stroke-width:2}
+.feats .fx-shop .tpe rect:first-child{fill:rgba(255,255,255,.12)}
+.feats .fx-chat>path.ln{fill:rgba(255,255,255,.12)}
+.feats .fx-chat .ans>path{fill:rgba(255,255,255,.14);stroke:#fff;stroke-width:2}
+.feats .fx-chat .typing circle{fill:#fff;opacity:.8}
+.feats .fx-cash .gauge{fill:#fff}
+.feats .fx-cash .gauge-bg{fill:rgba(255,255,255,.14)}
+.feats .fx-cash .bill rect{fill:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.feats .aurora-bg::before{animation:none}}
+.feats .fx-nfc .st-ok text{font-size:13px}
+/* saved cards never end up under the sticky header + register bar */
+.requests .ccard,.requests .ccard *{scroll-margin-top:calc(var(--header-h) + 96px);scroll-margin-bottom:24px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1191,7 +1213,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
   <rect class="ln dr" x="62" y="12" width="118" height="152" rx="16" pathLength="1"/>
   <rect class="scr" x="76" y="26" width="90" height="52" rx="8"/>
   <text class="st st-amt" x="121" y="52">1 250,00</text><text class="st st-cur" x="121" y="67">DZD</text>
-  <g class="st-ok"><circle cx="98" cy="52" r="8"/><path d="M94.5 52l2.6 2.6 4.6-5"/><text x="110" y="56.5">Accepté</text></g>
+  <g class="st-ok"><circle cx="90" cy="52" r="7.5"/><path d="M86.6 52l2.5 2.5 4.4-4.8"/><text x="101" y="56.5">Accepté</text></g>
   <g class="keys"><rect class="ln dr" x="80" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="90" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="80" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="112" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="80" y="134" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="108" y="134" width="20" height="13" rx="4" pathLength="1"/><rect class="ln dr" x="136" y="134" width="20" height="13" rx="4" pathLength="1"/></g>
   <g class="waves"><path class="ln dr w1" d="M196 70a16 16 0 0 1 0 26" pathLength="1"/><path class="ln dr w2" d="M206 62a28 28 0 0 1 0 42" pathLength="1"/><path class="ln dr w3" d="M216 54a40 40 0 0 1 0 58" pathLength="1"/></g>
   <g class="card"><rect x="232" y="56" width="72" height="46" rx="7"/><rect class="chip" x="242" y="70" width="14" height="11" rx="2.5"/><path d="M242 92h40"/></g>
@@ -1511,7 +1533,7 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     </div>
     <div class="footer-bottom">
       <p>Page commerciale de demande d’information. Les informations et avantages tarifaires sont communiqués sous réserve de confirmation des conditions applicables par BADR. L’utilisation du nom, du logo et des éléments de marque BADR ainsi que la publication de cette page nécessitent l’autorisation et la validation des services habilités de la banque.</p>
-      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v33</span></span>
+      <span>© 2026 BADR · <span id="appVersion">Version 2026-12-06 · v34</span></span>
     </div>
   </div>
 </footer>
