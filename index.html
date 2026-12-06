@@ -1354,6 +1354,16 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .lock-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:200;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:14px;background:#1f2937;color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
 .lock-toast.is-on{transform:translate(-50%,0)}
 .lock-toast .icon{width:18px;height:18px;color:#e6b800;flex:none}
+/* v48 — QR en haut à droite, flèche en bas à droite */
+.ccard-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:12px;row-gap:10px;align-items:start}
+.ccard-head .ccard-title{grid-column:1;grid-row:1/3}
+.ccard-head .ccard-qr{grid-column:2;grid-row:1;justify-self:end}
+.ccard-head .ccard-toggle{grid-column:2;grid-row:2;align-self:end;justify-self:end;order:0}
+.follow:not(.follow--note) h5{margin:0!important}
+.follow:not(.follow--note):not(.is-open) .follow-body{display:none}
+.follow.is-open .follow-body{margin-top:10px;animation:fadeUp .28s ease-out both}
+.follow.is-open .tpe-toggle .chev{transform:rotate(180deg)}
+.follow .tpe-toggle{font-size:13px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2794,6 +2804,8 @@ const statusLabel = r => (isInstalled(r) ? 'TPE installé' : isPartial(r) ? `Par
 let regFilter = 'all';
 const openCards = new Set(), tpeState = new Map();   // fiches ouvertes / sections TPE ouvertes-fermées (choix du conseiller)
 const CHEV = '<svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>';
+const followState = new Map();
+const followOpen = r => (followState.has(r.id) ? followState.get(r.id) : true);
 const tpeOpen = r => tpeState.has(r.id) ? tpeState.get(r.id) : !isInstalled(r);
 let regQuery = '', regAgency = '', regSort = 'new', showTrash = false;
 const TRASH_DAYS = 30, LATE_DAYS = 7, DAY = 864e5;
@@ -2847,10 +2859,12 @@ function cardHtml(r){
   if (r.deletedAt) return `<article class="ccard ccard--trash" data-id="${esc(r.id)}">${cardHead(r)}
     <div class="trash-actions"><button type="button" class="btn" data-act="restore">Restaurer</button><button type="button" class="btn btn--ghost-danger" data-act="purge">Supprimer définitivement</button></div></article>`;
   const stage = stageOf(r);
-  const follow = isInstalled(r) ? '' : `<section class="follow" aria-label="Suivi du traitement">
-      <h5>${icon('call')}Suivi du traitement</h5>
+  const follow = isInstalled(r) ? '' : `<section class="follow${followOpen(r) ? ' is-open' : ''}" aria-label="Suivi du traitement">
+      <h5><button type="button" class="tpe-toggle" data-toggle-follow aria-expanded="${followOpen(r)}">${icon('call')}<span>Suivi du traitement</span><em>${STAGES.find(x => x[0] === stage)[1]}</em>${CHEV}</button></h5>
+      <div class="follow-body">
       <div class="follow-steps" role="group" aria-label="Étape du suivi">${STAGES.map(([k, l], i) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}" class="${stage === k ? 'is-on' : ''}${STAGES.findIndex(x => x[0] === stage) > i ? ' is-past' : ''}"><i>${i + 1}</i>${l}</button>`).join('')}</div>
       <label class="follow-field"><span>Date du RDV d’installation</span><input type="date" class="control" data-rdv value="${esc(r.rdvDate || '')}"></label>
+      </div>
     </section>`;
   const note = `<section class="follow follow--note" aria-label="Note du conseiller"><label class="follow-field"><span>${icon('note')}Note du conseiller</span><textarea class="control" data-note rows="2" maxlength="600" placeholder="Ex. rappeler jeudi, préfère le matin…">${esc(r.note || '')}</textarea></label><div class="note-bar" hidden><button type="button" class="btn btn--neutral" data-act="note-cancel">Annuler</button><button type="button" class="btn" data-act="note-save">Enregistrer la note</button></div></section>`;
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}${openCards.has(r.id) ? ' is-open' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
@@ -3025,6 +3039,7 @@ recordsBody.addEventListener('click', e => {
   if (btn.matches('[data-save]')) { saveEdit(btn.closest('form')); return; }
   if (btn.matches('[data-toggle-card]')) { toggleCard(card); syncFold(); return; }
   if (btn.matches('[data-stage]') && r) { const k = btn.dataset.stage; if (k !== stageOf(r)) updateRecord(id, {stage: k}, 'Suivi : ' + STAGES.find(x => x[0] === k)[1]); return; }
+  if (btn.matches('[data-toggle-follow]')) { const box = btn.closest('.follow'), on = !box.classList.contains('is-open'); box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); followState.set(id, on); return; }
   if (btn.matches('[data-toggle-tpe]')) { const box = btn.closest('.tpe-box'), on = !box.classList.contains('is-open'); box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); tpeState.set(id, on); return; }
   if (btn.matches('[data-more]')) { const row = $('.record-actions', card), open = row.hidden; row.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '×' : '⋯'; return; }
   if (!r) return;
