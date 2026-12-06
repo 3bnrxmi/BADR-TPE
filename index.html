@@ -1237,6 +1237,49 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .record-actions{grid-template-columns:repeat(3,1fr)!important}
 .record-actions [data-act="correct"]{grid-column:span 2}
 .record-actions:not(:has([data-act="correct"])) [data-act="delete"]{grid-column:1/-1}
+/* v46 — popup envoi, filtres pro, fiches et section TPE repliables */
+#receiptActions:not([hidden]) .send-box{animation:sendPop .62s cubic-bezier(.2,1.25,.4,1) .12s both;transform-origin:50% 0}
+#receiptActions:not([hidden]) .next-steps li{animation:fadeUp .45s ease-out both}
+#receiptActions:not([hidden]) .next-steps li:nth-child(1){animation-delay:.42s}
+#receiptActions:not([hidden]) .next-steps li:nth-child(2){animation-delay:.52s}
+#receiptActions:not([hidden]) .next-steps li:nth-child(3){animation-delay:.62s}
+#receiptActions:not([hidden]) #newRequestBtn{animation:fadeUp .45s ease-out .75s both}
+@keyframes sendPop{0%{opacity:0;transform:translateY(18px) scale(.92)}60%{opacity:1}100%{opacity:1;transform:none}}
+.reg-summary{display:block!important;max-width:980px;margin:0 auto 14px}
+.seg-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;background:#fff;border:1px solid #dbe7df;box-shadow:0 1px 2px rgba(16,40,28,.05)}
+.seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:#065f46;box-shadow:0 4px 12px -4px rgba(6,95,70,.5);transform:translateX(calc(var(--i)*100%));transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
+.seg-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 6px;border:0;background:none;border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;color:#33463c;cursor:pointer;transition:color .25s}
+.seg-tab b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#eef4f0;color:#1f2937;font-size:11.5px;transition:background .25s,color .25s}
+.seg-tab.is-on{color:#fff}.seg-tab.is-on b{background:rgba(255,255,255,.2);color:#fff}
+.seg-tab:focus-visible{outline:2px solid #e6b800;outline-offset:2px}
+.reg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding:12px;border-radius:14px;background:#fff;border:1px solid #dbe7df}
+.reg-stats>div:not(.reg-prog){display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.reg-stats>div+div:not(.reg-prog){border-left:1px solid #e6eee9}
+.reg-stats span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5d6f65}
+.reg-stats b{font-size:24px;line-height:1.1;font-weight:800;color:#1f2937;font-variant-numeric:tabular-nums}
+.reg-stats .ok b{color:#065f46}.reg-stats .wait b{color:#92400e}
+.reg-prog{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:6px}
+.reg-prog i,.ccard-mini i{position:relative;flex:1;height:6px;border-radius:99px;background:#e6eee9;overflow:hidden}
+.reg-prog i::after,.ccard-mini i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#065f46,#0f8a5f);transform-origin:0 50%;transform:scaleX(var(--p));border-radius:inherit;transition:transform .6s ease}
+.reg-prog em{font-style:normal;font-size:12px;font-weight:700;color:#065f46;white-space:nowrap}
+.ccard-head{position:relative;cursor:pointer;padding-right:0}
+.ccard-head[data-head]{-webkit-tap-highlight-color:transparent}
+.ccard-toggle{order:3;flex:none;align-self:center;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #dbe7df;background:#f9fafb;color:#1f2937;cursor:pointer}
+.chev{width:18px;height:18px;transition:transform .3s cubic-bezier(.3,1.2,.5,1)}
+.ccard.is-open .ccard-toggle .chev,.tpe-box.is-open .tpe-toggle .chev{transform:rotate(180deg)}
+.ccard-mini{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:#4d6157}
+.ccard-mini b{color:#065f46}
+.ccard.is-open .ccard-mini{display:none}
+.ccard:not(.is-open):not(.is-editing) .ccard-head{border-bottom:0;padding-bottom:0}
+.ccard:not(.is-open) .ccard-body{display:none}
+.ccard.is-open .ccard-body{animation:fadeUp .3s ease-out both}
+.tpe-box h5{margin:0!important}
+.tpe-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0;border:0;background:none;font:inherit;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--p-ink);cursor:pointer;text-align:left}
+.tpe-toggle span{flex:1}
+.tpe-toggle em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;background:#eef4f0;color:#065f46;letter-spacing:0}
+.tpe-box:not(.is-open) .tpe-body{display:none}
+.tpe-box.is-open .tpe-body{margin-top:10px;animation:fadeUp .28s ease-out both}
+@media (prefers-reduced-motion:reduce){.seg-ind,.chev{transition:none}#receiptActions .send-box,#receiptActions .next-steps li,#receiptActions #newRequestBtn,.ccard-body,.tpe-body{animation:none!important}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2532,6 +2575,7 @@ async function printReceipt(r){
   submitBtn.classList.add('is-complete'); submitBtn.removeAttribute('aria-busy');
   printerStatus('Demande enregistrée', r.id);
   receiptActions.hidden = false; form.classList.add('is-printed');
+  setTimeout(() => { const sb = $('.send-box', receiptActions); if (sb && sb.getBoundingClientRect().bottom > innerHeight - 20) sb.scrollIntoView({block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth'}); }, 260);
 }
 function resetLeadForm(){
   form.reset();
@@ -2631,12 +2675,18 @@ const isInstalled = r => instCount(r) >= ordered(r);
 const isPartial = r => instCount(r) > 0 && !isInstalled(r);
 const statusLabel = r => (isInstalled(r) ? 'TPE installé' : isPartial(r) ? `Partiel ${instCount(r)}/${ordered(r)}` : 'En cours');
 let regFilter = 'all';
+const openCards = new Set(), tpeState = new Map();   // fiches ouvertes / sections TPE ouvertes-fermées (choix du conseiller)
+const CHEV = '<svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>';
+const tpeOpen = r => tpeState.has(r.id) ? tpeState.get(r.id) : !isInstalled(r);
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
   const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
     : isPartial(r) ? `<span class="status status--part"><i></i>Partiel · ${instCount(r)}/${ordered(r)}</span>`
     : `<span class="status status--wait"><i></i>En cours</span>`;
-  return `<div class="ccard-head"><div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
+  const open = r.id === editingId || openCards.has(r.id);
+  const mini = `<div class="ccard-mini" aria-hidden="true"><span><b>${instCount(r)}</b>/${ordered(r)} TPE installés</span><i style="--p:${instCount(r) / ordered(r)}"></i></div>`;
+  const tog = r.id === editingId ? '' : `<button type="button" class="ccard-toggle" data-toggle-card aria-expanded="${open}" aria-label="${open ? 'Réduire' : 'Ouvrir'} la fiche ${esc(r.business || '')}">${CHEV}</button>`;
+  return `<div class="ccard-head"${r.id === editingId ? '' : ' data-head'}>${tog}<div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
 }
 function cardHtml(r){
   if (r.id === editingId) {
@@ -2647,7 +2697,8 @@ function cardHtml(r){
   }
   const d = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
-  return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
+  return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}${openCards.has(r.id) ? ' is-open' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
+    <div class="ccard-body">
     <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('TPE commandés', String(ordered(r)))}${d('TPE installés', String(instCount(r)))}${d('TPE en cours', String(ordered(r) - instCount(r)))}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
     <div class="card-actions">
       ${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}
@@ -2661,8 +2712,9 @@ function cardHtml(r){
       ${instCount(r) > 0 ? `<button type="button" class="btn btn--neutral" data-act="correct">Corriger l’installation</button>` : ''}
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
     </div>
-    <section class="tpe-box${isInstalled(r) ? ' is-complete' : ''}" aria-label="Installation des TPE" data-ordered="${ordered(r)}" data-saved="${instCount(r)}">
-      <h5>${icon('terminal')}Installation des TPE</h5>
+    <section class="tpe-box${isInstalled(r) ? ' is-complete' : ''}${tpeOpen(r) ? ' is-open' : ''}" aria-label="Installation des TPE" data-ordered="${ordered(r)}" data-saved="${instCount(r)}">
+      <h5><button type="button" class="tpe-toggle" data-toggle-tpe aria-expanded="${tpeOpen(r)}">${icon('terminal')}<span>Installation des TPE</span><em>${instCount(r)}/${ordered(r)}</em>${CHEV}</button></h5>
+      <div class="tpe-body">
       <div class="tpe-stats">
         <div class="tpe-stat"><span>Commandés</span><b>${ordered(r)}</b></div>
         <div class="tpe-stat tpe-stat--ok"><span>Installés</span><b>${instCount(r)}</b></div>
@@ -2692,16 +2744,22 @@ function cardHtml(r){
       <button type="button" class="hold hold--install" data-validate disabled${isInstalled(r) ? ' hidden' : ''} aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label" data-vlabel>Valider</span><span class="hold-label hold-label--over" aria-hidden="true" data-vlabel>Valider</span></button>
       <p class="hold-hint" id="hint-${esc(r.id)}"${isInstalled(r) ? ' hidden' : ''}>Maintenez « Valider » 2 secondes pour enregistrer.</p>
       ${(r.installLog || []).length ? `<details class="tpe-log"><summary>Journal d’installation (${r.installLog.length})</summary><ol>${r.installLog.slice().reverse().map(l => `<li><time>${esc(l.date)}</time><span class="${l.delta < 0 ? 'neg' : ''}">${l.type === 'correction' ? 'Correction' : 'Installation'} ${l.delta > 0 ? '+' : ''}${l.delta} TPE</span><b>${l.total}/${l.ordered}</b></li>`).join('')}</ol></details>` : ''}
+      </div>
     </section>
+    </div>
   </article>`;
 }
 function renderSummary(){
   const box = $('#regSummary'); if (!box) return;
   const done = records.filter(isInstalled).length, wait = records.length - done;
-  const chip = (k, label, n) => `<button type="button" class="chip${regFilter === k ? ' is-on' : ''}" data-filter="${k}" aria-pressed="${regFilter === k}">${label}<b>${n}</b></button>`;
+  const chip = (k, label, n) => `<button type="button" class="seg-tab${regFilter === k ? ' is-on' : ''}" data-filter="${k}" role="tab" aria-selected="${regFilter === k}">${label}<b>${n}</b></button>`;
+  const idx = {all: 0, pending: 1, installed: 2}[regFilter];
   const tOrd = records.reduce((a, r) => a + ordered(r), 0), tInst = records.reduce((a, r) => a + instCount(r), 0);
-  box.innerHTML = chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done)
-    + `<div class="reg-totals"><span><b>${tOrd}</b> TPE commandés</span><span class="ok"><b>${tInst}</b> installés</span><span class="wait"><b>${tOrd - tInst}</b> en cours</span></div>`;
+  const pct = tOrd ? Math.round(tInst / tOrd * 100) : 0;
+  box.innerHTML = `<div class="seg-tabs" role="tablist" aria-label="Filtrer les demandes" style="--i:${idx}"><span class="seg-ind" aria-hidden="true"></span>`
+    + chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done) + `</div>`
+    + `<div class="reg-stats"><div><span>Commandés</span><b>${tOrd}</b></div><div class="ok"><span>Installés</span><b>${tInst}</b></div><div class="wait"><span>En cours</span><b>${tOrd - tInst}</b></div>`
+    + `<div class="reg-prog" aria-label="${pct} % des TPE installés"><i style="--p:${pct / 100}"></i><em>${pct} % installés</em></div></div>`;
 }
 function renderRecords(){
   renderSummary();
@@ -2758,11 +2816,21 @@ async function saveEdit(f){
     btn.disabled = false; btn.textContent = 'Enregistrer';
   }
 }
+function toggleCard(card){
+  const id = card.dataset.id, on = !card.classList.contains('is-open'), t = $('[data-toggle-card]', card);
+  card.classList.toggle('is-open', on); on ? openCards.add(id) : openCards.delete(id);
+  if (t) { t.setAttribute('aria-expanded', String(on)); t.setAttribute('aria-label', (on ? 'Réduire' : 'Ouvrir') + t.getAttribute('aria-label').replace(/^\S+/, '')); }
+  if (!on) card.scrollIntoView({block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth'});
+}
 recordsBody.addEventListener('click', e => {
+  const head = !e.target.closest('button, a, input, summary') && e.target.closest('[data-head]');
+  if (head) { toggleCard(head.closest('.ccard')); return; }
   const btn = e.target.closest('button'); if (!btn) return;
   const card = btn.closest('.ccard'), id = card && card.dataset.id, r = records.find(x => x.id === id);
   if (btn.matches('[data-cancel]')) { btn.disabled = true; closeEditor(btn.closest('form'), id); return; }
   if (btn.matches('[data-save]')) { saveEdit(btn.closest('form')); return; }
+  if (btn.matches('[data-toggle-card]')) { toggleCard(card); return; }
+  if (btn.matches('[data-toggle-tpe]')) { const box = btn.closest('.tpe-box'), on = !box.classList.contains('is-open'); box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); tpeState.set(id, on); return; }
   if (btn.matches('[data-more]')) { const row = $('.record-actions', card), open = row.hidden; row.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '×' : '⋯'; return; }
   if (!r) return;
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
