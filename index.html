@@ -1200,6 +1200,33 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .tpe-stat--edit{grid-column:1/-1;order:3}
 .tpe-stat--edit .stepper--sm{max-width:240px}
 .tpe-stat--edit .stepper--sm button{flex:0 0 56px}
+/* v44 safe installation logic */
+.tpe-stats{grid-template-columns:repeat(3,1fr)!important}
+.tpe-stat--ok b{color:var(--p-green)}
+.tpe-stat--wait b{color:var(--p-brown)}
+.tpe-add{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;padding:10px;border-radius:12px;background:#fff;border:1px dashed #b9d3c4}
+.tpe-add[hidden]{display:none}
+.tpe-add-label{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5b6b63}
+.tpe-add .stepper--sm,.tpe-correct .stepper--sm{max-width:240px}
+.tpe-add .stepper--sm button,.tpe-correct .stepper--sm button{flex:0 0 56px}
+.tpe-correct{margin-top:12px;padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #f3c98b;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tpe-correct[hidden]{display:none}
+.tpe-warn{display:flex;gap:8px;margin:0;font-size:12.5px;line-height:1.45;color:var(--p-brown)}
+.tpe-warn .icon{flex:none;width:16px;height:16px;margin-top:1px}
+.tpe-cancel{min-height:44px;padding:0 16px}
+.tpe-preview{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--p-ink)}
+.tpe-preview[hidden]{display:none}
+.tpe-box.is-correcting .hold--install{border-color:var(--p-brown)!important;color:var(--p-brown)!important}
+.tpe-box.is-correcting .hold--install .hold-fill{background:var(--p-brown)!important}
+.tpe-box .hold--install[hidden],.tpe-box .hold-hint[hidden]{display:none}
+.tpe-log{margin-top:10px;font-size:12.5px}
+.tpe-log summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--p-ink)}
+.tpe-log ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tpe-log li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:6px 8px;border-radius:8px;background:#fff}
+.tpe-log time{color:#5b6b63}.tpe-log .neg{color:var(--p-brown)}.tpe-log b{color:var(--p-green)}
+.reg-totals{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #dbe7df;font-size:13px;color:#33463c}
+.reg-totals b{font-size:16px;color:var(--p-ink);margin-right:3px}
+.reg-totals .ok b{color:var(--p-green)}.reg-totals .wait b{color:var(--p-brown)}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2607,7 +2634,7 @@ function cardHtml(r){
   const d = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const who = esc(r.contact || r.business || 'le client'), tel = dial(r.phone);
   return `<article class="ccard${isEdited(r) ? ' is-edited' : ''}" data-id="${esc(r.id)}">${cardHead(r)}
-    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('Nombre de TPE', r.quantity ? r.quantity + ' TPE' : '')}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
+    <dl class="details">${d('Responsable', r.contact)}${d('Téléphone', formatPhone(r.phone))}${d('E-mail', r.email)}${d('Rappel', r.callback)}${d('Wilaya', r.wilaya)}${d('Commune', r.commune)}${d('Activité', r.activity)}${d('Adresse', r.address)}${d('TPE commandés', String(ordered(r)))}${d('TPE installés', String(instCount(r)))}${d('TPE en cours', String(ordered(r) - instCount(r)))}${d('Compte BADR', r.hasAccount === 'Oui' && r.accountAgency ? 'Oui · ' + r.accountAgency : r.hasAccount)}${d('Agence de suivi', r.agency)}${d('Registre de commerce', r.rc)}</dl>
     <div class="card-actions">
       ${tel ? `<a class="btn" href="tel:${esc(tel)}" aria-label="Appeler ${who}">${icon('phone')}<span>Appeler</span></a>` : `<button type="button" class="btn" disabled>${icon('phone')}<span>Appeler</span></button>`}
       <button type="button" class="btn btn--yellow" data-act="edit"${editingId ? ' disabled' : ''}>${icon('note')}<span>Modifier</span></button>
@@ -2617,24 +2644,40 @@ function cardHtml(r){
       ${tel ? `<a class="btn btn--neutral" href="sms:${esc(tel)}">${icon('message')}<span>SMS</span></a>` : ''}
       <button type="button" class="btn btn--neutral" data-act="txt">TXT</button>
       <button type="button" class="btn btn--neutral" data-act="csv">CSV</button>
+      ${instCount(r) > 0 ? `<button type="button" class="btn btn--neutral" data-act="correct">Corriger l’installation</button>` : ''}
       <button type="button" class="btn btn--ghost-danger" data-act="delete" aria-label="Supprimer l’inscription ${esc(r.id)}">Supprimer</button>
     </div>
-    <section class="tpe-box" aria-label="Installation des TPE">
+    <section class="tpe-box${isInstalled(r) ? ' is-complete' : ''}" aria-label="Installation des TPE" data-ordered="${ordered(r)}" data-saved="${instCount(r)}">
       <h5>${icon('terminal')}Installation des TPE</h5>
       <div class="tpe-stats">
         <div class="tpe-stat"><span>Commandés</span><b>${ordered(r)}</b></div>
-        <div class="tpe-stat tpe-stat--edit"><span id="inst-l-${esc(r.id)}">Installés</span>
-          <div class="stepper stepper--sm">
-            <button type="button" data-inst-step="-1" aria-label="Un TPE installé de moins">−</button>
-            <input type="number" inputmode="numeric" min="0" max="${ordered(r)}" value="${instCount(r)}" data-inst data-saved="${instCount(r)}" aria-labelledby="inst-l-${esc(r.id)}">
-            <button type="button" data-inst-step="1" aria-label="Un TPE installé de plus">+</button>
-          </div></div>
-        <div class="tpe-stat"><span>Restants</span><b data-rest>${ordered(r) - instCount(r)}</b></div>
+        <div class="tpe-stat tpe-stat--ok"><span>Installés</span><b>${instCount(r)}</b></div>
+        <div class="tpe-stat tpe-stat--wait"><span>En cours</span><b>${ordered(r) - instCount(r)}</b></div>
       </div>
       <div class="tpe-bar" aria-hidden="true"><i style="--p:${instCount(r) / ordered(r)}"></i></div>
-      ${r.installedAt && isInstalled(r) ? `<p class="tpe-done">${icon('check')}Installation terminée le ${esc(r.installedAt)}</p>` : ''}
-      <button type="button" class="hold hold--install" data-validate disabled aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label">Valider</span><span class="hold-label hold-label--over" aria-hidden="true">Valider</span></button>
-      <p class="hold-hint" id="hint-${esc(r.id)}">Modifiez le nombre installé puis maintenez « Valider » 2 secondes pour enregistrer.</p>
+      ${isInstalled(r)
+        ? `<p class="tpe-done">${icon('check')}Installation terminée${r.installedAt ? ' le ' + esc(r.installedAt) : ''}</p>`
+        : `<div class="tpe-add">
+            <span class="tpe-add-label" id="inst-l-${esc(r.id)}">Nouveaux TPE installés</span>
+            <div class="stepper stepper--sm">
+              <button type="button" data-inst-step="-1" aria-label="Un de moins">−</button>
+              <input type="number" inputmode="numeric" min="0" max="${ordered(r) - instCount(r)}" value="0" data-inst aria-labelledby="inst-l-${esc(r.id)}">
+              <button type="button" data-inst-step="1" aria-label="Un de plus">+</button>
+            </div>
+          </div>`}
+      <div class="tpe-correct" hidden>
+        <p class="tpe-warn">${icon('note')}<span><b>Correction.</b> Indiquez le nombre total réellement installé. La correction sera notée dans l’historique.</span></p>
+        <div class="stepper stepper--sm">
+          <button type="button" data-fix-step="-1" aria-label="Un de moins">−</button>
+          <input type="number" inputmode="numeric" min="0" max="${ordered(r)}" value="${instCount(r)}" data-fix aria-label="Nombre total de TPE installés">
+          <button type="button" data-fix-step="1" aria-label="Un de plus">+</button>
+        </div>
+        <button type="button" class="btn btn--neutral tpe-cancel" data-act="cancel-correct">Annuler la correction</button>
+      </div>
+      <p class="tpe-preview" data-preview aria-live="polite"></p>
+      <button type="button" class="hold hold--install" data-validate disabled${isInstalled(r) ? ' hidden' : ''} aria-describedby="hint-${esc(r.id)}"><span class="hold-fill" aria-hidden="true"></span><span class="hold-label" data-vlabel>Valider</span><span class="hold-label hold-label--over" aria-hidden="true" data-vlabel>Valider</span></button>
+      <p class="hold-hint" id="hint-${esc(r.id)}"${isInstalled(r) ? ' hidden' : ''}>Maintenez « Valider » 2 secondes pour enregistrer.</p>
+      ${(r.installLog || []).length ? `<details class="tpe-log"><summary>Journal d’installation (${r.installLog.length})</summary><ol>${r.installLog.slice().reverse().map(l => `<li><time>${esc(l.date)}</time><span class="${l.delta < 0 ? 'neg' : ''}">${l.type === 'correction' ? 'Correction' : 'Installation'} ${l.delta > 0 ? '+' : ''}${l.delta} TPE</span><b>${l.total}/${l.ordered}</b></li>`).join('')}</ol></details>` : ''}
     </section>
   </article>`;
 }
@@ -2642,7 +2685,9 @@ function renderSummary(){
   const box = $('#regSummary'); if (!box) return;
   const done = records.filter(isInstalled).length, wait = records.length - done;
   const chip = (k, label, n) => `<button type="button" class="chip${regFilter === k ? ' is-on' : ''}" data-filter="${k}" aria-pressed="${regFilter === k}">${label}<b>${n}</b></button>`;
-  box.innerHTML = chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'TPE installés', done);
+  const tOrd = records.reduce((a, r) => a + ordered(r), 0), tInst = records.reduce((a, r) => a + instCount(r), 0);
+  box.innerHTML = chip('all', 'Toutes', records.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done)
+    + `<div class="reg-totals"><span><b>${tOrd}</b> TPE commandés</span><span class="ok"><b>${tInst}</b> installés</span><span class="wait"><b>${tOrd - tInst}</b> en cours</span></div>`;
 }
 function renderRecords(){
   renderSummary();
@@ -2688,7 +2733,7 @@ async function saveEdit(f){
   try {
     const i = records.findIndex(r => r.id === id); if (i < 0) throw new Error('Fiche introuvable.');
     const old = records[i], changes = readForm(f), now = nowFr(), list = records.slice();
-    if (+old.installedCount > clampQty(changes.quantity)) changes.installedCount = clampQty(changes.quantity);
+    if (clampQty(changes.quantity) < instCount(old)) { errorBox.hidden = false; errorBox.textContent = `Le nombre de TPE commandés ne peut pas être inférieur aux ${instCount(old)} TPE déjà installés. Utilisez « Corriger l’installation » si besoin.`; btn.disabled = false; btn.textContent = 'Enregistrer'; return; }
     list[i] = Object.assign({}, old, changes, {updatedAt: now, history: (old.history || []).concat({date: now, action: 'Modification', before: snapshot(old), after: changes})});
     await saveRecords(list);
     btn.classList.add('is-saved'); btn.textContent = 'Enregistré ✓';
@@ -2709,31 +2754,67 @@ recordsBody.addEventListener('click', e => {
   if (btn.dataset.act === 'txt') download('BADR_TPE_' + r.id + '.txt', toTxt([r]), 'text/plain');
   else if (btn.dataset.act === 'csv') download('BADR_TPE_' + r.id + '.csv', toCsv([r]), 'text/csv');
   else if (btn.dataset.act === 'delete') openDelete(id);
+  else if (btn.dataset.act === 'correct') { const box = $('.tpe-box', card); const row = $('.record-actions', card); row.hidden = true; const mb = $('[data-more]', card); mb.setAttribute('aria-expanded', 'false'); mb.textContent = '⋯'; setCorrecting(box, true); box.scrollIntoView({behavior: smooth(), block: 'center'}); }
+  else if (btn.dataset.act === 'cancel-correct') setCorrecting($('.tpe-box', card), false);
   else if (btn.dataset.act === 'edit' && !editingId) {
     morphCard(id, () => { editingId = id; renderRecords(); const b = $('#edit_business'); if (b) b.focus({preventScroll: true}); }, {scroll: true});
   }
 });
 recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) clearInvalid(e.target); });
+// Installation logic: the installed total only grows through « Nouveaux TPE installés » (0 … en cours).
+// Lowering it is only possible in the explicit correction mode (menu ⋯), which is logged.
 function syncInst(box){
-  const input = $('[data-inst]', box), max = +input.max, v = Math.max(0, Math.min(max, parseInt(input.value, 10) || 0));
-  input.value = v; $('[data-rest]', box).textContent = max - v;
-  $('.tpe-bar i', box).style.setProperty('--p', max ? v / max : 0);
-  $('[data-inst-step="-1"]', box).disabled = v <= 0; $('[data-inst-step="1"]', box).disabled = v >= max;
-  $('[data-validate]', box).disabled = String(v) === input.dataset.saved;
+  const ordered = +box.dataset.ordered, saved = +box.dataset.saved, fixing = box.classList.contains('is-correcting');
+  const btn = $('[data-validate]', box), prev = $('[data-preview]', box), labels = $$('[data-vlabel]', box);
+  let total = saved, text = '';
+  if (fixing) {
+    const fx = $('[data-fix]', box), v = Math.max(0, Math.min(ordered, parseInt(fx.value, 10) || 0));
+    fx.value = v; total = v;
+    $('[data-fix-step="-1"]', box).disabled = v <= 0; $('[data-fix-step="1"]', box).disabled = v >= ordered;
+    text = v === saved ? 'Aucun changement.' : `Correction : ${saved} → ${v} TPE installés (${v - saved > 0 ? '+' : ''}${v - saved}).`;
+    btn.hidden = false; btn.disabled = v === saved; labels.forEach(l => { l.textContent = 'Valider la correction'; });
+  } else {
+    const inp = $('[data-inst]', box);
+    if (inp) {
+      const max = ordered - saved, v = Math.max(0, Math.min(max, parseInt(inp.value, 10) || 0));
+      inp.value = v; total = saved + v;
+      $('[data-inst-step="-1"]', box).disabled = v <= 0; $('[data-inst-step="1"]', box).disabled = v >= max;
+      text = v ? `Après validation : ${total}/${ordered} installés, ${ordered - total} en cours.` : '';
+      btn.disabled = v === 0;
+    }
+    labels.forEach(l => { l.textContent = 'Valider'; });
+  }
+  prev.textContent = text; prev.hidden = !text;
+  $('.tpe-bar i', box).style.setProperty('--p', ordered ? total / ordered : 0);
+  box.classList.toggle('has-change', total !== saved);
+}
+function setCorrecting(box, on){
+  box.classList.toggle('is-correcting', on);
+  $('.tpe-correct', box).hidden = !on;
+  const add = $('.tpe-add', box); if (add) add.hidden = on;
+  const hint = box.querySelector('.hold-hint'); if (hint) hint.hidden = false;
+  if (on) { $('[data-fix]', box).value = box.dataset.saved; }
+  else if (box.classList.contains('is-complete')) { $('[data-validate]', box).hidden = true; if (hint) hint.hidden = true; }
+  syncInst(box);
 }
 recordsBody.addEventListener('click', e => {
-  const b = e.target.closest('[data-inst-step]'); if (!b) return;
-  const box = b.closest('.tpe-box'), input = $('[data-inst]', box);
-  input.value = (parseInt(input.value, 10) || 0) + Number(b.dataset.instStep); syncInst(box);
+  const b = e.target.closest('[data-inst-step], [data-fix-step]'); if (!b) return;
+  const box = b.closest('.tpe-box'), inp = $(b.dataset.instStep ? '[data-inst]' : '[data-fix]', box);
+  inp.value = (parseInt(inp.value, 10) || 0) + Number(b.dataset.instStep || b.dataset.fixStep); syncInst(box);
 });
-recordsBody.addEventListener('input', e => { if (e.target.matches('[data-inst]')) syncInst(e.target.closest('.tpe-box')); });
+recordsBody.addEventListener('input', e => { if (e.target.matches('[data-inst], [data-fix]')) syncInst(e.target.closest('.tpe-box')); });
 $('#regSummary').addEventListener('click', e => { const c = e.target.closest('[data-filter]'); if (!c) return; regFilter = c.dataset.filter; renderRecords(); });
-async function setInstalled(id, count){
+async function setInstalled(id, count, type){
   const i = records.findIndex(r => r.id === id); if (i < 0) return;
-  const old = records[i], now = nowFr(), list = records.slice(), n = Math.max(0, Math.min(ordered(old), count)), full = n >= ordered(old);
+  const old = records[i], now = nowFr(), list = records.slice(), max = ordered(old), before = instCount(old);
+  let n = Math.max(0, Math.min(max, count));
+  if (type !== 'correction' && n < before) n = before;            // never lower outside correction mode
+  if (n === before) { renderRecords(); return; }
+  const full = n >= max, delta = n - before;
+  const log = (old.installLog || []).concat({date: now, type: type || 'installation', delta, total: n, ordered: max});
   list[i] = Object.assign({}, old, {installedCount: n, status: full ? 'installed' : (n ? 'partial' : 'pending'),
-    installedAt: full ? (isInstalled(old) && old.installedAt ? old.installedAt : now) : '', updatedAt: now,
-    history: (old.history || []).concat({date: now, action: `Installation : ${n}/${ordered(old)} TPE`})});
+    installedAt: full ? (isInstalled(old) && old.installedAt ? old.installedAt : now) : '', updatedAt: now, installLog: log,
+    history: (old.history || []).concat({date: now, action: (type === 'correction' ? 'Correction installation' : 'Installation') + ` : ${delta > 0 ? '+' : ''}${delta} TPE (${n}/${max})`})});
   try { await saveRecords(list); morphCard(id, () => renderRecords(), {settle: true}); }
   catch (err) { showNotice('Mise à jour impossible : ' + storageErrorText(err)); }
 }
@@ -2744,8 +2825,10 @@ function startInstall(btn){
   instBtn = btn; btn.classList.add('is-holding');
   instTimer = setTimeout(() => {
     instTimer = null; btn.classList.remove('is-holding'); btn.classList.add('is-done');
-    const id = btn.closest('.ccard').dataset.id, n = parseInt($('[data-inst]', btn.closest('.tpe-box')).value, 10) || 0;
-    setTimeout(() => setInstalled(id, n), reduceMotion() ? 0 : 250);
+    const box = btn.closest('.tpe-box'), id = btn.closest('.ccard').dataset.id, saved = +box.dataset.saved;
+    const fixing = box.classList.contains('is-correcting');
+    const total = fixing ? (parseInt($('[data-fix]', box).value, 10) || 0) : saved + (parseInt(($('[data-inst]', box) || {}).value, 10) || 0);
+    setTimeout(() => setInstalled(id, total, fixing ? 'correction' : 'installation'), reduceMotion() ? 0 : 250);
   }, DELETE_HOLD_MS);
 }
 function cancelInstall(){ if (!instTimer) return; clearTimeout(instTimer); instTimer = null; if (instBtn) instBtn.classList.remove('is-holding'); instBtn = null; }
