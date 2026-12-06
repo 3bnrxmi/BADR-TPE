@@ -1,6 +1,6 @@
 /* BADR · TPE service worker: makes the site installable and usable offline.
    Bump VERSION on every release so installed apps pick up the new page. */
-const VERSION = 'badr-tpe-v51';
+const VERSION = 'badr-tpe-v52';
 const CORE = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const CORE = [
 const RUNTIME_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache:'reload' + a version query skip both the browser cache and the GitHub Pages CDN (10 min), so a new release is never installed with an old page.
+  event.waitUntil(caches.open(VERSION).then(cache => Promise.all(CORE.map(u => fetch(new Request(u + (u.includes('?') ? '&' : '?') + 'v=' + VERSION, {cache: 'reload'})).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return cache.put(u, r); })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -33,7 +34,7 @@ self.addEventListener('fetch', event => {
   // Pages: network first so updates show up, cached copy when offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req, { cache: 'no-store' })   // bypass the 10-min HTTP cache: always the latest page when online
+      fetch(url.pathname + (url.search ? url.search + '&' : '?') + '_=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })   // unique URL: bypasses the browser cache AND the 10-min GitHub Pages CDN cache
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );
