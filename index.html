@@ -1395,6 +1395,16 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @keyframes ringPulse2{0%,100%{opacity:.75}50%{opacity:1}}
 .footer-pos img{will-change:transform}
 .is-offscreen,.is-offscreen *,.is-offscreen ::before,.is-offscreen ::after{animation-play-state:paused!important}
+/* v54 — téléphones : mode léger (pas de calques GPU géants, une seule onde au haut de page) */
+.feats .aurora-bg{overflow:clip}
+@media (hover:none),(max-width:900px){
+  *,*::before,*::after{will-change:auto!important}
+  .aurora-bg,.feats .aurora-bg::before,.hx-rings i,.hx-rings::after,.receipt-paper-wrap{backface-visibility:visible!important}
+  .hx-rings i,.rings-x i,.hx-nfc,.hx-nfc::after,.footer-pos img,.hx-card,.float,.sphere{animation:none!important}
+  .hx-rings i{opacity:.85}
+  .hx-rings::after{animation:hxRipple 3.6s cubic-bezier(.2,.6,.3,1) infinite!important}
+  .hx{will-change:transform!important}   /* the ripple's overlap stays inside the hero layer */
+}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
