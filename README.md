@@ -21,7 +21,7 @@ Ouvrir `index.html` dans un navigateur. Aucun serveur n'est nécessaire.
 
 ```js
 const CONTACT = { whatsapp: '', email: '' };   // ex. whatsapp: '+213555123456', email: 'tpe@badr.dz'
-const ADVISOR_PIN = '2026';                     // code de l'Espace conseiller
+const ADVISOR_PIN = '7845';                     // code de l'Espace conseiller
 ```
 
 - **CONTACT** : destinataires des demandes. Après l'enregistrement, le commerçant envoie sa demande par WhatsApp ou par e-mail avec un message déjà rempli. Tant que les champs sont vides, WhatsApp laisse choisir le contact et l'e-mail s'ouvre sans destinataire.
