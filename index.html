@@ -1511,6 +1511,32 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .otp.is-bad .lk{stroke:#dc2626}
 .otp-ok{color:#065f46!important}
 #pinDialog .field-error{color:#b91c1c}
+/* v58 — fenêtre du code compacte : logo transparent dans le bandeau vert */
+#pinDialog .modal-body{padding:0 20px 18px}
+#pinDialog .modal-body::before{height:86px}
+#pinDialog .modal-body::after{top:86px;height:3px}
+.pin-brand{display:none}
+.pin-head{display:flex;align-items:center;gap:12px;height:86px;padding-right:44px;margin:0 -2px 14px}
+.pin-logo{width:54px;height:54px;flex:none;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.25));border-radius:0;background:none;box-shadow:none}
+.pin-head h3{margin:0!important;color:#fff!important;font-size:19px;text-align:left!important;line-height:1.2}
+.pin-head .pin-kicker{display:block;margin-top:3px;color:#e6b800;font-size:11px;font-weight:800;letter-spacing:.18em}
+#pinDialog .modal-close{position:absolute!important;z-index:2;top:23px!important;right:14px!important;left:auto!important;width:40px;height:40px}
+#pinSub{margin:0 0 6px!important;text-align:center;font-size:14.5px}
+#pinDialog .modal-actions{margin-top:10px!important}
+#pinDialog .field-error{min-height:0;margin:4px 0 0!important}
+.otp{width:240px;height:128px;margin:6px auto 0}
+.otp-box{width:46px;height:52px;border-radius:11px}
+.otp-box[data-i="1"]{--x:7px;--y:38px}.otp-box[data-i="2"]{--x:67px;--y:38px}.otp-box[data-i="3"]{--x:127px;--y:38px}.otp-box[data-i="4"]{--x:187px;--y:38px}
+.otp.is-square .otp-box[data-i="1"]{--x:57px;--y:0px}
+.otp.is-square .otp-box[data-i="2"]{--x:137px;--y:0px}
+.otp.is-square .otp-box[data-i="3"]{--x:137px;--y:76px}
+.otp.is-square .otp-box[data-i="4"]{--x:57px;--y:76px}
+.otp.is-merge .otp-box{--x:97px!important;--y:38px!important}
+.otp-one{left:97px;top:38px;width:46px;height:52px;border-radius:11px}
+.otp-box.is-cur::after{height:22px}
+.otp-pt{left:120px;top:64px}
+.otp-glow{width:200px;height:200px;margin:-100px 0 0 -100px}
+#pinDialog.is-verified .otp-ok{height:20px;margin-top:4px!important}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1924,14 +1950,13 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 <dialog class="modal" id="pinDialog" aria-labelledby="pinTitle">
   <div class="modal-body">
     <button type="button" class="modal-close" data-close aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
-    <div class="pin-brand"><span class="pin-logo"><img data-logo width="46" height="46" alt="Logo BADR" decoding="async"></span><span class="pin-kicker">BADR · TPE</span></div>
-    <h3 id="pinTitle">Espace conseiller</h3>
-    <p id="pinSub">Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.</p>
+    <div class="pin-head"><img class="pin-logo" data-logo-t width="54" height="54" alt="Logo BADR" decoding="async"><div><h3 id="pinTitle">Espace conseiller</h3><span class="pin-kicker">BADR · TPE</span></div></div>
+    <p id="pinSub">Saisissez votre code à 4 chiffres.</p>
     <div class="otp" id="otp">
       <input class="otp-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Code conseiller" aria-describedby="pinError">
       <div class="otp-stage" aria-hidden="true">
         <span class="otp-glow"></span>
-        <svg class="otp-links" viewBox="0 0 260 170"><path class="lk" pathLength="1" d="M113 43H147"/><path class="lk" pathLength="1" d="M172 72V98"/><path class="lk" pathLength="1" d="M147 127H113"/><path class="lk" pathLength="1" d="M88 98V72"/></svg>
+        <svg class="otp-links" viewBox="0 0 240 128"><path class="lk" pathLength="1" d="M103 26H137"/><path class="lk" pathLength="1" d="M160 52V76"/><path class="lk" pathLength="1" d="M137 102H103"/><path class="lk" pathLength="1" d="M80 76V52"/></svg>
         <span class="otp-box" data-i="1"><b></b></span><span class="otp-box" data-i="2"><b></b></span><span class="otp-box" data-i="3"><b></b></span><span class="otp-box" data-i="4"><b></b></span>
         <span class="otp-one"><svg viewBox="0 0 24 24"><path pathLength="1" d="m6 12.5 4 4L18 8"/></svg></span>
         <i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i><i class="otp-pt"></i>
@@ -2199,6 +2224,7 @@ const QR = (() => {
 /* =========================================================
    Page shell: shared logo, views, header height
    ========================================================= */
+$$('img[data-logo-t]').forEach(img => { img.src = $('#brandLogo').src; });
 $$('img[data-logo]').forEach(img => { img.src = $('#brandLogo').getAttribute('data-solid') || $('#brandLogo').src; });
 $$('img[data-logo-t]').forEach(img => { img.src = $('#brandLogo').src; });
 $$('img[data-card]').forEach(img => { const src = document.getElementById('card-src-' + img.dataset.card.toLowerCase()); if (src) img.src = src.src; });
@@ -3387,7 +3413,7 @@ function otpReset(full){
   otpTimers.forEach(clearTimeout); otpTimers = []; otpBusy = false;
   otp.className = 'otp'; pinDialog.classList.remove('is-verified');
   $('#pinTitle').textContent = 'Espace conseiller';
-  $('#pinSub').textContent = 'Saisissez le code à 4 chiffres pour accéder au registre et à l’export des demandes.';
+  $('#pinSub').textContent = 'Saisissez votre code à 4 chiffres.';
   pinInput.disabled = false; if (full) pinInput.value = ''; otpPaint();
 }
 const otpAt = (ms, fn) => otpTimers.push(setTimeout(fn, ms));
@@ -3401,7 +3427,7 @@ function otpRun(){
   if (ok) {
     otpAt(1050, () => otp.classList.add('is-ok'));
     otpAt(1400, () => otp.classList.add('is-merge'));
-    otpAt(1720, () => { otp.classList.add('is-done', 'is-burst'); pinDialog.classList.add('is-verified'); $('#pinTitle').textContent = 'Code confirmé'; $('#pinSub').textContent = 'Bienvenue dans l’espace conseiller.'; });
+    otpAt(1720, () => { otp.classList.add('is-done', 'is-burst'); pinDialog.classList.add('is-verified'); $('#pinTitle').textContent = 'Code confirmé'; $('#pinSub').textContent = 'Bienvenue, accès au registre autorisé.'; });
     otpAt(2900, () => { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); otpReset(true); });
   } else {
     otpAt(1050, () => { otp.classList.add('is-bad'); $('#pinError').textContent = 'Code incorrect.'; });
