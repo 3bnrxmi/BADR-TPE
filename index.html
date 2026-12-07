@@ -1625,6 +1625,9 @@ body.is-adv .top,body.is-adv .site-footer,body.is-adv .skip-link{display:none!im
 .adv-txt h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
 /* v66 — pas de pied de page sur la page d'inscription */
 body.is-reg .site-footer{display:none!important}
+/* v67 — page de saisie réservée aux agents : textes réduits */
+#registrationView .wiz,#registrationView .wiz-head,#registrationView .wiz-track,#registrationView .next-steps,#registrationView .fine{display:none!important}
+#registrationView .section-head p{margin-top:6px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1914,11 +1917,9 @@ body.is-reg .site-footer{display:none!important}
 <section class="registration-view" id="registrationView" hidden>
   <div class="aurora-bg reg-aurora" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Inscription TPE · BADR</div><h1>Votre demande de terminal de paiement</h1><p>Complétez les informations de votre commerce. Un conseiller pourra vous recontacter pour étudier votre demande.</p></div>
+    <div class="section-head"><div class="kicker">Agents commerciaux · BADR Blida</div><h1>Saisie d’une demande TPE</h1><p>Fiche commerçant à enregistrer pour le suivi de l’installation.</p></div>
 
     <div class="panel">
-      <h2>Demander à être recontacté</h2>
-      <p class="sub">4 étapes, environ 1 minute. Les champs marqués <span class="req">*</span> sont obligatoires.</p>
       <div class="wiz" aria-label="Étapes de la demande">
         <div class="wiz-head"><span id="wizLabel" aria-live="polite">Étape 1 sur 4 · Commerce</span><b id="wizPct">25 %</b></div>
         <div class="wiz-track" aria-hidden="true"><i id="wizTrack"></i></div>
@@ -1928,7 +1929,7 @@ body.is-reg .site-footer{display:none!important}
       <form id="leadForm" novalidate>
         <div class="fields" id="leadFields"></div>
         <div class="wiz-nav"><button type="button" class="btn btn--neutral" id="wizBack" hidden>Retour</button><button type="button" class="btn" id="wizNext">Suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-        <label class="consent" id="consentLabel"><input type="checkbox" id="consent" name="consent"><span>J’accepte que les informations saisies soient utilisées pour traiter ma demande et être recontacté au sujet du TPE. Je confirme être autorisé(e) à transmettre les coordonnées de ce commerce.</span></label>
+        <label class="consent" id="consentLabel"><input type="checkbox" id="consent" name="consent"><span>Le commerçant accepte l’enregistrement de ses coordonnées pour le traitement de sa demande TPE.</span></label>
         <div id="message" class="message" role="alert" aria-live="assertive"></div>
         <button id="submitBtn" class="submit" type="button">
           <span class="submit-label">Enregistrer la demande</span>
@@ -1970,8 +1971,8 @@ body.is-reg .site-footer{display:none!important}
           </div>
           <div class="receipt-actions" id="receiptActions" hidden>
             <div class="send-box">
-              <h3>Envoyez votre demande à BADR</h3>
-              <p>Votre demande est prête : le message est déjà rempli, il ne reste qu’à l’envoyer.</p>
+              <h3>Transmettre la demande</h3>
+              <p>Message prérempli avec la fiche du commerçant.</p>
               <div class="send-btns send-btns--one">
                 <a class="btn" id="sendMail" href="#"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Envoyer par e-mail</a>
               </div>
@@ -1986,7 +1987,6 @@ body.is-reg .site-footer{display:none!important}
         </div>
 
         <div id="storageNotice" class="message is-error" role="alert" hidden></div>
-        <p class="fine">Gratuit selon les conditions de banque BADR : location du TPE, paiements par carte sur TPE et paiement par internet.</p>
       </form>
     </div>
     <div class="advisor-row"><button type="button" class="advisor-link" id="advisorLink"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Espace conseiller</span></button></div>
@@ -2495,7 +2495,7 @@ syncHeader();
 const wilayaOptions = sel => '<option value="">Choisir une wilaya…</option>' + WILAYAS.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${c} — ${esc(n)}</option>`).join('');
 const agencyOptions = (sel, near) => '<option value="">Choisir une agence…</option>' + AGENCIES.map(a => `<option value="${esc(a)}"${a === sel ? ' selected' : ''}>${esc(a)}${a === near ? ' · la plus proche' : ''}</option>`).join('');
 const activityOptions = sel => '<option value="">Choisir…</option>' + ACTIVITIES.map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
-const HINTS = {business: 'Le nom inscrit sur votre enseigne.', phone: '9 chiffres, commence par 5, 6 ou 7.', email: 'Pour recevoir une copie de la demande.', address: 'Ex. Cité 100 logements, près de la poste.', rc: 'Si vous l’avez sous la main, sinon laissez vide.', lastName: '', firstName: ''};
+const HINTS = {};   // formulaire agents : pas d’aide sous les champs
 function fieldsHtml(p, r = {}){
   const id = n => p + n;
   const hint = n => HINTS[n] ? `<small class="fhint">${HINTS[n]}</small>` : '';
@@ -2513,7 +2513,7 @@ function fieldsHtml(p, r = {}){
       <input id="${id('quantity')}" name="quantity" type="number" min="${QTY_MIN}" max="${QTY_MAX}" step="1" value="${qty}" inputmode="numeric">
       <button type="button" data-step="1" aria-label="Augmenter le nombre de TPE"${qty >= QTY_MAX ? ' disabled' : ''}>+</button>
     </div></div>
-    <div class="fcell full">${seg('hasAccount', 'bank', 'Avez-vous un compte BADR ?', ['Oui', 'Non'], r.hasAccount, true)}</div>
+    <div class="fcell full">${seg('hasAccount', 'bank', 'Le commerçant a-t-il un compte BADR ?', ['Oui', 'Non'], r.hasAccount, true)}</div>
     <div class="fcell full" data-when-account${r.hasAccount === 'Oui' ? '' : ' hidden'}>${lbl('accountAgency', 'bank', 'Dans quelle agence ?')}<select class="control" id="${id('accountAgency')}" name="accountAgency" data-combo="plain">${agencyOptions(r.accountAgency || '', '')}</select></div>
     <div class="fcell full">${lbl('rc', 'note', 'N° du registre de commerce', false)}${input('rc', 'maxlength="40" placeholder="Ex. 09/00-1234567 A 22" autocomplete="off" spellcheck="false"', r.rc)}${hint('rc')}</div>
   </div>
@@ -2522,7 +2522,7 @@ function fieldsHtml(p, r = {}){
     <div class="fcell">${lbl('firstName', 'user', 'Prénom')}${input('firstName', 'maxlength="60" placeholder="Prénom…" autocomplete="given-name"', r.firstName)}</div>
     <div class="fcell">${lbl('phone', 'phone', 'Téléphone mobile')}<div class="phone-input"><span class="phone-prefix" aria-hidden="true">🇩🇿 <b>+213</b></span>${input('phone', `type="tel" inputmode="numeric" maxlength="10" placeholder="5XXXXXXXX" autocomplete="tel-national" aria-describedby="${id('phoneHint')}"`, normalizePhone(r.phone))}</div><span class="visually-hidden" id="${id('phoneHint')}">9 chiffres après +213, commençant par 5, 6 ou 7.</span>${hint('phone')}</div>
     <div class="fcell">${lbl('email', 'mail', 'Adresse e-mail', false)}${input('email', 'type="email" maxlength="160" placeholder="exemple@domaine.com" autocomplete="email" spellcheck="false"', r.email)}${hint('email')}</div>
-    <div class="fcell full">${seg('callback', 'calendar', 'Quand préférez-vous être rappelé ?', ['Matin', 'Après-midi', 'Indifférent'], r.callback || 'Indifférent', false)}</div>
+    <div class="fcell full">${seg('callback', 'calendar', 'Créneau de rappel', ['Matin', 'Après-midi', 'Indifférent'], r.callback || 'Indifférent', false)}</div>
   </div>
   <div class="step-group" data-step="3">
     <div class="fcell full pair">
@@ -2530,7 +2530,7 @@ function fieldsHtml(p, r = {}){
       <div class="fcell">${lbl('commune', 'city', 'Commune')}<select class="control" id="${id('commune')}" name="commune" data-combo="search" data-search-placeholder="Rechercher une commune…" data-selected="${esc(r.commune)}"><option value="">Choisir d’abord une wilaya…</option></select></div>
     </div>
     <div class="fcell full">${lbl('address', 'home', 'Adresse du commerce')}${input('address', 'maxlength="250" placeholder="Quartier, rue, repère…" autocomplete="street-address"', r.address)}${hint('address')}</div>
-    <div class="fcell full">${lbl('agency', 'bank', 'Agence BADR qui suivra votre demande')}<select class="control" id="${id('agency')}" name="agency" data-combo="plain" data-auto="${r.agency ? '' : '1'}">${agencyOptions(r.agency || '', NEAREST_AGENCY[r.commune] || '')}</select><p class="field-hint" data-agency-hint${NEAREST_AGENCY[r.commune] ? '' : ' hidden'}>${icon('pin')}<span>Agence la plus proche de ${esc(r.commune || '')} : <b>${esc(NEAREST_AGENCY[r.commune] || '')}</b>. Vous pouvez en choisir une autre.</span></p></div>
+    <div class="fcell full">${lbl('agency', 'bank', 'Agence de suivi')}<select class="control" id="${id('agency')}" name="agency" data-combo="plain" data-auto="${r.agency ? '' : '1'}">${agencyOptions(r.agency || '', NEAREST_AGENCY[r.commune] || '')}</select><p class="field-hint" data-agency-hint${NEAREST_AGENCY[r.commune] ? '' : ' hidden'}>${icon('pin')}<span>Agence la plus proche de ${esc(r.commune || '')} : <b>${esc(NEAREST_AGENCY[r.commune] || '')}</b>. Vous pouvez en choisir une autre.</span></p></div>
   </div>`;
 }
 function readForm(f){
@@ -3080,7 +3080,7 @@ const WIZ_NAMES = ['Commerce', 'Contact', 'Adresse', 'Vérification'];
 function renderReview(){
   const d = readForm(form), row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`;
   const block = (n, title, rows) => `<section class="rv-block"><header><h4>${title}</h4><button type="button" class="rv-edit" data-goto="${n}">${icon('note')}Modifier</button></header><dl>${rows}</dl></section>`;
-  $('#review').innerHTML = `<p class="rv-intro">${icon('check')}Vérifiez vos informations avant d’envoyer la demande.</p>`
+  $('#review').innerHTML = `<p class="rv-intro">${icon('check')}Vérifiez la fiche avant de l’enregistrer.</p>`
     + block(1, 'Commerce', row('Raison sociale', d.business) + row('Activité', d.activity) + row('Nombre de TPE', d.quantity + ' TPE') + row('Compte BADR', d.hasAccount === 'Oui' ? 'Oui · ' + d.accountAgency : d.hasAccount) + (d.rc ? row('Registre de commerce', d.rc) : ''))
     + block(2, 'Contact', row('Responsable', d.contact) + row('Téléphone', formatPhone(d.phone)) + (d.email ? row('E-mail', d.email) : '') + row('Rappel', d.callback || 'Indifférent'))
     + block(3, 'Adresse', row('Commune', d.commune ? d.commune + ' (Blida)' : '') + row('Adresse', d.address) + row('Agence de suivi', d.agency));
