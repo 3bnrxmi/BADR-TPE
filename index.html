@@ -1742,20 +1742,32 @@ body.is-reg .panel:has(#leadForm.is-printing) #leadForm{flex:none}
 /* v73 — appli : site vitrine retiré, barre d'onglets, Suivi, Profil */
 body.is-app .top,body.is-app .skip-link,body.is-app .advisor-row{display:none!important}
 body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
-.tabbar{--ring:#fff;--bar:#0b6b4a;position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tabbar);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);box-shadow:0 -8px 22px -14px rgba(0,40,25,.45)}
-.tb-ind{position:absolute;left:0;top:0;width:25%;height:0;pointer-events:none;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.65,0,.35,1);z-index:0}
-.tb-ind i{position:absolute;left:50%;top:-31px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--bar);border:6px solid var(--ring);box-sizing:border-box;box-shadow:0 6px 14px -6px rgba(0,40,25,.5) inset}
+.tabbar{--ring:#fff;--bar:#0b6b4a;position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tabbar);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--bar);box-shadow:0 -8px 22px -14px rgba(0,40,25,.45)}
+.tb-ind{position:absolute;left:0;top:0;width:20%;height:0;pointer-events:none;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.65,0,.35,1);z-index:0}
+.tb-ind i{position:absolute;left:50%;top:-31px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--bar);border:6px solid var(--ring);box-sizing:border-box;box-shadow:0 6px 14px -6px rgba(0,40,25,.5) inset;transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .25s}
+.tb-ind.is-off i{transform:scale(.2);opacity:0}
 .tb-ind i::before,.tb-ind i::after{content:"";position:absolute;top:25px;width:16px;height:16px;z-index:-1}
 .tb-ind i::before{left:-20px;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--ring) 16px)}
 .tb-ind i::after{right:-20px;background:radial-gradient(circle at 100% 100%,transparent 15.5px,var(--ring) 16px)}
 .tb-ind.pop i{animation:tbPop .55s cubic-bezier(.65,0,.35,1)}
 @keyframes tbPop{0%{transform:scale(1)}40%{transform:scale(.78)}100%{transform:scale(1)}}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.72);text-decoration:none;font-size:11.5px;font-weight:600;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.72);text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:-.1px;-webkit-tap-highlight-color:transparent;position:relative;z-index:1;white-space:nowrap}
 .tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s}
 .tab span{transition:transform .5s cubic-bezier(.65,0,.35,1),color .3s}
 .tab.is-on{color:#fff}
-.tab.is-on svg{transform:translateY(-27px) scale(1.06);color:#fff;animation:tbIcon .55s cubic-bezier(.65,0,.35,1)}
+.tab.is-on:not(.tab-new) svg{transform:translateY(var(--lift,-22.4px)) scale(1.06);color:#fff;animation:tbIcon .55s cubic-bezier(.65,0,.35,1)}
 .tab.is-on span{transform:translateY(5px);font-weight:700}
+.tab-new{justify-content:flex-end;padding-bottom:12px}
+.tb-fab{position:absolute;left:50%;top:-24px;width:56px;height:56px;margin-left:-28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7c458,#b88a12);box-shadow:0 0 0 5px var(--ring),0 10px 20px -6px rgba(150,105,0,.65);transition:transform .35s cubic-bezier(.34,1.5,.5,1),box-shadow .3s}
+.tb-fab svg{width:26px!important;height:26px!important;stroke:#fff!important;stroke-width:2.6!important;transition:transform .45s cubic-bezier(.65,0,.35,1)!important}
+.tab-new:active .tb-fab{transform:scale(.9)}
+.tab-new.is-on .tb-fab{box-shadow:0 0 0 5px var(--ring),0 0 0 9px rgba(212,170,50,.35),0 10px 20px -6px rgba(150,105,0,.65)}
+.tab-new.is-on .tb-fab svg{transform:rotate(90deg)}
+.tab-new span{color:#fff}
+#suiviView:not(.is-stats) .dash-range{display:none}
+#suiviView.is-stats #suiviBody,#suiviView.is-stats .lock-mini{display:none!important}
+.dash-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin:14px 0 0;padding:14px 16px;border:1px solid #e3e9e6;border-radius:16px;background:#f6faf8;color:#065f46;font:inherit;font-weight:700;font-size:14.5px;text-decoration:none}
+.dash-more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes tbIcon{0%{opacity:0}45%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tb-ind,.tab svg,.tab span{transition:none}.tb-ind.pop i,.tab.is-on svg{animation:none}}
 body.is-app.is-reg #registrationView{bottom:var(--tabbar)!important;padding-bottom:6px!important}
@@ -1858,6 +1870,7 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
 .hb-row b{font-size:13.5px;color:#101413;min-width:20px;text-align:right;font-variant-numeric:tabular-nums}
 .hb-row.is-hot .hb-k{color:#065f46;font-weight:700}
 .dash-empty{margin:4px 0;font-size:13.5px;color:#9aa4a0}
+.dash-period{margin:-4px 0 0;font-size:12.5px;color:#7b8580;text-align:right}
 .dash-sub{margin:22px 0 0;font-size:18px;font-weight:800;color:#101413}
 .lock-mini{margin:12px 0 0!important;max-width:none!important;padding:16px!important;border:1px dashed #cfd7d2;border-radius:16px;text-align:left!important}
 .lock-mini p{margin:0 0 12px!important}
@@ -2114,11 +2127,11 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
       <button type="button" class="pf-row" id="pfExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span><b>Exporter et sauvegarder</b><small>Excel, texte, sauvegarde de l’appareil</small></span><i>›</i></button>
       <a class="pf-row" href="./site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Site vitrine BADR TPE</b><small>Présentation commerciale (archivée)</small></span><i>↗</i></a>
     </div>
-    <p class="pf-ver">BADR · TPE — version v75</p>
+    <p class="pf-ver">BADR · TPE — version v76</p>
   </div>
 </section>
 </main>
-<nav class="tabbar" id="tabbar" aria-label="Navigation"><div class="tb-ind" id="tbInd" aria-hidden="true"><i></i></div><a class="tab" href="#accueil" data-tab="trk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Accueil</span></a><a class="tab" href="#nouvelle" data-tab="new"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Nouvelle</span></a><a class="tab" href="#demandes" data-tab="req"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Demandes</span></a><a class="tab" href="#profil" data-tab="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></a></nav>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"><div class="tb-ind" id="tbInd" aria-hidden="true"><i></i></div><a class="tab" href="#accueil" data-tab="trk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a><a class="tab" href="#statistiques" data-tab="sta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg><span>Statistiques</span></a><a class="tab tab-new" href="#nouvelle" data-tab="new" aria-label="Nouvelle demande"><span class="tb-fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Nouvelle</span></a><a class="tab" href="#demandes" data-tab="req"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Demandes</span></a><a class="tab" href="#profil" data-tab="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></a></nav>
 
 
 <dialog class="modal" id="deleteDialog" aria-labelledby="deleteTitle">
@@ -2403,20 +2416,20 @@ $$('img[data-logo-t]').forEach(img => { img.src = $('#brandLogo').src; });
 $$('img[data-card]').forEach(img => { const src = document.getElementById('card-src-' + img.dataset.card.toLowerCase()); if (src) img.src = src.src; });
 
 const homeView = $('#homeView'), registrationView = $('#registrationView'), navToggle = $('#navToggle');
-const ROUTES = {'': 'trk', '#': 'trk', '#accueil': 'trk', '#suivi': 'trk', '#nouvelle': 'new', '#registrationView': 'new', '#demandes': 'req', '#conseiller': 'req', '#profil': 'pro'};
+const ROUTES = {'': 'trk', '#': 'trk', '#accueil': 'trk', '#suivi': 'trk', '#nouvelle': 'new', '#registrationView': 'new', '#demandes': 'req', '#conseiller': 'req', '#profil': 'pro', '#statistiques': 'sta', '#stats': 'sta'};
 const currentTab = () => ROUTES[location.hash] || 'trk';
 const isRegistration = () => currentTab() === 'new';
 const advisorView = $('#advisorView'), suiviView = $('#suiviView'), profilView = $('#profilView');
 const isAdvisorHash = () => currentTab() === 'req';
 function renderView(scrollTop){
   const t = currentTab(), adv = typeof advisor !== 'undefined' && advisor;
-  homeView.hidden = true; registrationView.hidden = t !== 'new'; advisorView.hidden = t !== 'req'; suiviView.hidden = t !== 'trk'; profilView.hidden = t !== 'pro';
+  homeView.hidden = true; registrationView.hidden = t !== 'new'; advisorView.hidden = t !== 'req'; suiviView.hidden = t !== 'trk' && t !== 'sta'; suiviView.classList.toggle('is-stats', t === 'sta'); profilView.hidden = t !== 'pro';
   document.body.classList.add('is-app');
   document.body.classList.toggle('is-reg', t === 'new'); document.body.classList.toggle('is-adv', t === 'req');
-  { const tabs = $$('#tabbar .tab'), ix = tabs.findIndex(a => a.dataset.tab === t), ind = $('#tbInd'); if (ind && ix > -1) { const prev = ind.style.getPropertyValue('--i'); ind.style.setProperty('--i', ix); if (prev !== '' && prev != ix) { ind.classList.remove('pop'); void ind.offsetWidth; ind.classList.add('pop'); } } }
+  { const tabs = $$('#tabbar .tab'), ix = tabs.findIndex(a => a.dataset.tab === t), ind = $('#tbInd'); if (ind) ind.classList.toggle('is-off', t === 'new'); if (ind && ix > -1 && t !== 'new') { const prev = ind.style.getPropertyValue('--i'); ind.style.setProperty('--i', ix); if (prev !== '' && prev != ix) { ind.classList.remove('pop'); void ind.offsetWidth; ind.classList.add('pop'); } } }
   $$('#tabbar .tab').forEach(a => { const on = a.dataset.tab === t; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $$('.lock-pane').forEach(p => { p.hidden = adv; });
-  if (t === 'trk' && window.__appReady) renderDash();
+  if ((t === 'trk' || t === 'sta') && window.__appReady) renderDash();
   document.body.classList.toggle('is-unlocked', !!adv);
   const sb = $('#suiviBody'); if (sb) sb.hidden = !adv;
   if (t === 'pro' && window.__appReady) syncProfile();
@@ -3339,7 +3352,7 @@ function cardHtml(r){
   </article>`;
 }
 function renderSummary(){
-  if (currentTab() === 'trk' && window.__appReady) setTimeout(renderDash, 0);
+  if (/^(trk|sta)$/.test(currentTab()) && window.__appReady) setTimeout(renderDash, 0);
   const box = $('#regSummary'); if (!box) return;
   const base = liveRecs().filter(matches), done = base.filter(isInstalled).length, wait = base.length - done;
   $('#trashCount').textContent = trashed().length; $('#regTrash').setAttribute('aria-pressed', String(showTrash)); $('#regTrash').classList.toggle('is-on', showTrash);
@@ -3728,12 +3741,14 @@ function renderDash(){
   const box = $('#dashBody'); if (!box) return;
   const p = getProfile(), h = new Date().getHours();
   $('#dashHello').textContent = `${h < 18 ? 'Bonjour' : 'Bonsoir'}${p.name ? ' ' + p.name.split(/\s+/)[0] : ''} · ${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}`;
-  const all = liveRecs(), now = Date.now(), from = dashRange ? now - dashRange * DAY : 0;
-  const list = all.filter(r => created(r) >= from), prev = dashRange ? all.filter(r => { const t = created(r); return t >= from - dashRange * DAY && t < from; }) : [];
+  const st = currentTab() === 'sta', rg = st ? dashRange : 30;
+  $('#dashTitle').textContent = st ? 'Statistiques' : 'Tableau de bord';
+  const all = liveRecs(), now = Date.now(), from = rg ? now - rg * DAY : 0;
+  const list = all.filter(r => created(r) >= from), prev = rg ? all.filter(r => { const t = created(r); return t >= from - rg * DAY && t < from; }) : [];
   const ord = list.reduce((a, r) => a + ordered(r), 0), inst = list.reduce((a, r) => a + instCount(r), 0);
   const nOk = list.filter(isInstalled).length, nPart = list.filter(isPartial).length, nWait = list.length - nOk - nPart;
   const pct = ord ? Math.round(inst / ord * 100) : 0;
-  const delta = dashRange ? list.length - prev.length : null;
+  const delta = rg ? list.length - prev.length : null;
   const trend = delta === null ? '' : `<em class="${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲ +' + delta : delta < 0 ? '▼ ' + delta : '= 0'} vs période préc.</em>`;
   const R = 46, Cc = 2 * Math.PI * R;
   const seg = (n, c, lbl) => n ? `<i style="flex:${n};background:${c}" data-tip="${lbl} · ${n} demande${n > 1 ? 's' : ''}"></i>` : '';
@@ -3747,19 +3762,19 @@ function renderDash(){
     <div class="kpi"><span>Demandes</span><b data-count-to="${list.length}">0</b>${trend}</div>
     <div class="kpi"><span>TPE commandés</span><b data-count-to="${ord}">0</b><em>${list.length ? (ord / list.length).toFixed(1).replace('.', ',') + ' par commerce' : '—'}</em></div>
   </div>
-  <section class="dash-card"><header><h2>Nouvelles demandes</h2><small>${dashRange === 7 ? 'par jour' : dashRange ? 'par semaine' : 'par mois'}</small></header><div class="chart-wrap">${barChart(dashBuckets(all))}</div></section>
+  ${st ? '' : `<p class="dash-period">30 derniers jours</p><a class="dash-more" href="#statistiques">Voir toutes les statistiques<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a><h2 class="dash-sub">Suivi des installations</h2>`}
+  ${st ? `<section class="dash-card"><header><h2>Nouvelles demandes</h2><small>${dashRange === 7 ? 'par jour' : dashRange ? 'par semaine' : 'par mois'}</small></header><div class="chart-wrap">${barChart(dashBuckets(all))}</div></section>
   <section class="dash-card"><header><h2>Avancement des demandes</h2><small>${list.length} demande${list.length > 1 ? 's' : ''}</small></header>
     ${list.length ? `<div class="stack">${seg(nOk, C_OK, 'Installées')}${seg(nPart, C_PART, 'Partielles')}${seg(nWait, C_WAIT, 'En attente')}</div>
     <ul class="legend"><li><i style="background:${C_OK}"></i>Installées<b>${nOk}</b></li><li><i style="background:${C_PART}"></i>Partielles<b>${nPart}</b></li><li><i style="background:${C_WAIT}"></i>En attente<b>${nWait}</b></li></ul>` : '<p class="dash-empty">Aucune demande sur cette période.</p>'}
   </section>
   <section class="dash-card"><header><h2>TPE par agence</h2><small>commandés</small></header>${hbars(countBy(list, r => r.agency, ordered).slice(0, 6), 'TPE')}</section>
-  <section class="dash-card"><header><h2>Secteurs d’activité</h2><small>demandes</small></header>${hbars(countBy(list, r => r.activity, () => 1).slice(0, 6), 'demande')}</section>
-  <h2 class="dash-sub">Suivi des installations</h2>`;
+  <section class="dash-card"><header><h2>Secteurs d’activité</h2><small>demandes</small></header>${hbars(countBy(list, r => r.activity, () => 1).slice(0, 6), 'demande')}</section>` : ''}`;
   // animations : comptage + barres qui poussent
   const anim = !reduceMotion();
   $$('[data-count-to]', box).forEach(el => { const end = +el.dataset.countTo; if (!anim || !end) { el.textContent = end; return; } const t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); });
   requestAnimationFrame(() => box.classList.add('is-in')); box.classList.remove('is-in');
-  if (advisor) renderSuivi();
+  if (advisor && !st) renderSuivi();
 }
 // infobulle partagée (survol / toucher)
 (function(){

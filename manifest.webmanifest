@@ -68,6 +68,11 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "Statistiques",
+      "short_name": "Stats",
+      "url": "./#statistiques"
     }
   ],
   "display_override": [
