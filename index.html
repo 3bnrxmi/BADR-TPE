@@ -3143,6 +3143,12 @@ function renderRecords(){
   if (ef) { enhanceCombos(ef); refreshCommuneSelects(); $$('.stepper input', ef).forEach(syncStepper); onEnter(ef, () => saveEdit(ef)); }
   $$('.tpe-box', recordsBody).forEach(syncInst);
 }
+// Après le code : espace conseiller ouvert directement sur les fiches clients.
+function openAdvisorView(){
+  setAdvisor(true);
+  if (registerPanel.hidden) toggleRegister.click();
+  requestAnimationFrame(() => { const t = $('#regTools') || registerPanel; t.style.scrollMarginTop = '96px'; t.scrollIntoView({behavior: smooth(), block: 'start'}); });
+}
 toggleRegister.addEventListener('click', () => {
   const open = registerPanel.hidden;
   registerPanel.hidden = !open;
@@ -3424,7 +3430,7 @@ const otpAt = (ms, fn) => otpTimers.push(setTimeout(fn, ms));
 function otpRun(){
   if (otpBusy) return;
   const ok = pinInput.value === ADVISOR_PIN;
-  if (reduceMotion()) { if (ok) { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); } else { $('#pinError').textContent = 'Code incorrect.'; pinInput.value = ''; otpPaint(); } return; }
+  if (reduceMotion()) { if (ok) { closeModal(pinDialog); openAdvisorView(); } else { $('#pinError').textContent = 'Code incorrect.'; pinInput.value = ''; otpPaint(); } return; }
   otpBusy = true; pinInput.disabled = true; otpPaint();
   otp.classList.add('is-square');
   otpAt(480, () => otp.classList.add('is-linked'));
@@ -3432,7 +3438,7 @@ function otpRun(){
     otpAt(1050, () => otp.classList.add('is-ok'));
     otpAt(1400, () => otp.classList.add('is-merge'));
     otpAt(1720, () => { otp.classList.add('is-done', 'is-burst'); pinDialog.classList.add('is-verified'); $('#pinTitle').textContent = 'Code confirmé'; $('#pinSub').textContent = 'Bienvenue, accès au registre autorisé.'; });
-    otpAt(2900, () => { closeModal(pinDialog); setAdvisor(true); registerBar.scrollIntoView({behavior: smooth(), block: 'center'}); otpReset(true); });
+    otpAt(2900, () => { closeModal(pinDialog); openAdvisorView(); otpReset(true); });
   } else {
     otpAt(1050, () => { otp.classList.add('is-bad'); $('#pinError').textContent = 'Code incorrect.'; });
     otpAt(1700, () => { otpReset(true); setTimeout(() => pinInput.focus(), 30); });
