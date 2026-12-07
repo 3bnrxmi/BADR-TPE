@@ -1665,6 +1665,72 @@ body.is-reg .panel:has(#receipt:not([hidden])){overflow-y:auto;overscroll-behavi
 body.is-reg .panel:has(#receipt:not([hidden])) #leadForm{flex:none}
 body.is-reg .panel:has(#receipt:not([hidden])) #leadFields,body.is-reg .panel:has(#receipt:not([hidden])) #wzDots,body.is-reg .panel:has(#receipt:not([hidden])) #wzTitle,body.is-reg .panel:has(#receipt:not([hidden])) .wiz-nav{display:none}
 @media (prefers-reduced-motion:reduce){#leadFields>.step-group{animation:none!important}.wz-dots button{transition:none}}
+/* v69 — style « banque mobile minimaliste » pour la saisie */
+body.is-reg .top{display:none!important}
+body.is-reg #registrationView{top:0!important;background:#fff!important;padding:env(safe-area-inset-top) 0 calc(6px + env(safe-area-inset-bottom))!important}
+body.is-reg #registrationView::before,body.is-reg #registrationView::after{display:none!important}
+.reg-bar{display:none}
+body.is-reg .reg-bar{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;flex:none;max-width:720px;width:100%;margin:0 auto}
+.reg-back{width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:#101413;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reg-back:active{background:#f1f4f2}
+.reg-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.reg-bar-title{flex:1;text-align:center;margin:0;font-size:16px!important;font-weight:700;color:#101413;letter-spacing:0}
+.reg-bar-logo{width:44px;height:44px;display:grid;place-items:center}.reg-bar-logo img{width:32px;height:32px;border-radius:50%}
+body.is-reg #registrationView .panel{background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:720px;padding:0 24px 8px!important}
+body.is-reg #wzDots{order:-1!important;padding:2px 0 0;justify-content:center}
+body.is-reg .wz-dots button{width:7px;height:7px}
+body.is-reg .wz-dots button.is-cur{width:26px;background:#065f46}
+body.is-reg .wz-dots button.is-done{background:#86c9a5}
+body.is-reg .wz-title{display:block;border:0;margin:18px 0 18px;padding:0}
+body.is-reg .wz-title b{display:block;font-size:28px;line-height:1.15;font-weight:800;color:#101413;letter-spacing:-.5px}
+body.is-reg .wz-title span{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#6b7470}
+/* champs soulignés */
+#leadForm .fcell{margin-bottom:18px}
+#leadForm .field-label{font-size:12.5px!important;font-weight:600!important;color:#6b7470!important;gap:4px!important;margin:0 0 2px!important;letter-spacing:0;text-transform:none}
+#leadForm .field-label .icon{display:none!important}
+#leadForm .field-label .req{color:#9aa4a0!important}
+#leadForm .field-label .opt{font-size:11.5px;color:#9aa4a0}
+#leadForm input.control,#leadForm .combo-trigger,#leadForm .control--static{height:46px!important;min-height:46px!important;border:0!important;border-bottom:1.5px solid #d7ddda!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0 28px 0 0!important;font-size:17px!important;color:#101413!important}
+#leadForm input.control:focus,#leadForm .combo-trigger:focus,#leadForm .combo.is-open .combo-trigger{border-bottom:2px solid #065f46!important;outline:0!important}
+#leadForm input.control::placeholder{color:#b3bbb7}
+#leadForm .is-invalid,#leadForm .combo-trigger.is-invalid{border-bottom-color:#dc2626!important;background:transparent!important}
+#leadForm .control.is-ok,#leadForm .combo-trigger.is-ok{background-position:right 0 center!important}
+#leadForm .combo-trigger{padding-right:30px!important}
+#leadForm .phone-input{border:0!important;border-bottom:1.5px solid #d7ddda!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#leadForm .phone-input:focus-within{border-bottom:2px solid #065f46!important}
+#leadForm .phone-input input.control{border:0!important}
+#leadForm .phone-prefix{background:transparent!important;border:0!important;padding:0 10px 0 0!important}
+#leadForm .control--static{display:flex;align-items:center;gap:8px}
+/* compteur en ronds */
+#leadForm .stepper{border:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center;gap:16px;height:auto!important;width:auto!important;justify-content:flex-start;padding:6px 0 0}
+#leadForm .stepper button{width:42px!important;height:42px!important;flex:none;border-radius:50%!important;border:1.5px solid #d7ddda!important;background:#fff!important;font-size:20px;color:#101413}
+#leadForm .stepper input{width:44px!important;flex:none;border:0!important;font-size:22px!important;font-weight:700;text-align:center;background:transparent!important}
+/* Oui / Non : interrupteur gris et blanc */
+#leadForm .seg{background:#f1f4f2!important;border:0!important;border-radius:12px!important;padding:4px!important;gap:0!important;box-shadow:none!important;margin-top:6px}
+#leadForm .seg label{border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;min-height:42px!important;color:#6b7470!important;font-weight:600!important}
+#leadForm .seg label:has(input:checked){background:#fff!important;color:#065f46!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+#leadForm .seg-field.is-invalid .seg{box-shadow:inset 0 0 0 1.5px #dc2626!important}
+/* bouton unique en bas */
+body.is-reg #wizBack{display:none!important}
+body.is-reg .wiz-nav{display:block;margin:6px 0 0}
+body.is-reg #wizNext,body.is-reg #submitBtn:not(.is-printer){width:100%!important;height:56px!important;min-height:56px!important;border-radius:16px!important;background:#065f46!important;color:#fff!important;font-size:16px!important;font-weight:700!important;justify-content:center;box-shadow:none!important}
+body.is-reg #wizNext svg{display:none}
+.wz-hint{display:none}
+body.is-reg .wz-hint{display:block;order:7!important;margin:10px 0 0;text-align:center;font-size:12px;color:#9aa4a0}
+body.is-reg #leadForm:has(#submitBtn:not([hidden])) .wz-hint{display:none}
+body.is-reg .advisor-row{margin:2px 0 0}
+body.is-reg .advisor-row .advisor-link{font-size:12.5px;color:#6b7470;background:none;border:0;box-shadow:none}
+/* vérification et accord */
+body.is-reg .rv-intro{background:none;padding:0;color:#6b7470;font-weight:500}
+body.is-reg .rv-block{border:0;border-bottom:1px solid #eef1ef;border-radius:0;padding:12px 0}
+body.is-reg .rv-edit{border:0;background:none;color:#065f46}
+body.is-reg #leadForm>.consent{font-size:13.5px;color:#3f4a45}
+body.is-reg .wz-dots{order:-1}
+body.is-reg .reg-aurora{display:none!important}
+#leadForm .seg label span{border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;min-height:42px!important;color:#6b7470!important;font-weight:600!important;display:flex;align-items:center;justify-content:center;width:100%}
+#leadForm .seg label input:checked+span{background:#fff!important;color:#065f46!important;box-shadow:0 1px 3px rgba(0,0,0,.14)!important}
+#leadForm .seg label{flex:1;padding:0!important}
+body.is-reg .rv-intro{display:none!important}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1952,6 +2018,11 @@ body.is-reg .panel:has(#receipt:not([hidden])) #leadFields,body.is-reg .panel:ha
 </div><!-- /#homeView -->
 
 <section class="registration-view" id="registrationView" hidden>
+  <header class="reg-bar">
+    <button type="button" class="reg-back" id="regBack" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h1 class="reg-bar-title">Nouvelle demande</h1>
+    <span class="reg-bar-logo"><img data-logo width="30" height="30" alt="BADR" decoding="async"></span>
+  </header>
   <div class="aurora-bg reg-aurora" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head"><div class="kicker">Agents commerciaux · BADR Blida</div><h1>Saisie d’une demande TPE</h1><p>Fiche commerçant à enregistrer pour le suivi de l’installation.</p></div>
@@ -1967,6 +2038,7 @@ body.is-reg .panel:has(#receipt:not([hidden])) #leadFields,body.is-reg .panel:ha
         <div class="wz-title" id="wzTitle" aria-live="polite"><b>Commerce</b><span>1/4</span></div>
         <div class="fields" id="leadFields"></div>
         <div class="wz-dots" id="wzDots" role="tablist" aria-label="Étapes"><button type="button" role="tab" data-dot="1" aria-label="Étape 1 : Commerce"></button><button type="button" role="tab" data-dot="2" aria-label="Étape 2 : Contact"></button><button type="button" role="tab" data-dot="3" aria-label="Étape 3 : Adresse"></button><button type="button" role="tab" data-dot="4" aria-label="Étape 4 : Vérification"></button></div>
+        <p class="wz-hint" id="wzHint">Glissez pour changer d’étape</p>
         <div class="wiz-nav"><button type="button" class="btn btn--neutral" id="wizBack" hidden>Retour</button><button type="button" class="btn" id="wizNext">Suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         <label class="consent" id="consentLabel"><input type="checkbox" id="consent" name="consent"><span>Le commerçant accepte l’enregistrement de ses coordonnées pour le traitement de sa demande TPE.</span></label>
         <div id="message" class="message" role="alert" aria-live="assertive"></div>
@@ -3100,7 +3172,9 @@ let wizStep = 1;
 let wzMax = 1; const wzErr = new Set();
 function paintDots(){
   $$('#wzDots [data-dot]').forEach(b => { const i = +b.dataset.dot; b.className = i === wizStep ? 'is-cur' : wzErr.has(i) ? 'is-err' : i < wzMax || (i <= wzMax && i < wizStep) ? 'is-done' : ''; b.setAttribute('aria-selected', String(i === wizStep)); });
-  $('#wzTitle').innerHTML = `<b>${WIZ_NAMES[wizStep - 1]}</b><span>${wizStep}/4</span>`;
+  const T = [['Le commerce', 'Informations sur le point de vente.'], ['Le contact', 'La personne à joindre pour l’installation.'], ['L’adresse', 'Où installer le terminal.'], ['Vérification', 'Relisez la fiche avant de l’enregistrer.']][wizStep - 1];
+  $('#wzTitle').innerHTML = `<b>${T[0]}</b><span>${T[1]}</span>`;
+  wizNext.firstChild.textContent = wizStep === 3 ? 'Vérifier' : 'Continuer';
 }
 function showStep(n, focus){
   const dir = n > wizStep ? 1 : n < wizStep ? -1 : 0;
@@ -3112,7 +3186,7 @@ function showStep(n, focus){
   $('#wizTrack').style.setProperty('--p', n / 4);
   $('#wizLabel').textContent = `Étape ${n} sur 4 · ${WIZ_NAMES[n - 1]}`; $('#wizPct').textContent = (n * 25) + ' %';
   wizBack.hidden = n === 1; wizNext.hidden = n === 4;
-  wizNext.firstChild.textContent = n === 3 ? 'Vérifier' : 'Suivant';
+
   $('#consentLabel').hidden = n !== 4; submitBtn.hidden = n !== 4;
   if (n === 4) renderReview();
   setMessage('');
@@ -3147,6 +3221,7 @@ function jumpTo(t){
     wzErr.delete(wizStep); showStep(wizStep + 1, wizStep + 1 === t);
   }
 }
+$('#regBack').addEventListener('click', () => { if ($('#receipt') && !$('#receipt').hidden) { location.hash = '#accueil'; return; } if (wizStep > 1) wizGo(wizStep - 1); else location.hash = '#accueil'; });
 $('#wzDots').addEventListener('click', e => { const b = e.target.closest('[data-dot]'); if (b) jumpTo(+b.dataset.dot); });
 // Glisser le doigt pour changer d'étape (la page suit le doigt).
 (function(){
