@@ -1750,7 +1750,7 @@ body.is-reg .panel:has(#receipt:not([hidden])) #consentLabel,body.is-reg .panel:
     document.body ? go() : document.addEventListener('DOMContentLoaded', go);
   };
   window.addEventListener('error', function(e){ if (e && e.message) badrShowError(e.message + (e.lineno ? ' (ligne ' + e.lineno + ')' : '')); });
-  window.addEventListener('unhandledrejection', function(e){ var r = e && e.reason; badrShowError((r && (r.message || r)) || 'Erreur inconnue'); });
+  window.addEventListener('unhandledrejection', function(e){ var r = e && e.reason, m = String((r && (r.message || r)) || ''); if (/ServiceWorker|service-worker|Failed to fetch|NetworkError|Load failed|network/i.test(m)) { e.preventDefault && e.preventDefault(); return; } badrShowError(m || 'Erreur inconnue'); });
 })();
 </script>
 </head>
@@ -3899,7 +3899,7 @@ if (/^https?:$/.test(location.protocol)) {
         // When a new version takes over, reload once so the open page is never stale.
         const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
-        navigator.serviceWorker.register('./service-worker.js', {updateViaCache: 'none'}).then(reg => { try { reg.update(); } catch (_) {} }).catch(err => console.warn('Service worker:', err));
+        navigator.serviceWorker.register('./service-worker.js', {updateViaCache: 'none'}).then(reg => { const up = () => reg.update().catch(() => {}); up(); document.addEventListener('visibilitychange', () => { if (!document.hidden && navigator.onLine) up(); }); }).catch(err => console.warn('Service worker:', err));   /* mise à jour en arrière-plan : une erreur réseau n'est jamais affichée */
       }
     }
     catch (_) { /* sandboxed frame: no service worker */ }
