@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="TPE BADR : location gratuite, 0 DZD de commission sur les paiements par carte CIB et par internet. Demandez votre terminal.">
 <title>BADR TPE | Votre commerce, prêt au paiement par carte</title>
 <meta name="theme-color" content="#ffffff">
@@ -1628,6 +1628,43 @@ body.is-reg .site-footer{display:none!important}
 /* v67 — page de saisie réservée aux agents : textes réduits */
 #registrationView .wiz,#registrationView .wiz-head,#registrationView .wiz-track,#registrationView .next-steps,#registrationView .fine{display:none!important}
 #registrationView .section-head p{margin-top:6px}
+/* v68 — saisie plein écran, pages qui glissent, points de carrousel */
+html:has(body.is-reg),body.is-reg{overflow:hidden;height:100%;overscroll-behavior:none}
+body.is-reg #registrationView{position:fixed;left:0;right:0;top:var(--header-h);bottom:0;min-height:0;display:flex;flex-direction:column;padding:10px 0 calc(4px + env(safe-area-inset-bottom));overflow:hidden}
+body.is-reg #registrationView>.wrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+#registrationView .section-head{display:none!important}
+body.is-reg #registrationView .panel{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;padding:14px 16px 12px;margin:0 auto}
+body.is-reg #leadForm{flex:1;min-height:0;display:flex;flex-direction:column}
+body.is-reg #leadFields{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 8px;display:block;touch-action:pan-y}
+#leadFields>.step-group:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-content:start;will-change:auto}
+@media (max-width:720px){#leadFields>.step-group:not([hidden]){grid-template-columns:1fr;gap:2px}}
+#leadFields>.step-group.in-r{animation:wzInR .32s cubic-bezier(.2,.8,.2,1)}
+#leadFields>.step-group.in-l{animation:wzInL .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes wzInR{from{transform:translateX(36%);opacity:0}to{transform:none;opacity:1}}
+@keyframes wzInL{from{transform:translateX(-36%);opacity:0}to{transform:none;opacity:1}}
+.wz-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #e3ece6}
+.wz-title b{font-size:19px;color:#065f46}.wz-title span{font-size:13px;font-weight:800;color:#6b7c73;font-variant-numeric:tabular-nums}
+.wz-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 0 2px}
+.wz-dots button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:#cfd9d3;cursor:pointer;position:relative;transition:width .35s cubic-bezier(.3,1.3,.5,1),background .25s}
+.wz-dots button::before{content:"";position:absolute;inset:-12px -6px}
+.wz-dots button.is-done{background:#16a34a}
+.wz-dots button.is-err{background:#dc2626}
+.wz-dots button.is-cur{width:34px;background:#e6b800}
+body.is-reg .wiz-nav{margin:8px 0 0}
+body.is-reg .wiz-nav .btn{min-height:50px}
+body.is-reg #leadForm>.consent{margin:8px 0 4px}
+body.is-reg #leadForm>.message:empty{display:none}
+body.is-reg #leadForm>.message{margin:6px 0 0}
+body.is-reg .advisor-row{margin:6px 0 0;flex:none}
+body.is-reg .advisor-row .advisor-link{min-height:38px;padding:4px 12px;font-size:13.5px}
+/* ordre : titre · étape · accord · message · enregistrer · points · navigation */
+body.is-reg #leadForm>*{flex:none}
+body.is-reg #wzTitle{order:0}body.is-reg #leadFields{order:1;flex:1 1 auto}body.is-reg #consentLabel{order:2}body.is-reg #message{order:3}body.is-reg #submitBtn{order:4}body.is-reg #wzDots{order:5}body.is-reg .wiz-nav{order:6}body.is-reg #leadForm>*:not(#wzTitle):not(#leadFields):not(#consentLabel):not(#message):not(#submitBtn):not(#wzDots):not(.wiz-nav){order:7}
+/* reçu imprimé : la carte devient défilante */
+body.is-reg .panel:has(#receipt:not([hidden])){overflow-y:auto;overscroll-behavior:contain}
+body.is-reg .panel:has(#receipt:not([hidden])) #leadForm{flex:none}
+body.is-reg .panel:has(#receipt:not([hidden])) #leadFields,body.is-reg .panel:has(#receipt:not([hidden])) #wzDots,body.is-reg .panel:has(#receipt:not([hidden])) #wzTitle,body.is-reg .panel:has(#receipt:not([hidden])) .wiz-nav{display:none}
+@media (prefers-reduced-motion:reduce){#leadFields>.step-group{animation:none!important}.wz-dots button{transition:none}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1927,7 +1964,9 @@ body.is-reg .site-footer{display:none!important}
         <ol id="wizSteps"><li class="is-on" aria-current="step"><b>1</b><span>Commerce</span></li><li><b>2</b><span>Contact</span></li><li><b>3</b><span>Adresse</span></li><li><b>4</b><span>Vérification</span></li></ol>
       </div>
       <form id="leadForm" novalidate>
+        <div class="wz-title" id="wzTitle" aria-live="polite"><b>Commerce</b><span>1/4</span></div>
         <div class="fields" id="leadFields"></div>
+        <div class="wz-dots" id="wzDots" role="tablist" aria-label="Étapes"><button type="button" role="tab" data-dot="1" aria-label="Étape 1 : Commerce"></button><button type="button" role="tab" data-dot="2" aria-label="Étape 2 : Contact"></button><button type="button" role="tab" data-dot="3" aria-label="Étape 3 : Adresse"></button><button type="button" role="tab" data-dot="4" aria-label="Étape 4 : Vérification"></button></div>
         <div class="wiz-nav"><button type="button" class="btn btn--neutral" id="wizBack" hidden>Retour</button><button type="button" class="btn" id="wizNext">Suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         <label class="consent" id="consentLabel"><input type="checkbox" id="consent" name="consent"><span>Le commerçant accepte l’enregistrement de ses coordonnées pour le traitement de sa demande TPE.</span></label>
         <div id="message" class="message" role="alert" aria-live="assertive"></div>
@@ -3004,6 +3043,7 @@ function resetLeadForm(){
   const accCell = $('[data-when-account]', form); if (accCell) accCell.hidden = true;
   const hint = $('[data-agency-hint]', form); if (hint) hint.hidden = true;
   $$('input.control', form).forEach(x => { delete x.dataset.touched; x.classList.remove('is-ok'); });
+  wzMax = 1; wzErr.clear();
   $$('.combo-trigger.is-ok', form).forEach(x => x.classList.remove('is-ok'));
   $$('.stepper input', form).forEach(syncStepper);
   $$('select[data-combo]', form).forEach(syncCombo);
@@ -3057,9 +3097,16 @@ function suggestAgency(f){
 /* 3-step wizard (main form only) */
 const wizSteps = $$('#wizSteps li'), wizBack = $('#wizBack'), wizNext = $('#wizNext');
 let wizStep = 1;
+let wzMax = 1; const wzErr = new Set();
+function paintDots(){
+  $$('#wzDots [data-dot]').forEach(b => { const i = +b.dataset.dot; b.className = i === wizStep ? 'is-cur' : wzErr.has(i) ? 'is-err' : i < wzMax || (i <= wzMax && i < wizStep) ? 'is-done' : ''; b.setAttribute('aria-selected', String(i === wizStep)); });
+  $('#wzTitle').innerHTML = `<b>${WIZ_NAMES[wizStep - 1]}</b><span>${wizStep}/4</span>`;
+}
 function showStep(n, focus){
-  wizStep = n;
-  $$('#leadFields > .step-group').forEach(g => { g.hidden = +g.dataset.step !== n; });
+  const dir = n > wizStep ? 1 : n < wizStep ? -1 : 0;
+  wizStep = n; wzMax = Math.max(wzMax, n);
+  $$('#leadFields > .step-group').forEach(g => { const on = +g.dataset.step === n; g.hidden = !on; g.style.transform = ''; g.classList.remove('in-r', 'in-l'); if (on && dir && !reduceMotion()) { void g.offsetWidth; g.classList.add(dir > 0 ? 'in-r' : 'in-l'); } });
+  $('#leadFields').scrollTop = 0; paintDots();
   wizSteps.forEach((li, i) => { li.classList.toggle('is-on', i + 1 === n); li.classList.toggle('is-done', i + 1 < n); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
   $('#wizBar').style.setProperty('--p', ((n - 1) / 3));
   $('#wizTrack').style.setProperty('--p', n / 4);
@@ -3069,9 +3116,7 @@ function showStep(n, focus){
   $('#consentLabel').hidden = n !== 4; submitBtn.hidden = n !== 4;
   if (n === 4) renderReview();
   setMessage('');
-  if (focus) {
-    const top = $('.panel').getBoundingClientRect().top - headerHeight() - 12;
-    if (top < 0) scrollBy({top, behavior: smooth()});
+  if (focus && finePointer()) {   // pas de clavier automatique sur téléphone
     const first = $(`#leadFields > .step-group[data-step="${n}"] input.control, #leadFields > .step-group[data-step="${n}"] .combo-trigger`);
     if (first) setTimeout(() => first.focus({preventScroll: true}), reduceMotion() ? 0 : 250);
   }
@@ -3087,12 +3132,39 @@ function renderReview(){
 }
 $('#leadFields').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) showStep(+b.dataset.goto, true); });
 function wizGo(n){
-  if (n > wizStep) { const invalid = validate(form, false); if (invalid.length) { setMessage(invalidMessage(invalid), 'error'); return; } }
+  if (n > wizStep) { const invalid = validate(form, false); if (invalid.length) { wzErr.add(wizStep); paintDots(); setMessage(invalidMessage(invalid), 'error'); return; } wzErr.delete(wizStep); }
   showStep(Math.max(1, Math.min(4, n)), true);
 }
 wizNext.addEventListener('click', () => wizGo(wizStep + 1));
 wizBack.addEventListener('click', () => wizGo(wizStep - 1));
 wizSteps.forEach((li, i) => li.addEventListener('click', () => { if (i + 1 < wizStep) wizGo(i + 1); }));
+// Points du carrousel : retour libre ; vers l'avant, chaque étape intermédiaire est vérifiée.
+function jumpTo(t){
+  if (t <= wizStep) { showStep(t, true); return; }
+  while (wizStep < t) {
+    const invalid = validate(form, false);
+    if (invalid.length) { wzErr.add(wizStep); paintDots(); setMessage(invalidMessage(invalid), 'error'); return; }
+    wzErr.delete(wizStep); showStep(wizStep + 1, wizStep + 1 === t);
+  }
+}
+$('#wzDots').addEventListener('click', e => { const b = e.target.closest('[data-dot]'); if (b) jumpTo(+b.dataset.dot); });
+// Glisser le doigt pour changer d'étape (la page suit le doigt).
+(function(){
+  const area = $('#leadFields'); let x0 = 0, y0 = 0, dx = 0, mode = '', page = null;
+  area.addEventListener('touchstart', e => { if (e.touches.length !== 1 || e.target.closest('.combo.is-open, input[type=range]')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = ''; page = $(`#leadFields > .step-group[data-step="${wizStep}"]`); }, {passive: true});
+  area.addEventListener('touchmove', e => {
+    if (!page) return; const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!mode) { if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.4) mode = 'x'; else if (Math.abs(my) > 10) mode = 'y'; }
+    if (mode !== 'x') return;
+    dx = mx; const edge = (wizStep === 1 && dx > 0) || (wizStep === 4 && dx < 0);
+    page.style.transition = 'none'; page.style.transform = `translateX(${edge ? dx * .25 : dx}px)`; page.style.opacity = String(1 - Math.min(.4, Math.abs(dx) / 600));
+  }, {passive: true});
+  area.addEventListener('touchend', () => {
+    if (!page || mode !== 'x') { page = null; return; }
+    const p = page; page = null; p.style.transition = 'transform .25s ease, opacity .25s ease'; p.style.transform = ''; p.style.opacity = '';
+    if (dx < -70 && wizStep < 4) wizGo(wizStep + 1); else if (dx > 70 && wizStep > 1) wizGo(wizStep - 1);
+  });
+})();
 showStep(1, false);
 submitBtn.addEventListener('click', submitLead);
 onEnter(form, () => (wizStep < 4 ? wizGo(wizStep + 1) : submitLead()));
