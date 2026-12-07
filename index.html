@@ -1541,6 +1541,17 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 /* v60 — logo officiel en couleur dans une pastille blanche cerclée d'or */
 .pin-badge{width:56px;height:56px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px #e6b800,0 6px 16px rgba(0,0,0,.25)}
 .pin-badge img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+/* v62 — suppression et corbeille en rouge (plus de marron) */
+:root{--del:#dc2626;--del-2:#b91c1c;--del-bg:#fef2f2;--del-line:#fecaca}
+.btn--danger,.btn--ghost-danger{background:var(--del)!important;color:#fff!important}
+.btn--danger:hover,.btn--ghost-danger:hover{background:var(--del-2)!important}
+#deleteDialog .hold{border-color:var(--del)!important;color:var(--del)!important;background:var(--del-bg)!important}
+#deleteDialog .hold .hold-fill{background:var(--del)!important}
+.tool-btn.is-on{background:var(--del);border-color:var(--del)}
+#regTrash:not(.is-on) .icon{color:var(--del)}
+.tag--trash{background:var(--del-bg);color:var(--del-2)}
+.trash-note{background:var(--del-bg);color:var(--del-2);border:1px solid var(--del-line)}
+.register-inner{grid-template-columns:1fr!important}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1910,7 +1921,6 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 
   <div class="register-bar" role="group" aria-label="Gestion des demandes" hidden>
     <div class="wrap"><div class="register-inner">
-      <button type="button" class="btn btn--soft" id="toggleRegister" aria-expanded="false" aria-controls="localRegister"><span id="toggleRegisterLabel">Registre</span></button>
       <button type="button" class="btn" id="openExport">Exporter</button>
     </div></div>
   </div>
@@ -2991,7 +3001,7 @@ $('#newRequestBtn').addEventListener('click', newRequest);
 /* =========================================================
    Register (customer cards, inline editing)
    ========================================================= */
-const recordsBody = $('#recordsBody'), registerPanel = $('#localRegister'), toggleRegister = $('#toggleRegister');
+const recordsBody = $('#recordsBody'), registerPanel = $('#localRegister');
 let editingId = null;
 const cardById = id => $$('.ccard[data-id]', recordsBody).find(el => el.dataset.id === id);
 const isEdited = r => (r.history || []).some(h => h.action === 'Modification');
@@ -3146,16 +3156,8 @@ function renderRecords(){
 // Après le code : espace conseiller ouvert directement sur les fiches clients.
 function openAdvisorView(){
   setAdvisor(true);
-  if (registerPanel.hidden) toggleRegister.click();
   requestAnimationFrame(() => { const t = $('#regTools') || registerPanel; t.style.scrollMarginTop = '96px'; t.scrollIntoView({behavior: smooth(), block: 'start'}); });
 }
-toggleRegister.addEventListener('click', () => {
-  const open = registerPanel.hidden;
-  registerPanel.hidden = !open;
-  toggleRegister.setAttribute('aria-expanded', String(open));
-  $('#toggleRegisterLabel').textContent = open ? 'Masquer' : 'Registre';
-  if (open) renderRecords();
-});
 // Animate a card's height across a re-render.
 function morphCard(id, change, opts = {}){
   const before = cardById(id), from = before ? before.getBoundingClientRect().height : 0;
@@ -3402,7 +3404,7 @@ const advisorLink = $('#advisorLink'), registerBar = $('.register-bar'), pinDial
 let advisor = false;
 function setAdvisor(on){
   advisor = on; registerBar.hidden = !on;
-  if (!on) { registerPanel.hidden = true; toggleRegister.setAttribute('aria-expanded', 'false'); $('#toggleRegisterLabel').textContent = 'Registre'; }
+  registerPanel.hidden = !on; if (on) renderRecords();   // plus de bouton Registre : les fiches sont toujours ouvertes dans l'espace conseiller
   $('span', advisorLink).textContent = on ? 'Quitter l’espace conseiller' : 'Espace conseiller';
   try { if (on) sessionStorage.setItem('badr_tpe_advisor', '1'); else sessionStorage.removeItem('badr_tpe_advisor'); } catch (_) {}
 }
