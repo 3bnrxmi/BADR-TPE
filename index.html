@@ -1564,6 +1564,48 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 @keyframes fabIn{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
 #localRegister{padding-bottom:84px}
 @media (prefers-reduced-motion:reduce){.fab-export{animation:none}.fab-export span{transition:none}}
+/* v64 — fenêtre de suivi TPE (frise) */
+.status-btn{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.status-go{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;color:#065f46;padding:4px 6px 4px 9px;border-radius:99px;background:#ecfdf5;border:1px solid #bfe3d0}
+.status-go .chev{width:14px;height:14px;transform:rotate(-90deg)}
+.status-btn:active .status{transform:scale(.97)}
+#trackDialog .modal-body{max-width:440px;padding:22px 20px 20px}
+.trk-top{display:flex;align-items:center;gap:10px;padding-right:46px}
+.trk-pill{padding:7px 14px;border-radius:99px;border:1.5px solid #e3e8e5;font-size:13px;font-weight:800;color:#1f2937;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);white-space:nowrap}
+.trk-dots{position:relative;flex:1;height:2px;background-image:linear-gradient(90deg,#cbd5d0 50%,transparent 50%);background-size:7px 2px}
+.trk-dots i{position:absolute;top:50%;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#065f46}
+#trackDialog.is-play .trk-dots i{animation:trkDot 2.4s ease-in-out infinite}
+@keyframes trkDot{0%{left:0}50%{left:100%}100%{left:0}}
+.trk-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#fef7d6;border:1px solid #f3dd7a;color:#7a5a00;font-size:12.5px;font-weight:800;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.trk-chip i{width:8px;height:8px;border-radius:50%;background:#e6b800;box-shadow:0 0 0 3px rgba(230,184,0,.25);flex:none}
+.trk-chip.is-done{background:#ecfdf5;border-color:#bfe3d0;color:#065f46}.trk-chip .icon{width:14px;height:14px}
+.trk-title{margin:16px 0 2px!important;font-size:19px;color:#1f2937}
+.trk-sub{margin:0 0 14px!important;font-size:12.5px;color:#6b7c73}
+.trk-list{list-style:none;margin:0;padding:0}
+.trk-step{position:relative;display:grid;grid-template-columns:46px 1fr;gap:14px;padding-bottom:22px;opacity:0;transform:translateY(10px)}
+.trk-step:last-child{padding-bottom:6px}
+#trackDialog.is-play .trk-step{animation:trkIn .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .11s)}
+@keyframes trkIn{to{opacity:1;transform:none}}
+.trk-step::before{content:"";position:absolute;left:22px;top:48px;bottom:2px;width:2px;background:repeating-linear-gradient(180deg,#d5ddd9 0 4px,transparent 4px 8px)}
+.trk-step::after{content:"";position:absolute;left:22px;top:48px;bottom:2px;width:2px;background:#16a34a;transform-origin:top;transform:scaleY(0)}
+.trk-step:last-child::before,.trk-step:last-child::after{display:none}
+.trk-step.is-done::after{transform:scaleY(1)}
+#trackDialog.is-play .trk-step.is-done::after{transform:scaleY(0);animation:trkLine .45s ease-out forwards;animation-delay:calc(var(--i) * .11s + .3s)}
+@keyframes trkLine{to{transform:scaleY(1)}}
+.trk-node{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px dashed #cdd6d1;color:#7d8c84}
+.trk-node .icon{width:20px;height:20px}
+.is-done .trk-node{border:0;background:linear-gradient(135deg,#0a7a52,#065f46);color:#fff;box-shadow:0 6px 14px -6px rgba(6,95,70,.6)}
+.is-cur .trk-node{border:3px solid #e6b800;background:#fffbeb;color:#92400e;box-shadow:0 0 0 5px rgba(230,184,0,.18)}
+.is-cur .trk-node::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(230,184,0,.55);animation:trkPulse 1.8s ease-out infinite}
+@keyframes trkPulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.trk-txt{padding-top:3px;min-width:0}
+.trk-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.trk-row b{font-size:15px;color:#1f2937}.is-cur .trk-row b{color:#065f46}.is-todo .trk-row b{color:#6b7c73}
+.trk-row time{flex:none;font-size:12px;font-weight:600;color:#6b7c73}
+.trk-txt small{display:block;margin-top:2px;font-size:13px;color:#6b7c73;line-height:1.35}
+.trk-call{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;min-height:52px;border-radius:16px;background:#ecfdf5;border:1.5px solid #bfe3d0;color:#065f46;font-weight:800;text-decoration:none}
+.trk-call[hidden]{display:none}.trk-call .icon{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.trk-step{opacity:1;transform:none;animation:none!important}.trk-step.is-done::after{animation:none!important;transform:scaleY(1)!important}.trk-node::after,.trk-dots i{animation:none!important}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1994,6 +2036,16 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
       <button type="button" class="btn btn--neutral" data-close>Annuler</button>
       <button type="button" class="btn" id="pinOk">Valider</button>
     </div>
+  </div>
+</dialog>
+<dialog class="modal" id="trackDialog" aria-labelledby="trackTitle">
+  <div class="modal-body trk">
+    <button type="button" class="modal-close" data-close aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="trk-top"><span class="trk-pill">Suivi TPE</span><span class="trk-dots" aria-hidden="true"><i></i></span><span class="trk-chip" id="trkChip"></span></div>
+    <h3 id="trackTitle" class="trk-title"></h3>
+    <p class="trk-sub" id="trkSub"></p>
+    <ol class="trk-list" id="trkList"></ol>
+    <a class="trk-call" id="trkCall" href="#"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Appeler le client</span></a>
   </div>
 </dialog>
 <dialog class="modal" id="exportDialog" aria-labelledby="exportTitle">
@@ -3054,9 +3106,10 @@ function sorted(list){
 const viewList = () => sorted(liveRecs().filter(matches).filter(r => regFilter === 'all' || (regFilter === 'installed') === isInstalled(r)));
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
-  const st = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
+  const st0 = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
     : isPartial(r) ? `<span class="status status--part"><i></i>Partiel · ${instCount(r)}/${ordered(r)}</span>`
     : `<span class="status status--wait"><i></i>En cours</span>`;
+  const st = r.deletedAt ? st0 : `<button type="button" class="status-btn" data-track aria-label="Voir le suivi de ${esc(r.business || 'la demande')}">${st0}<span class="status-go">Suivi${CHEV}</span></button>`;
   const open = r.id === editingId || openCards.has(r.id);
   const age = Date.now() - created(r), late = !isInstalled(r) && age > LATE_DAYS * DAY, rt = rdvTime(r);
   const rdvLate = !isInstalled(r) && !isNaN(rt) && rt < Date.now();
@@ -3256,6 +3309,7 @@ recordsBody.addEventListener('click', e => {
   const card = btn.closest('.ccard'), id = card && card.dataset.id, r = records.find(x => x.id === id);
   if (btn.matches('[data-cancel]')) { btn.disabled = true; closeEditor(btn.closest('form'), id); return; }
   if (btn.matches('[data-save]')) { saveEdit(btn.closest('form')); return; }
+  if (btn.matches('[data-track]') && r) { openTrack(r); return; }
   if (btn.matches('[data-toggle-card]')) { toggleCard(card); syncFold(); return; }
   if (btn.matches('[data-stage]') && r) { const k = btn.dataset.stage; if (k !== stageOf(r)) updateRecord(id, {stage: k}, 'Suivi : ' + STAGES.find(x => x[0] === k)[1]); return; }
   if (btn.matches('[data-toggle-follow]')) { const box = btn.closest('.follow'), on = !box.classList.contains('is-open'); box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); followState.set(id, on); return; }
@@ -3272,7 +3326,7 @@ recordsBody.addEventListener('click', e => {
   else if (btn.dataset.act === 'correct') { const box = $('.tpe-box', card); const row = $('.record-actions', card); row.hidden = true; const mb = $('[data-more]', card); mb.setAttribute('aria-expanded', 'false'); mb.textContent = '⋯'; setCorrecting(box, true); box.scrollIntoView({behavior: smooth(), block: 'center'}); }
   else if (btn.dataset.act === 'cancel-correct') setCorrecting($('.tpe-box', card), false);
   else if (btn.dataset.act === 'edit' && !editingId) {
-    morphCard(id, () => { editingId = id; renderRecords(); const b = $('#edit_business'); if (b) b.focus({preventScroll: true}); }, {scroll: true});
+    morphCard(id, () => { editingId = id; renderRecords(); const b = $('#edit_business'); if (b && finePointer()) b.focus({preventScroll: true}); /* pas de clavier automatique sur téléphone */ }, {scroll: true});
   }
 });
 recordsBody.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) clearInvalid(e.target); });
@@ -3425,6 +3479,45 @@ advisorLink.addEventListener('click', () => {
   pinInput.value = ''; $('#pinError').textContent = ''; otpReset(true); openModal(pinDialog);
   setTimeout(() => pinInput.focus(), 50);
 });
+
+/* Fenêtre de suivi d'un client (frise façon « suivi de livraison ») */
+const trackDialog = $('#trackDialog');
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function shortDate(v){
+  const t = typeof v === 'number' ? v : frTime(v); if (isNaN(t) || !t) return '';
+  const d = new Date(t); return `${d.getDate()} ${MOIS[d.getMonth()]}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+const histDate = (r, re) => { const h = (r.history || []).filter(x => re.test(x.action || '')); return h.length ? h[0].date : ''; };
+function trackSteps(r){
+  const inst = instCount(r), ord = ordered(r), done = isInstalled(r), st = stageOf(r);
+  const log = (r.installLog || []).filter(x => x.type !== 'correction');
+  const called = done || inst > 0 || st === 'called' || st === 'rdv', rdv = done || inst > 0 || st === 'rdv';
+  const steps = [
+    {k: 'new', ic: 'store', t: 'Demande reçue', d: `${ord} TPE demandé${ord > 1 ? 's' : ''} · ${r.agency || 'agence BADR'}`, at: shortDate(r.createdAt), ok: true},
+    {k: 'call', ic: 'call', t: 'Client appelé', d: called ? 'Premier contact par le conseiller' : 'Le conseiller va appeler le client', at: shortDate(histDate(r, /Client appelé/)), ok: called},
+    {k: 'rdv', ic: 'calendar', t: 'RDV d’installation', d: r.rdvDate ? `Prévu le ${rdvFr(r)}` : (rdv ? 'Rendez-vous fixé' : 'Date à convenir avec le client'), at: shortDate(histDate(r, /RDV/)), ok: rdv},
+    {k: 'inst', ic: 'terminal', t: 'Installation', d: inst ? `${inst}/${ord} TPE installé${inst > 1 ? 's' : ''}` : 'Pose et paramétrage du terminal', at: shortDate(log.length ? log[0].date : ''), ok: inst > 0, part: inst > 0 && !done},
+    {k: 'done', ic: 'seal', t: 'TPE opérationnel', d: done ? 'Le commerce encaisse par carte' : 'Premier paiement par carte', at: done ? shortDate(r.installedAt || (log.length ? log[log.length - 1].date : '')) : '', ok: done}
+  ];
+  const cur = steps.findIndex(x => !x.ok || x.part);
+  steps.forEach((x, i) => { x.state = x.part ? 'cur' : x.ok ? 'done' : i === cur ? 'cur' : 'todo'; });
+  return steps;
+}
+function openTrack(r){
+  const steps = trackSteps(r), done = isInstalled(r);
+  $('#trackTitle').textContent = r.business || 'Demande TPE';
+  $('#trkSub').textContent = `Réf. ${r.id}${r.contact ? ' · ' + r.contact : ''}`;
+  const cur = steps.find(x => x.state === 'cur');
+  $('#trkChip').className = 'trk-chip' + (done ? ' is-done' : '');
+  $('#trkChip').innerHTML = (done ? icon('check') : '<i></i>') + esc(done ? 'Opérationnel' : cur ? cur.t : 'En cours');
+  $('#trkList').innerHTML = steps.map((x, i) => `<li class="trk-step is-${x.state}" style="--i:${i}">
+      <span class="trk-node">${icon(x.ic)}</span>
+      <div class="trk-txt"><div class="trk-row"><b>${esc(x.t)}</b>${x.at ? `<time>${esc(x.at)}</time>` : ''}</div><small>${esc(x.d)}</small></div>
+    </li>`).join('');
+  const tel = dial(r.phone); $('#trkCall').href = tel ? 'tel:' + tel : '#'; $('#trkCall').hidden = !tel;
+  trackDialog.classList.remove('is-play'); openModal(trackDialog);
+  requestAnimationFrame(() => requestAnimationFrame(() => trackDialog.classList.add('is-play')));
+}
 /* Bouton flottant « Exporter » : visible seulement dans l'espace conseiller, quand les fiches sont à l'écran */
 const fab = $('#openExport'); let regVisible = false;
 let fabShown = false;
