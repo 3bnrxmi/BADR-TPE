@@ -1744,8 +1744,7 @@ body.is-app .top,body.is-app .skip-link,body.is-app .advisor-row{display:none!im
 body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
 .tabbar{--ring:#fff;--bar:#0b6b4a;position:fixed;left:0;right:0;bottom:0;z-index:70;height:var(--tabbar);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--bar);box-shadow:0 -8px 22px -14px rgba(0,40,25,.45)}
 .tb-ind{position:absolute;left:0;top:0;width:20%;height:0;pointer-events:none;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.65,0,.35,1);z-index:0}
-.tb-ind i{position:absolute;left:50%;top:-31px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--bar);border:6px solid var(--ring);box-sizing:border-box;box-shadow:0 6px 14px -6px rgba(0,40,25,.5) inset;transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .25s}
-.tb-ind.is-off i{transform:scale(.2);opacity:0}
+.tb-ind i{position:absolute;left:50%;top:-31px;width:62px;height:62px;margin-left:-31px;border-radius:50%;border:6px solid var(--ring);box-sizing:border-box;box-shadow:0 6px 14px -6px rgba(0,40,25,.5) inset;transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .25s,background-color .45s ease,box-shadow .45s ease}
 .tb-ind i::before,.tb-ind i::after{content:"";position:absolute;top:25px;width:16px;height:16px;z-index:-1}
 .tb-ind i::before{left:-20px;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--ring) 16px)}
 .tb-ind i::after{right:-20px;background:radial-gradient(circle at 100% 100%,transparent 15.5px,var(--ring) 16px)}
@@ -1755,15 +1754,10 @@ body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
 .tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s}
 .tab span{transition:transform .5s cubic-bezier(.65,0,.35,1),color .3s}
 .tab.is-on{color:#fff}
-.tab.is-on:not(.tab-new) svg{transform:translateY(var(--lift,-22.4px)) scale(1.06);color:#fff;animation:tbIcon .55s cubic-bezier(.65,0,.35,1)}
+.tab.is-on svg{transform:translateY(var(--lift,-22.4px)) scale(1.06);color:#fff;animation:tbIcon .55s cubic-bezier(.65,0,.35,1)}
 .tab.is-on span{transform:translateY(5px);font-weight:700}
-.tab-new{justify-content:flex-end;padding-bottom:12px}
-.tb-fab{position:absolute;left:50%;top:-24px;width:56px;height:56px;margin-left:-28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7c458,#b88a12);box-shadow:0 0 0 5px var(--ring),0 10px 20px -6px rgba(150,105,0,.65);transition:transform .35s cubic-bezier(.34,1.5,.5,1),box-shadow .3s}
-.tb-fab svg{width:26px!important;height:26px!important;stroke:#fff!important;stroke-width:2.6!important;transition:transform .45s cubic-bezier(.65,0,.35,1)!important}
-.tab-new:active .tb-fab{transform:scale(.9)}
-.tab-new.is-on .tb-fab{box-shadow:0 0 0 5px var(--ring),0 0 0 9px rgba(212,170,50,.35),0 10px 20px -6px rgba(150,105,0,.65)}
-.tab-new.is-on .tb-fab svg{transform:rotate(90deg)}
-.tab-new span{color:#fff}
+.tb-ind i{background-color:var(--bar)}
+.tb-ind.is-gold i{background-color:#c99a1e;box-shadow:0 6px 14px -6px rgba(90,60,0,.55) inset,0 0 18px -4px rgba(201,154,30,.7)}
 #suiviView:not(.is-stats) .dash-range{display:none}
 #suiviView.is-stats #suiviBody,#suiviView.is-stats .lock-mini{display:none!important}
 .dash-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin:14px 0 0;padding:14px 16px;border:1px solid #e3e9e6;border-radius:16px;background:#f6faf8;color:#065f46;font:inherit;font-weight:700;font-size:14.5px;text-decoration:none}
@@ -2127,11 +2121,11 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
       <button type="button" class="pf-row" id="pfExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span><b>Exporter et sauvegarder</b><small>Excel, texte, sauvegarde de l’appareil</small></span><i>›</i></button>
       <a class="pf-row" href="./site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Site vitrine BADR TPE</b><small>Présentation commerciale (archivée)</small></span><i>↗</i></a>
     </div>
-    <p class="pf-ver">BADR · TPE — version v76</p>
+    <p class="pf-ver">BADR · TPE — version v77</p>
   </div>
 </section>
 </main>
-<nav class="tabbar" id="tabbar" aria-label="Navigation"><div class="tb-ind" id="tbInd" aria-hidden="true"><i></i></div><a class="tab" href="#accueil" data-tab="trk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a><a class="tab" href="#statistiques" data-tab="sta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg><span>Statistiques</span></a><a class="tab tab-new" href="#nouvelle" data-tab="new" aria-label="Nouvelle demande"><span class="tb-fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Nouvelle</span></a><a class="tab" href="#demandes" data-tab="req"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Demandes</span></a><a class="tab" href="#profil" data-tab="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></a></nav>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"><div class="tb-ind" id="tbInd" aria-hidden="true"><i></i></div><a class="tab" href="#accueil" data-tab="trk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a><a class="tab" href="#statistiques" data-tab="sta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg><span>Statistiques</span></a><a class="tab" href="#nouvelle" data-tab="new" aria-label="Nouvelle demande"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Nouvelle</span></a><a class="tab" href="#demandes" data-tab="req"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Demandes</span></a><a class="tab" href="#profil" data-tab="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></a></nav>
 
 
 <dialog class="modal" id="deleteDialog" aria-labelledby="deleteTitle">
@@ -2426,7 +2420,7 @@ function renderView(scrollTop){
   homeView.hidden = true; registrationView.hidden = t !== 'new'; advisorView.hidden = t !== 'req'; suiviView.hidden = t !== 'trk' && t !== 'sta'; suiviView.classList.toggle('is-stats', t === 'sta'); profilView.hidden = t !== 'pro';
   document.body.classList.add('is-app');
   document.body.classList.toggle('is-reg', t === 'new'); document.body.classList.toggle('is-adv', t === 'req');
-  { const tabs = $$('#tabbar .tab'), ix = tabs.findIndex(a => a.dataset.tab === t), ind = $('#tbInd'); if (ind) ind.classList.toggle('is-off', t === 'new'); if (ind && ix > -1 && t !== 'new') { const prev = ind.style.getPropertyValue('--i'); ind.style.setProperty('--i', ix); if (prev !== '' && prev != ix) { ind.classList.remove('pop'); void ind.offsetWidth; ind.classList.add('pop'); } } }
+  { const tabs = $$('#tabbar .tab'), ix = tabs.findIndex(a => a.dataset.tab === t), ind = $('#tbInd'); if (ind) ind.classList.toggle('is-gold', t === 'new'); if (ind && ix > -1) { const prev = ind.style.getPropertyValue('--i'); ind.style.setProperty('--i', ix); if (prev !== '' && prev != ix) { ind.classList.remove('pop'); void ind.offsetWidth; ind.classList.add('pop'); } } }
   $$('#tabbar .tab').forEach(a => { const on = a.dataset.tab === t; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $$('.lock-pane').forEach(p => { p.hidden = adv; });
   if ((t === 'trk' || t === 'sta') && window.__appReady) renderDash();
