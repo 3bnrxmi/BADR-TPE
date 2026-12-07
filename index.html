@@ -1761,6 +1761,59 @@ body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
 
 /* ===== v78 : nettoyage + Accueil « À faire maintenant » ===== */
 #suiviBody,.wz-hint,#advLock,.fab-export,.ccard-mini{display:none!important}
+
+/* ===== v79 : Accueil clair et complet ===== */
+.hm-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px 16px;color:#fff;background:linear-gradient(150deg,#0e7a54 0%,#0b6b4a 45%,#064e36 100%);box-shadow:0 18px 34px -22px rgba(0,60,35,.8);animation:tdIn .7s cubic-bezier(.2,.9,.25,1.12) both}
+.hm-hero::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(231,196,88,.45),transparent 65%);animation:hmBlob 9s ease-in-out infinite alternate}
+@keyframes hmBlob{to{transform:translate(-70px,60px) scale(1.25)}}
+.hm-hero>*{position:relative}
+.hm-hero small{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.hm-hero h2{margin:2px 0 4px;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.hm-hero p{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.85)}
+.hm-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hm-chip{display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.hm-chip:active{transform:scale(.95)}
+.hm-chip b{font-size:22px;font-weight:800;line-height:1}
+.hm-chip span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85)}
+.hm-chip.is-zero{opacity:.55}
+.hm-sec{margin:22px 0 0;scroll-margin-top:80px}
+.hm-sh{display:flex;align-items:center;gap:10px;margin:0 2px 4px}
+.hm-sh h3{margin:0;font-size:18px;font-weight:800;color:#101413}
+.hm-sh em{font-style:normal;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:#eef3f0;color:#065f46;font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.hm-sd{margin:0 2px 12px;font-size:13px;color:#7b8580}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.wk button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;border-radius:14px;border:1px solid #e3e9e6;background:#fff;font:inherit;color:#5d6763;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.wk button:active{transform:scale(.93)}
+.wk small{font-size:10.5px;font-weight:700;text-transform:uppercase}
+.wk b{font-size:17px;font-weight:800;color:#101413}
+.wk i{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:#c99a1e}
+.wk button.is-today{border-color:#0b6b4a}
+.wk button.is-on{background:#0b6b4a;border-color:#0b6b4a;color:rgba(255,255,255,.8)}
+.wk button.is-on b{color:#fff}.wk button.is-on i{background:#e7c458}
+.ag{border-radius:18px;border:1px solid #e6ece9;background:#fff;overflow:hidden}
+.ag-in{animation:agIn .35s cubic-bezier(.2,.9,.25,1) both}
+@keyframes agIn{from{opacity:0;transform:translateY(8px)}}
+.ag-row{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-top:1px solid #eef2f0}
+.ag-row:first-child{border-top:0}
+.ag-row .td-ic{grid-row:auto;width:38px;height:38px;border-radius:12px}
+.ag-row div{flex:1;min-width:0}
+.ag-row b{display:block;font-size:15px;font-weight:800;color:#101413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-row small{display:block;font-size:12.5px;color:#7b8580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-row a{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f1f6f3;color:#065f46}
+.ag-row a.call{background:#0b6b4a;color:#fff}
+.ag-row a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ag-empty{margin:0;padding:16px;text-align:center;color:#8a9490;font-size:13.5px}
+.td-main .td-why{display:block;font-size:13px;font-weight:600;color:var(--tc);white-space:normal;margin:1px 0 1px}
+.td.coach .td-card{animation:coach 2.4s ease-in-out .9s 1}
+@keyframes coach{15%{transform:translateX(48px) rotate(1.6deg)}30%{transform:none}55%{transform:translateX(-48px) rotate(-1.6deg)}70%,100%{transform:none}}
+.td.coach .td-bg{animation:coachBg 2.4s ease-in-out .9s 1}
+@keyframes coachBg{0%,100%{background:#12805a}50%{background:#c99a1e}}
+.hm-tip{display:flex;align-items:center;gap:8px;margin:0 2px 10px;padding:9px 12px;border-radius:12px;background:#fbf6e6;color:#7a5a00;font-size:12.5px;font-weight:600}
+.hm-tip svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-done{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:#f3faf6;border:1px solid #e0ece6;color:#065f46;font-weight:700;font-size:14.5px;animation:tdIn .6s cubic-bezier(.2,.9,.25,1.12) both}
+.hm-done span{width:34px;height:34px;flex:none;border-radius:50%;background:#0b6b4a;color:#fff;display:grid;place-items:center}
+.hm-done svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.hm-hero,.hm-hero::before,.td.coach .td-card,.td.coach .td-bg,.ag-in,.hm-done{animation:none!important}}
 #suiviView .dash-bar .app-bar-sub{text-transform:none}
 .td-done .btn{white-space:nowrap;padding:0 22px}
 .td-done .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -2212,7 +2265,7 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
       
     </div>
     <p class="pf-note">Les fiches sont enregistrées uniquement sur cet appareil, sans synchronisation. Pensez à sauvegarder régulièrement. L’historique des modifications est conservé dans chaque fiche.</p>
-    <p class="pf-ver">BADR · TPE — version v78</p>
+    <p class="pf-ver">BADR · TPE — version v79</p>
   </div>
 </section>
 </main>
@@ -3918,29 +3971,44 @@ function monthInstalls(){
   liveRecs().forEach(r => { const log = r.installLog || []; if (log.length) log.forEach(l => { if (frTime(l.date) >= m0) sum += (+l.delta || 0); }); else if (isInstalled(r) && frTime(r.installedAt) >= m0) sum += instCount(r); });
   return Math.max(0, sum);
 }
+const GROUPS = {relance: ['À relancer', 'Clients sans nouvelles ou rendez-vous manqués.'], finir: ['À terminer', 'Installations en cours ou fiches incomplètes.'], rappel: ['Rappel', 'Pour ne rien perdre si le téléphone est changé.']};
 function buildTasks(){
   const out = [], now = Date.now(), d0 = new Date(); d0.setHours(0, 0, 0, 0);
-  const today = d0.getTime(), tom = today + DAY, hr = new Date().getHours(), hs = homeState();
-  const hid = k => hs[k] && hs[k] > now;
+  const today = d0.getTime(), hs = homeState(), hid = k => hs[k] && hs[k] > now;
   liveRecs().forEach(r => {
     if (isInstalled(r)) return;
     const rt = rdvTime(r) - (DAY - 1000), name = r.business || 'Commerce sans nom', where = [r.commune, r.agency].filter(Boolean).join(' · ');
-    const miss = [!r.phone && 'téléphone', !r.address && 'adresse', !r.contact && 'responsable'].filter(Boolean);
+    const miss = [!r.phone && 'le téléphone', !r.address && 'l’adresse', !r.contact && 'le responsable'].filter(Boolean);
+    const days = Math.floor((now - created(r)) / DAY);
     let t = null;
-    if (!isNaN(rt) && rt >= today && rt < tom) t = {k: 'rdv', p: 0, tag: 'RDV aujourd’hui', tone: 'gold', ic: 'cal', sub: r.address ? r.address + (r.commune ? ', ' + r.commune : '') : where};
-    else if (!isNaN(rt) && rt < today) t = {k: 'rdvlate', p: 1, tag: 'RDV dépassé · ' + rdvFr(r), tone: 'red', ic: 'alert'};
-    else if (isNaN(rt) && now - created(r) > LATE_DAYS * DAY) t = {k: 'relance', p: 2, tag: 'Sans suite · ' + ageLabel(now - created(r)), tone: 'red', ic: 'phone'};
-    else if (isPartial(r)) t = {k: 'partial', p: 3, tag: `Installation ${instCount(r)}/${ordered(r)}`, tone: 'gold', ic: 'tpe'};
-    else if (!isNaN(rt) && rt < tom + DAY) t = {k: 'rdvsoon', p: 4, tag: 'RDV demain', tone: 'blue', ic: 'cal'};
-    else if (miss.length) t = {k: 'missing', p: 5, tag: 'Manque : ' + miss.join(', '), tone: 'grey', ic: 'edit'};
+    if (!isNaN(rt) && rt < today) t = {k: 'rdvlate', g: 'relance', p: 1, tone: 'red', ic: 'alert', why: `RDV du ${rdvFr(r)} manqué · à replanifier`};
+    else if (isNaN(rt) && now - created(r) > LATE_DAYS * DAY) t = {k: 'relance', g: 'relance', p: 2, tone: 'red', ic: 'phone', why: `Aucun suivi depuis ${days} jours · à rappeler`};
+    else if (isPartial(r)) { const rest = ordered(r) - instCount(r); t = {k: 'partial', g: 'finir', p: 3, tone: 'gold', ic: 'tpe', why: `${instCount(r)} sur ${ordered(r)} TPE installés · ${rest} restant${rest > 1 ? 's' : ''}`}; }
+    else if (miss.length) t = {k: 'missing', g: 'finir', p: 5, tone: 'grey', ic: 'edit', why: `Il manque ${miss.join(', ').replace(/, ([^,]*)$/, ' et $1')}`};
     if (!t) return;
-    t.r = r; t.name = name; t.sub = t.sub || where; t.key = t.k + ':' + r.id;
+    t.r = r; t.name = name; t.sub = where; t.key = t.k + ':' + r.id;
     if (!hid(t.key)) out.push(t);
   });
   let lb = 0; try { lb = +localStorage.getItem('badr_tpe_lastbackup') || 0; } catch (_) {}
-  if (liveRecs().length && now - lb > 7 * DAY && !hid('backup:')) out.push({k: 'backup', key: 'backup:', p: hr >= 16 ? -1 : 6, tag: 'Sauvegarde', tone: 'green', ic: 'save', name: 'Sauvegarder les fiches', sub: lb ? 'Dernière sauvegarde ' + ageLabel(now - lb) : 'Aucune sauvegarde sur cet appareil'});
+  if (liveRecs().length && now - lb > 7 * DAY && !hid('backup:')) out.push({k: 'backup', g: 'rappel', key: 'backup:', p: 6, tone: 'green', ic: 'save', name: 'Sauvegarder les fiches', why: lb ? 'Dernière sauvegarde ' + ageLabel(now - lb) : 'Aucune sauvegarde sur ce téléphone', sub: 'Profil › Exporter et sauvegarder'});
   return out.sort((a, b) => a.p - b.p);
 }
+const ymd = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+let hmDay = null;
+function rdvOn(day){ return liveRecs().filter(r => !isInstalled(r) && r.rdvDate === day); }
+function agendaHtml(){
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const today = ymd(d0); if (!hmDay) hmDay = today;
+  const days = Array.from({length: 7}, (_, i) => d0.getTime() + i * DAY);
+  const wk = days.map(t => { const k = ymd(t), d = new Date(t), n = rdvOn(k).length; return `<button type="button" data-day="${k}" class="${k === today ? 'is-today' : ''}${k === hmDay ? ' is-on' : ''}" aria-label="${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}, ${n} RDV"><small>${k === today ? 'Auj.' : d.toLocaleDateString('fr-FR', {weekday: 'short'}).replace('.', '')}</small><b>${d.getDate()}</b>${n ? '<i></i>' : ''}</button>`; }).join('');
+  return `<div class="wk" role="group" aria-label="Semaine">${wk}</div><div class="ag" id="hmAg">${agList()}</div>`;
+}
+function agList(){
+  const list = rdvOn(hmDay), lbl = hmDay === ymd(Date.now()) ? 'aujourd’hui' : new Date(hmDay + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric'});
+  if (!list.length) return `<div class="ag-in"><p class="ag-empty">Aucun rendez-vous ${lbl}.</p></div>`;
+  return '<div class="ag-in">' + list.map(r => { const tel = dial(r.phone), q = encodeURIComponent([r.address, r.commune, 'Blida'].filter(Boolean).join(', '));
+    return `<div class="ag-row"><span class="td-ic tone-gold">${tsv('cal')}</span><div><b>${esc(r.business || 'Commerce')}</b><small>${esc([r.address, r.commune].filter(Boolean).join(', ') || r.agency || '')} · ${ordered(r)} TPE</small></div>${r.address || r.commune ? `<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" aria-label="Itinéraire">${tsv('map')}</a>` : ''}${tel ? `<a class="call" href="tel:${esc(tel)}" aria-label="Appeler">${tsv('phone')}</a>` : ''}</div>`; }).join('') + '</div>';
+}
+document.addEventListener('click', e => { const b = e.target.closest('#dashBody .wk [data-day]'); if (!b) return; hmDay = b.dataset.day; $$('#dashBody .wk button').forEach(x => x.classList.toggle('is-on', x === b)); $('#hmAg').innerHTML = agList(); });
 function taskActs(t){
   const r = t.r, tel = r ? dial(r.phone) : '', id = r ? esc(r.id) : '';
   const call = tel ? `<a href="tel:${esc(tel)}" class="is-main">${tsv('phone')}Appeler</a>` : '';
@@ -3948,7 +4016,6 @@ function taskActs(t){
   const map = r && (r.address || r.commune) ? `<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${tsv('map')}Itinéraire</a>` : '';
   const go = (act, lbl, main) => `<button type="button" data-go="${act}" data-id="${id}"${main ? ' class="is-main"' : ''}>${lbl}</button>`;
   switch (t.k) {
-    case 'rdv': case 'rdvsoon': return call + map + (call ? '' : go('open', 'Ouvrir', 1));
     case 'rdvlate': return call + go('open', 'Replanifier', !call);
     case 'relance': return call + go('open', 'Ouvrir', !call);
     case 'partial': return go('open', 'Installer', 1) + call.replace(' class="is-main"', '');
@@ -3971,14 +4038,33 @@ function renderGoal(){
   const c = $('.g-fg', g); c.style.setProperty('--o', 113.1); requestAnimationFrame(() => requestAnimationFrame(() => c.style.setProperty('--o', 113.1 * (1 - f))));
 }
 let undoT = null, lastHide = null;
+function heroCounts(){
+  const t = buildTasks(); return {rdv: rdvOn(ymd(Date.now())).length, relance: t.filter(x => x.g === 'relance').length, finir: t.filter(x => x.g !== 'relance').length};
+}
+function heroHtml(){
+  const c = heroCounts(), n = c.rdv + c.relance + c.finir;
+  const chip = (k, v, l) => `<a class="hm-chip${v ? '' : ' is-zero'}" href="#accueil" data-jump="${k}"><b data-hc="${k}">${v}</b><span>${l}</span></a>`;
+  return `<section class="hm-hero"><small>Votre journée</small><h2 id="hmTotal">${n ? `${n} chose${n > 1 ? 's' : ''} à faire` : 'Rien d’urgent'}</h2><p>${n ? 'Commencez par le haut : le plus urgent est en premier.' : 'Toutes vos demandes sont suivies. Bon travail !'}</p>
+    <div class="hm-chips">${chip('rdv', c.rdv, 'RDV aujourd’hui')}${chip('relance', c.relance, 'À relancer')}${chip('finir', c.finir, 'À terminer')}</div></section>`;
+}
+function syncHero(){ const c = heroCounts(), n = c.rdv + c.relance + c.finir; Object.entries(c).forEach(([k, v]) => { const el = $(`[data-hc="${k}"]`); if (el) { el.textContent = v; el.closest('.hm-chip').classList.toggle('is-zero', !v); } }); const h = $('#hmTotal'); if (h) h.textContent = n ? `${n} chose${n > 1 ? 's' : ''} à faire` : 'Rien d’urgent';
+  $$('#dashBody .hm-sec[data-g]').forEach(sec => { const left = $$('.td', sec).length, em = $('.hm-sh em', sec); if (em) em.textContent = left; if (!left) sec.remove(); });
+  if (!$('#dashBody .td')) { const w = $('#hmTasks'); if (w && !$('.hm-done', w)) w.innerHTML = `<div class="hm-done"><span>${tsv('check')}</span>Plus rien à relancer ni à terminer.</div>`; } }
 function renderHome(box){
   renderGoal();
   if (!advisor) { box.innerHTML = ''; return; }
   const tasks = buildTasks();
-  if (!tasks.length) { box.innerHTML = doneHtml(); return; }
-  box.innerHTML = `<div class="td-head"><h2>À faire maintenant</h2><span class="td-count" id="tdCount">${tasks.length}</span></div><p class="td-hint">Glissez → fait · ← demain</p>`
-    + `<ul class="td-list">${tasks.map((t, i) => `<li class="td" data-key="${esc(t.key)}" style="--i:${Math.min(i, 8)}"><div class="td-bg"><span class="l">${tsv('check')}Fait</span><span class="r">Demain${tsv('clock')}</span></div><div class="td-card tone-${t.tone}"><span class="td-ic">${tsv(t.ic)}</span><div class="td-main"><em class="td-tag">${esc(t.tag)}</em><b>${esc(t.name)}</b><small>${esc(t.sub || '')}</small></div><div class="td-act">${taskActs(t)}</div></div></li>`).join('')}</ul>`;
+  let coach = 0; try { coach = +localStorage.getItem('badr_tpe_coach') || 0; } catch (_) {}
+  let first = true, idx = 0;
+  const card = t => { const c = first && coach < 3; first = false; return `<li class="td${c ? ' coach' : ''}" data-key="${esc(t.key)}" style="--i:${Math.min(idx++, 8)}"><div class="td-bg"><span class="l">${tsv('check')}Fait</span><span class="r">Demain${tsv('clock')}</span></div><div class="td-card tone-${t.tone}"><span class="td-ic">${tsv(t.ic)}</span><div class="td-main"><b>${esc(t.name)}</b><span class="td-why">${esc(t.why)}</span><small>${esc(t.sub || '')}</small></div><div class="td-act">${taskActs(t)}</div></div></li>`; };
+  const secs = Object.entries(GROUPS).map(([g, [title, desc]]) => { const list = tasks.filter(t => t.g === g); if (!list.length) return '';
+    return `<section class="hm-sec" data-g="${g}" id="hm-${g}"><div class="hm-sh"><h3>${title}</h3><em>${list.length}</em></div><p class="hm-sd">${desc}</p>${first && coach < 3 ? `<p class="hm-tip">${tsv('open')}Glissez une carte vers la droite quand c’est fait, vers la gauche pour la reporter à demain.</p>` : ''}<ul class="td-list">${list.map(card).join('')}</ul></section>`; }).join('');
+  if (coach < 3 && tasks.length) { try { localStorage.setItem('badr_tpe_coach', String(coach + 1)); } catch (_) {} }
+  box.innerHTML = heroHtml()
+    + `<section class="hm-sec" id="hm-rdv"><div class="hm-sh"><h3>Rendez-vous</h3></div><p class="hm-sd">Installations prévues cette semaine. Touchez un jour.</p>${agendaHtml()}</section>`
+    + `<div id="hmTasks">${secs || `<div class="hm-sec"><div class="hm-done"><span>${tsv('check')}</span>Plus rien à relancer ni à terminer.</div></div>`}</div>`;
 }
+document.addEventListener('click', e => { const a = e.target.closest('#dashBody [data-jump]'); if (!a) return; e.preventDefault(); const sec = $('#hm-' + a.dataset.jump) || $('#hmTasks'); if (sec) sec.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start'}); });
 function goCard(id, act){
   const r = records.find(x => x.id === id); if (!r) return;
   openCards.add(id); regQuery = ''; regFilter = 'all'; showTrash = false; const rs = $('#regSearch'); if (rs) rs.value = '';
@@ -4003,9 +4089,7 @@ function hideTask(li, dir){
   lastHide = {key, prev};
   li.style.height = li.offsetHeight + 'px'; requestAnimationFrame(() => { li.classList.add('is-gone'); li.style.height = '0px'; });
   setTimeout(() => {
-    li.remove(); const left = $$('#dashBody .td').length, cnt = $('#tdCount');
-    if (cnt) { cnt.textContent = left; cnt.classList.add('bump'); setTimeout(() => cnt.classList.remove('bump'), 300); }
-    if (!left) $('#dashBody').innerHTML = doneHtml();
+    li.remove(); syncHero();
   }, 340);
   let u = $('#tdUndo'); if (!u) { u = document.createElement('div'); u.className = 'td-undo'; u.id = 'tdUndo'; u.setAttribute('role', 'status'); u.innerHTML = '<span></span><button type="button">Annuler</button>'; document.body.appendChild(u);
     $('button', u).addEventListener('click', () => { if (!lastHide) return; const s2 = homeState(); if (lastHide.prev) s2[lastHide.key] = lastHide.prev; else delete s2[lastHide.key]; homeSave(s2); lastHide = null; u.classList.remove('is-on'); renderDash(); }); }
