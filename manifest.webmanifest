@@ -59,9 +59,9 @@
       ]
     },
     {
-      "name": "Suivi",
-      "short_name": "Suivi",
-      "url": "./#suivi",
+      "name": "Tableau de bord",
+      "short_name": "Accueil",
+      "url": "./#accueil",
       "icons": [
         {
           "src": "icons/icon-192.png",
