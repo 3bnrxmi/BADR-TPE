@@ -1733,6 +1733,12 @@ body.is-reg .reg-aurora{display:none!important}
 body.is-reg .rv-intro{display:none!important}
 /* v70 — pendant/après l'impression : seulement l'imprimante et le reçu */
 body.is-reg .panel:has(#receipt:not([hidden])) #consentLabel,body.is-reg .panel:has(#receipt:not([hidden])) .wz-hint,body.is-reg .panel:has(#receipt:not([hidden])) #message{display:none!important}
+/* v72 — enregistrer : le contenu s'efface, le bouton glisse en haut, puis le reçu s'imprime */
+#leadForm.is-leaving>*:not(#submitBtn){opacity:0;transition:opacity .2s ease}
+#leadForm.is-printing #leadFields,#leadForm.is-printing #wzDots,#leadForm.is-printing #wzTitle,#leadForm.is-printing .wz-hint,#leadForm.is-printing #consentLabel,#leadForm.is-printing .wiz-nav,#leadForm.is-printing #message{display:none!important}
+body.is-reg .panel:has(#leadForm.is-printing){overflow-y:auto;overscroll-behavior:contain}
+body.is-reg .panel:has(#leadForm.is-printing) #leadForm{flex:none}
+#leadForm.is-printing #submitBtn{margin-top:6px}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2283,7 +2289,7 @@ const NEAREST_AGENCY = {
   'Mouzaïa': 'ALE 441 Mouzaïa', 'Chiffa': 'ALE 441 Mouzaïa', 'Aïn Romana': 'ALE 441 Mouzaïa',
   'Bougara': 'ALE 444 Bougara', 'Ouled Slama': 'ALE 444 Bougara'
 };
-const ACTIVITIES = ['Alimentation / Supérette','Pharmacie','Restaurant / Café','Habillement','Électronique / Téléphonie','Services','Autre commerce'];
+const ACTIVITIES = ["Alimentation générale / Supérette", "Grande surface / Hypermarché", "Boulangerie / Pâtisserie", "Boucherie / Volaillerie", "Fruits et légumes", "Produits laitiers / Fromagerie", "Confiserie / Épices / Torréfaction", "Restaurant / Fast-food", "Café / Salon de thé", "Pharmacie", "Parapharmacie / Cosmétique", "Clinique / Cabinet médical", "Opticien / Laboratoire", "Habillement / Prêt-à-porter", "Chaussures / Maroquinerie", "Bijouterie / Horlogerie", "Électronique / Téléphonie", "Électroménager / Meubles", "Informatique / Bureautique", "Quincaillerie / Matériaux de construction", "Peinture / Sanitaire / Électricité", "Librairie / Papeterie", "Jouets / Articles de sport", "Pièces auto / Garage", "Station-service", "Matériel agricole / Agrofourniture", "Aliments de bétail / Vétérinaire", "Pépinière / Jardinerie", "Hôtel / Hébergement", "Agence de voyage / Transport", "Coiffure / Esthétique", "Pressing / Couture", "Auto-école / Formation", "Services", "Autre commerce"];
 const FIELD_NAMES = {business: 'Raison sociale', lastName: 'Nom', firstName: 'Prénom', phone: 'Téléphone mobile', email: 'Adresse e-mail', wilaya: 'Wilaya', commune: 'Commune', address: 'Adresse du commerce', activity: 'Secteur d’activité', hasAccount: 'Compte BADR', accountAgency: 'Agence du compte', agency: 'Agence BADR', consent: 'case de consentement'};
 
 /* =========================================================
@@ -2607,7 +2613,7 @@ syncHeader();
    ========================================================= */
 const wilayaOptions = sel => '<option value="">Choisir une wilaya…</option>' + WILAYAS.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${c} — ${esc(n)}</option>`).join('');
 const agencyOptions = (sel, near) => '<option value="">Choisir une agence…</option>' + AGENCIES.map(a => `<option value="${esc(a)}"${a === sel ? ' selected' : ''}>${esc(a)}${a === near ? ' · la plus proche' : ''}</option>`).join('');
-const activityOptions = sel => '<option value="">Choisir…</option>' + ACTIVITIES.map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
+const activityOptions = sel => '<option value="">Choisir…</option>' + (sel && !ACTIVITIES.includes(sel) ? [sel].concat(ACTIVITIES) : ACTIVITIES).map(a => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
 const HINTS = {};   // formulaire agents : pas d’aide sous les champs
 function fieldsHtml(p, r = {}){
   const id = n => p + n;
@@ -2620,7 +2626,7 @@ function fieldsHtml(p, r = {}){
   return `
   <div class="step-group" data-step="1">
     <div class="fcell full">${lbl('business', 'shop', 'Raison sociale')}${input('business', 'maxlength="120" placeholder="Nom du commerce…" autocomplete="organization"', r.business)}${hint('business')}</div>
-    <div class="fcell">${lbl('activity', 'chart', 'Secteur d’activité')}<select class="control" id="${id('activity')}" name="activity" data-combo="plain">${activityOptions(r.activity || '')}</select></div>
+    <div class="fcell">${lbl('activity', 'chart', 'Secteur d’activité')}<select class="control" id="${id('activity')}" name="activity" data-combo="search" data-search-placeholder="Rechercher une activité…">${activityOptions(r.activity || '')}</select></div>
     <div class="fcell">${lbl('quantity', 'terminal', 'Nombre de TPE')}<div class="stepper">
       <button type="button" data-step="-1" aria-label="Diminuer le nombre de TPE"${qty <= QTY_MIN ? ' disabled' : ''}>−</button>
       <input id="${id('quantity')}" name="quantity" type="number" min="${QTY_MIN}" max="${QTY_MAX}" step="1" value="${qty}" inputmode="numeric">
@@ -3055,7 +3061,7 @@ let printRun = 0, receiptShown = false, feedAnims = [], saving = false;
 function printerStatus(text, ref = ''){ psText.textContent = text; psRef.textContent = ref; live.textContent = text + (ref ? ' ' + ref : ''); }
 function stopFeed(){ feedAnims.forEach(a => a.cancel()); feedAnims = []; feed.style.height = ''; paper.style.transform = ''; }
 function resetPrinter(){
-  printRun++; receiptShown = false; stopFeed(); form.classList.remove('is-printed');
+  printRun++; receiptShown = false; stopFeed(); form.classList.remove('is-printed', 'is-printing', 'is-leaving');
   receipt.hidden = true; receiptActions.hidden = true; live.textContent = '';
   submitBtn.classList.remove('is-printer', 'is-complete'); submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy');
 }
@@ -3134,6 +3140,11 @@ async function submitLead(){
   if (invalid.length) { setMessage(invalidMessage(invalid), 'error'); return; }
   saving = true; setMessage(''); resetPrinter();
   const run = printRun;
+  if (!reduceMotion()) { form.classList.add('is-leaving'); await wait(220); }
+  const y0 = submitBtn.getBoundingClientRect().top;
+  form.classList.remove('is-leaving'); form.classList.add('is-printing');
+  const dy = y0 - submitBtn.getBoundingClientRect().top;
+  if (dy && !reduceMotion() && submitBtn.animate) await new Promise(res => { const a = submitBtn.animate([{transform: `translateY(${dy}px)`}, {transform: 'none'}], {duration: 560, easing: 'cubic-bezier(.22,.9,.25,1)'}); a.onfinish = a.oncancel = res; });
   submitBtn.classList.add('is-printer'); submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true');
   printerStatus('Enregistrement de la demande…');
   const data = readForm(form), now = nowFr();
@@ -3141,7 +3152,7 @@ async function submitLead(){
   const rec = Object.assign({}, data, {consent: $('#consent').checked, source: 'Site BADR TPE', id, createdAt: now, updatedAt: now, history: [{date: now, action: 'Création', after: Object.assign({}, data)}]});
   try {
     await storageReady();
-    await Promise.all([saveRecords(records.concat(rec)), wait(reduceMotion() ? 0 : 650)]);
+    await Promise.all([saveRecords(records.concat(rec)), wait(reduceMotion() ? 0 : 500)]);
     resetLeadForm();
     renderRecords();
     if (run === printRun) printReceipt(rec);
