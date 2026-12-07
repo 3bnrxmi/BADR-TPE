@@ -1623,6 +1623,8 @@ body.is-adv .top,body.is-adv .site-footer,body.is-adv .skip-link{display:none!im
 .adv-view #localRegister{margin-top:0;padding-top:0}
 @media (max-width:380px){.adv-lock span{display:none}.adv-lock{padding:0 11px}}
 .adv-txt h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+/* v66 — pas de pied de page sur la page d'inscription */
+body.is-reg .site-footer{display:none!important}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -2344,6 +2346,7 @@ function renderView(scrollTop){
   const reg = !adv && (isRegistration() || isAdvisorHash());
   homeView.hidden = adv || reg; registrationView.hidden = !reg; advisorView.hidden = !adv;
   document.body.classList.toggle('is-adv', adv);
+  document.body.classList.toggle('is-reg', reg);
   navToggle.textContent = reg ? 'Accueil' : 'Demander un TPE';
   navToggle.href = reg ? '#accueil' : '#registrationView';
   if (scrollTop) window.scrollTo(0, 0);
