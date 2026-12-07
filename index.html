@@ -1731,6 +1731,8 @@ body.is-reg .reg-aurora{display:none!important}
 #leadForm .seg label input:checked+span{background:#fff!important;color:#065f46!important;box-shadow:0 1px 3px rgba(0,0,0,.14)!important}
 #leadForm .seg label{flex:1;padding:0!important}
 body.is-reg .rv-intro{display:none!important}
+/* v70 — pendant/après l'impression : seulement l'imprimante et le reçu */
+body.is-reg .panel:has(#receipt:not([hidden])) #consentLabel,body.is-reg .panel:has(#receipt:not([hidden])) .wz-hint,body.is-reg .panel:has(#receipt:not([hidden])) #message{display:none!important}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
