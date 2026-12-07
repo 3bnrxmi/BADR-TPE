@@ -1815,23 +1815,8 @@ body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
 .hm-done svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.hm-hero,.hm-hero::before,.td.coach .td-card,.td.coach .td-bg,.ag-in,.hm-done{animation:none!important}}
 
-/* ===== v80 : barre « liquide » ===== */
-.tabbar{background:transparent!important;box-shadow:none!important}
-.tb-bg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none;filter:drop-shadow(0 -5px 10px rgba(0,40,25,.16))}
-.tb-bg path{fill:var(--bar)}
-.tb-ind{transition:none!important}
-.tb-ind i{top:-25px!important;width:50px!important;height:50px!important;margin-left:-25px!important;border:0!important;box-shadow:0 10px 18px -8px rgba(0,40,25,.55)!important;transition:transform .2s cubic-bezier(.5,0,.75,0)!important}
-.tb-ind i::before,.tb-ind i::after{display:none!important}
-.tb-ind.is-gold i{box-shadow:0 10px 20px -8px rgba(150,105,0,.7),0 0 18px -6px rgba(231,196,88,.8)!important}
-.tb-ind.is-out i{transform:translateY(16px) scale(0)}
-.tb-ind.is-pop i{animation:tbDrop .55s cubic-bezier(.3,1.6,.5,1) both!important}
-@keyframes tbDrop{0%{transform:translateY(26px) scale(.15)}55%{transform:translateY(-4px) scale(1.08)}100%{transform:none}}
-.tab.is-on svg{transition:none!important;animation:tbIconIn .45s cubic-bezier(.3,1.5,.5,1) .3s both!important}
-@keyframes tbIconIn{from{opacity:0;transform:translateY(var(--lift,-22.4px)) scale(.3)}to{opacity:1;transform:translateY(var(--lift,-22.4px)) scale(1.06)}}
-.tb-bg rect{fill:var(--ring)}
 body.is-app .adv-view,body.is-app .app-view{padding-bottom:calc(var(--tabbar) + 44px)!important}
-@keyframes tbDraw{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.tb-ind.is-pop i,.tab.is-on.drawn svg *{animation:none!important}}
+html,body.is-app{overflow-x:clip}
 #suiviView .dash-bar .app-bar-sub{text-transform:none}
 .td-done .btn{white-space:nowrap;padding:0 22px}
 .td-done .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -2283,7 +2268,7 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
       
     </div>
     <p class="pf-note">Les fiches sont enregistrées uniquement sur cet appareil, sans synchronisation. Pensez à sauvegarder régulièrement. L’historique des modifications est conservé dans chaque fiche.</p>
-    <p class="pf-ver">BADR · TPE — version v81</p>
+    <p class="pf-ver">BADR · TPE — version v82</p>
   </div>
 </section>
 </main>
@@ -2585,7 +2570,7 @@ function renderView(scrollTop){
   homeView.hidden = true; registrationView.hidden = t !== 'new'; advisorView.hidden = t !== 'req'; suiviView.hidden = t !== 'trk' && t !== 'sta'; suiviView.classList.toggle('is-stats', t === 'sta'); profilView.hidden = t !== 'pro';
   document.body.classList.add('is-app');
   document.body.classList.toggle('is-reg', t === 'new'); document.body.classList.toggle('is-adv', t === 'req');
-  { const ix = $$('#tabbar .tab').findIndex(a => a.dataset.tab === t); if (ix > -1) tbGo(ix, t === 'new'); }
+  { const tabs = $$('#tabbar .tab'), ix = tabs.findIndex(a => a.dataset.tab === t), ind = $('#tbInd'); if (ind) ind.classList.toggle('is-gold', t === 'new'); if (ind && ix > -1) { const prev = ind.style.getPropertyValue('--i'); ind.style.setProperty('--i', ix); if (prev !== '' && prev != ix) { ind.classList.remove('pop'); void ind.offsetWidth; ind.classList.add('pop'); } } }
   $$('#tabbar .tab').forEach(a => { const on = a.dataset.tab === t; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $$('.lock-pane').forEach(p => { p.hidden = adv; });
   if ((t === 'trk' || t === 'sta') && window.__appReady) renderDash();
@@ -2595,35 +2580,6 @@ function renderView(scrollTop){
   if (scrollTop) window.scrollTo(0, 0);
 }
 
-/* Barre de navigation « liquide » : creux animé + bulle qui jaillit */
-var tbIx = null, tbT = 0, tbRaf = 0, tbCur = null;
-var TB_D = 34, TB_HW = 50;
-function tbSvg(){
-  let svg = $('#tabbar .tb-bg'); if (svg) return svg;
-  const NS = 'http://www.w3.org/2000/svg', nav = $('#tabbar');
-  svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'tb-bg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'none');
-  svg.appendChild(document.createElementNS(NS, 'rect')); svg.appendChild(document.createElementNS(NS, 'path')); nav.insertBefore(svg, nav.firstChild);
-  addEventListener('resize', () => { if (tbIx != null) tbValley(tbCx(tbIx), TB_D, TB_HW); });
-  return svg;
-}
-function tbCx(ix){ return ($('#tabbar').clientWidth / 5) * (ix + .5); }
-function tbValley(cx, d, hw){
-  const svg = tbSvg(), nav = $('#tabbar'), W = nav.clientWidth, H = nav.clientHeight;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); tbCur = cx; const rc = $('rect', svg); rc.setAttribute('width', W); rc.setAttribute('height', H);
-  $('path', svg).setAttribute('d', `M0 0H${(cx - hw).toFixed(1)}C${(cx - hw * .42).toFixed(1)} 0 ${(cx - hw * .52).toFixed(1)} ${d.toFixed(1)} ${cx.toFixed(1)} ${d.toFixed(1)}C${(cx + hw * .52).toFixed(1)} ${d.toFixed(1)} ${(cx + hw * .42).toFixed(1)} 0 ${(cx + hw).toFixed(1)} 0H${W}V${H}H0Z`);
-}
-function tbGo(ix, gold){
-  const ind = $('#tbInd'); if (!ind) return;
-  const draw = () => $$('#tabbar .tab').forEach((a, i) => { a.classList.remove('drawn'); if (i === ix) { void a.offsetWidth; a.classList.add('drawn'); } });
-  if (tbIx == null || reduceMotion() || !$('#tabbar').clientWidth) { tbIx = ix; ind.style.setProperty('--i', ix); ind.classList.toggle('is-gold', gold); tbValley(tbCx(ix), TB_D, TB_HW); return; }
-  if (ix === tbIx) { ind.classList.toggle('is-gold', gold); return; }
-  const from = tbCur == null ? tbCx(tbIx) : tbCur, to = tbCx(ix), t0 = performance.now(), dur = 520; tbIx = ix;
-  ind.classList.remove('is-pop'); ind.classList.add('is-out');
-  cancelAnimationFrame(tbRaf);
-  (function step(now){ const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, w = Math.sin(Math.PI * k);
-    tbValley(from + (to - from) * e, TB_D * (1 - .55 * w), TB_HW * (1 + .35 * w)); if (k < 1) tbRaf = requestAnimationFrame(step); })(t0);
-  clearTimeout(tbT); tbT = setTimeout(() => { ind.style.setProperty('--i', ix); ind.classList.toggle('is-gold', gold); ind.classList.remove('is-out'); void ind.offsetWidth; ind.classList.add('is-pop'); draw(); }, 330);
-}
 addEventListener('hashchange', () => renderView(true));
 addEventListener('pageshow', () => renderView(false));
 renderView(false);
