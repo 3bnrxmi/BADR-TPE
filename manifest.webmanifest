@@ -2,7 +2,7 @@
   "id": "./",
   "name": "BADR · TPE — Terminal de Paiement Électronique",
   "short_name": "BADR TPE",
-  "description": "Demande de terminal de paiement BADR : location gratuite, 0 DZD de commission sur les paiements par carte.",
+  "description": "Application BADR TPE : saisie des demandes de terminal de paiement et suivi des installations (agents BADR Blida).",
   "lang": "fr-DZ",
   "dir": "ltr",
   "start_url": "./",
@@ -37,9 +37,31 @@
   ],
   "shortcuts": [
     {
-      "name": "Demander un TPE",
-      "short_name": "Demande",
-      "url": "./#registrationView",
+      "name": "Nouvelle demande",
+      "short_name": "Nouvelle",
+      "url": "./#nouvelle",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Demandes",
+      "short_name": "Demandes",
+      "url": "./#demandes",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Suivi",
+      "short_name": "Suivi",
+      "url": "./#suivi",
       "icons": [
         {
           "src": "icons/icon-192.png",
