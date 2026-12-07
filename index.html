@@ -1758,6 +1758,96 @@ body.is-app{--tabbar:calc(64px + env(safe-area-inset-bottom));background:#fff}
 .tab.is-on span{transform:translateY(5px);font-weight:700}
 .tb-ind i{background-color:var(--bar)}
 .tb-ind.is-gold i{background-color:#c99a1e;box-shadow:0 6px 14px -6px rgba(90,60,0,.55) inset,0 0 18px -4px rgba(201,154,30,.7)}
+
+/* ===== v78 : nettoyage + Accueil « À faire maintenant » ===== */
+#suiviBody,.wz-hint,#advLock,.fab-export,.ccard-mini{display:none!important}
+#suiviView .dash-bar .app-bar-sub{text-transform:none}
+.td-done .btn{white-space:nowrap;padding:0 22px}
+.td-done .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.reg-more-in>.reg-row{margin-top:8px}
+#suiviView:not(.is-stats) .dash-bar .reg-bar-logo{display:none}
+#suiviView.is-stats .goal{display:none}
+.goal{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;text-decoration:none;color:#065f46;-webkit-tap-highlight-color:transparent}
+.goal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.goal circle{fill:none;stroke-width:5;stroke-linecap:round}
+.goal .g-bg{stroke:#e8efeb}
+.goal .g-fg{stroke:url(#goalGrad);stroke-dasharray:113.1;stroke-dashoffset:var(--o,113.1);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.25,1) .2s}
+.goal b{font-size:15px;font-weight:800;line-height:1;text-align:center}
+.goal b small{display:block;font-size:9.5px;font-weight:700;color:#7b8580;margin-top:2px}
+.goal.is-hit .g-fg{stroke:#c99a1e}
+.goal.is-hit{animation:goalHit 1.6s ease-in-out .9s 2}
+@keyframes goalHit{50%{transform:scale(1.12)}}
+.td-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
+.td-head h2{margin:0;font-size:19px;font-weight:800;color:#101413;letter-spacing:-.2px}
+.td-count{min-width:30px;height:26px;padding:0 9px;border-radius:13px;background:#0b6b4a;color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center;transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
+.td-count.bump{transform:scale(1.3)}
+.td-hint{margin:-6px 2px 12px;font-size:12px;color:#9aa4a0}
+.td-list{list-style:none;margin:0;padding:0;perspective:900px}
+.td{position:relative;margin:0 0 10px;border-radius:20px;animation:tdIn .7s cubic-bezier(.2,.9,.25,1.12) both;animation-delay:calc(var(--i,0)*75ms);transform-origin:50% 0}
+@keyframes tdIn{from{opacity:0;transform:translateY(46px) rotateX(-38deg) scale(.92)}to{opacity:1;transform:none}}
+.td.is-gone{transition:height .32s cubic-bezier(.65,0,.35,1),margin .32s,opacity .2s;opacity:0;margin-bottom:0}
+.td-bg{position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:800;font-size:14px;color:#fff;background:#12805a;overflow:hidden}
+.td-bg.is-left{background:#c99a1e}
+.td-bg span{display:flex;align-items:center;gap:8px;opacity:var(--p,0);transform:scale(calc(.7 + var(--p,0)*.35))}
+.td-bg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.td-bg .r{margin-left:auto}
+.td-bg:not(.is-left) .r,.td-bg.is-left .l{display:none}
+.td-card{position:relative;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:14px 14px 12px;border-radius:20px;background:#fff;border:1px solid #e6ece9;box-shadow:0 10px 24px -18px rgba(0,50,30,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.td-card.is-back{transition:transform .5s cubic-bezier(.34,1.5,.5,1)}
+.td-card.is-fly{transition:transform .38s cubic-bezier(.5,0,.75,0),opacity .38s}
+.td-ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tb);color:var(--tc)}
+.td-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.td-main{min-width:0}
+.td-tag{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.2px;color:var(--tc);text-transform:uppercase}
+.td-main b{display:block;font-size:16px;font-weight:800;color:#101413;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-main small{display:block;font-size:12.5px;color:#7b8580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-act{grid-column:2;display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.td-act a,.td-act button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;border:1px solid #dfe7e3;background:#f6faf8;color:#065f46;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.td-act a:active,.td-act button:active{transform:scale(.94)}
+.td-act .is-main{background:#0b6b4a;border-color:#0b6b4a;color:#fff}
+.td-act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tone-gold{--tb:#fbf3dc;--tc:#9a6f00}.tone-red{--tb:#fdecec;--tc:#c0392b}.tone-blue{--tb:#e9eefc;--tc:#3e5bc0}.tone-grey{--tb:#eef2f0;--tc:#5d6763}.tone-green{--tb:#e3f3ea;--tc:#0b6b4a}
+.td-done{position:relative;text-align:center;padding:34px 20px 26px;border-radius:24px;background:linear-gradient(160deg,#f3faf6,#fff);border:1px solid #e3ece7;overflow:hidden;animation:tdIn .7s cubic-bezier(.2,.9,.25,1.12) both}
+.td-done .ok{position:relative;width:84px;height:84px;margin:0 auto 14px}
+.td-done .ok svg{width:100%;height:100%}
+.td-done .ok circle{fill:#0b6b4a;transform-origin:50% 50%;animation:okPop .6s cubic-bezier(.34,1.6,.5,1) both}
+.td-done .ok path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw .45s ease-out .45s forwards}
+@keyframes okPop{from{transform:scale(0)}}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+.td-done .cf{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:2px;background:var(--c);opacity:0;animation:cf 1.1s cubic-bezier(.15,.7,.3,1) .35s both}
+@keyframes cf{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1*var(--d))) rotate(220deg) scale(.4)}}
+.td-done h3{margin:0;font-size:20px;font-weight:800;color:#101413}
+.td-done p{margin:6px 0 18px;color:#7b8580;font-size:14px}
+.td-done .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.td-undo{position:fixed;left:50%;bottom:calc(var(--tabbar,64px) + 46px);z-index:80;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border-radius:16px;background:#101413;color:#fff;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.5,.5,1),opacity .25s}
+.td-undo.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.td-undo button{height:32px;padding:0 12px;border:0;border-radius:10px;background:#c99a1e;color:#101413;font:inherit;font-weight:800;cursor:pointer}
+.lock-mini{border:0!important;background:linear-gradient(160deg,#0b6b4a,#064e36)!important;color:#fff;padding:22px!important;border-radius:22px!important;animation:tdIn .7s cubic-bezier(.2,.9,.25,1.12) both}
+.lock-mini p{color:rgba(255,255,255,.85)!important;font-size:15px}
+.lock-mini .btn{background:#fff!important;color:#065f46!important}
+.ccard.is-flash{animation:cardFlash 1.4s ease}
+@keyframes cardFlash{20%{box-shadow:0 0 0 4px rgba(201,154,30,.55)}}
+.reg-top{display:flex;gap:8px;align-items:stretch}
+.reg-top .reg-search{flex:1;margin:0!important}
+.reg-fbtn{position:relative;flex:none;width:52px;border-radius:14px;border:1px solid #dfe7e3;background:#fff;color:#065f46;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
+.reg-fbtn:active{transform:scale(.92)}
+.reg-fbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;transition:transform .4s cubic-bezier(.34,1.5,.5,1)}
+.reg-fbtn[aria-expanded="true"]{background:#0b6b4a;color:#fff;border-color:#0b6b4a}
+.reg-fbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.reg-fdot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#c99a1e;box-shadow:0 0 0 2px #fff}
+.reg-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.65,0,.35,1)}
+.reg-more.is-open{grid-template-rows:1fr}
+.reg-more-in{overflow:hidden;min-height:0}
+.reg-more.is-open.is-done .reg-more-in{overflow:visible}
+.reg-more-in>*{transform:translateY(-8px);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.reg-more.is-open .reg-more-in>*{transform:none;opacity:1}
+.reg-more-in>.reg-row:first-child{margin-top:10px}
+.pf-note{margin:18px 4px 0;font-size:12.5px;line-height:1.5;color:#8a9490}
+.vt-f{animation:vtF .45s cubic-bezier(.2,.9,.25,1) both}.vt-b{animation:vtB .45s cubic-bezier(.2,.9,.25,1) both}
+@keyframes vtF{from{opacity:0;transform:translateX(34px)}}
+@keyframes vtB{from{opacity:0;transform:translateX(-34px)}}
+@media (prefers-reduced-motion:reduce){.td,.td-done,.lock-mini,.vt-f,.vt-b,.td-done .cf,.td-done .ok circle{animation:none!important}.td-done .ok path{animation:none;stroke-dashoffset:0}}
+
 #suiviView:not(.is-stats) .dash-range{display:none}
 #suiviView.is-stats #suiviBody,#suiviView.is-stats .lock-mini{display:none!important}
 .dash-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin:14px 0 0;padding:14px 16px;border:1px solid #e3e9e6;border-radius:16px;background:#f6faf8;color:#065f46;font:inherit;font-weight:700;font-size:14.5px;text-decoration:none}
@@ -2083,7 +2173,7 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
   </div>
   <section class="requests" id="localRegister" hidden aria-label="Demandes enregistrées">
     <div class="reg-tools" id="regTools">
-      <label class="reg-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Rechercher</span><input type="search" id="regSearch" placeholder="Nom, téléphone, réf., commune…" autocomplete="off" spellcheck="false"></label>
+      <div class="reg-top"><label class="reg-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Rechercher</span><input type="search" id="regSearch" placeholder="Nom, téléphone, réf., commune…" autocomplete="off" spellcheck="false"></label><button type="button" class="reg-fbtn" id="regFilterBtn" aria-expanded="false" aria-controls="regMore" aria-label="Filtres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="reg-fdot" id="regFdot" hidden></span></button></div><div class="reg-more" id="regMore"><div class="reg-more-in">
       <div class="reg-row">
         <div class="reg-sel"><span class="sr-only" id="regAgencyL">Agence</span><select id="regAgency" data-combo="plain" aria-labelledby="regAgencyL"><option value="all" selected>Toutes les agences</option><option value="AFI 425 Blida">AFI 425 Blida</option><option value="ALE 426 Blida">ALE 426 Blida</option><option value="ALE 427 Ouled Yaïch">ALE 427 Ouled Yaïch</option><option value="ALE 428 Meftah">ALE 428 Meftah</option><option value="ALE 429 Boufarik">ALE 429 Boufarik</option><option value="ALE 430 Bouinan">ALE 430 Bouinan</option><option value="ALE 435 El Affroun">ALE 435 El Affroun</option><option value="ALE 436 Larbaa">ALE 436 Larbaa</option><option value="ALE 441 Mouzaïa">ALE 441 Mouzaïa</option><option value="ALE 444 Bougara">ALE 444 Bougara</option><option value="ALE 447 Blida">ALE 447 Blida</option></select></div>
         <div class="reg-sel"><span class="sr-only" id="regSortL">Trier</span><select id="regSort" data-combo="plain" aria-labelledby="regSortL"><option value="new">Plus récentes</option><option value="old">Plus anciennes</option><option value="wait">Plus de TPE en attente</option><option value="rdv">RDV le plus proche</option></select></div>
@@ -2091,21 +2181,20 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
       <div class="reg-row reg-row--btns">
         <button type="button" class="tool-btn" id="regFold"><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg><span>Tout ouvrir</span></button>
         <button type="button" class="tool-btn" id="regTrash" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Corbeille</span><b id="trashCount">0</b></button>
-      </div>
+      </div></div></div>
     </div>
     <div class="reg-summary" id="regSummary" role="group" aria-label="Filtrer par statut"></div>
     <div class="cards" id="recordsBody"></div>
-    <p class="note">L’historique des modifications est conservé dans chaque fiche. Les données sont enregistrées uniquement dans le navigateur de cet appareil et ne sont pas synchronisées entre les appareils.</p>
   </section>
   </div>
 </section>
 <section class="app-view dash" id="suiviView" hidden aria-labelledby="dashTitle">
-  <header class="app-bar dash-bar"><div><span class="app-bar-sub" id="dashHello">Bonjour</span><h1 id="dashTitle">Tableau de bord</h1></div><span class="reg-bar-logo"><img data-logo width="34" height="34" alt="BADR" decoding="async"></span></header>
+  <header class="app-bar dash-bar"><div><span class="app-bar-sub" id="dashHello">Bonjour</span><h1 id="dashTitle">Tableau de bord</h1></div><a class="goal" id="goalRing" href="#statistiques" aria-label="Objectif du mois"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12805a"/><stop offset="1" stop-color="#0b6b4a"/></linearGradient></defs><circle class="g-bg" cx="22" cy="22" r="18"/><circle class="g-fg" cx="22" cy="22" r="18"/></svg><b id="goalTxt">0<small>/20</small></b></a><span class="reg-bar-logo"><img data-logo width="34" height="34" alt="BADR" decoding="async"></span></header>
   <div class="app-main" id="dashMain">
     <div class="dash-range" role="tablist" aria-label="Période"><button type="button" data-range="7">7 j</button><button type="button" data-range="30" class="is-on">30 j</button><button type="button" data-range="90">90 j</button><button type="button" data-range="0">Tout</button></div>
     <div id="dashBody"></div>
     <div id="suiviBody"></div>
-    <div class="lock-pane lock-mini" hidden><p>Déverrouillez l’espace conseiller pour voir le détail des rendez-vous et des retards.</p><button type="button" class="btn lock-open">Déverrouiller</button></div>
+    <div class="lock-pane lock-mini" hidden><p>Vos priorités du jour s’affichent après déverrouillage de l’espace conseiller.</p><button type="button" class="btn lock-open">Déverrouiller</button></div>
   </div>
 </section>
 <section class="app-view" id="profilView" hidden aria-labelledby="profilTitle">
@@ -2113,15 +2202,17 @@ body.is-app .reg-back.is-hidden{visibility:hidden}
   <div class="app-main">
     <div class="pf-card"><span class="pf-avatar" id="pfAvatar">?</span><div class="pf-id"><b id="pfName">Agent BADR</b><small id="pfAgency">Agence non renseignée</small></div></div>
     <div class="pf-group">
+      <label class="pf-field"><span>Objectif mensuel · TPE installés</span><input class="control" id="pfGoal" type="number" inputmode="numeric" min="1" max="999" placeholder="20"></label>
       <label class="pf-field"><span>Nom de l’agent</span><input class="control" id="pfNameInput" maxlength="60" placeholder="Prénom Nom" autocomplete="name"></label>
       <div class="pf-field"><span id="pfAgL">Agence de rattachement</span><select id="pfAgencySel" data-combo="plain" aria-labelledby="pfAgL"><option value="">Choisir…</option><option value="AFI 425 Blida">AFI 425 Blida</option><option value="ALE 426 Blida">ALE 426 Blida</option><option value="ALE 427 Ouled Yaïch">ALE 427 Ouled Yaïch</option><option value="ALE 428 Meftah">ALE 428 Meftah</option><option value="ALE 429 Boufarik">ALE 429 Boufarik</option><option value="ALE 430 Bouinan">ALE 430 Bouinan</option><option value="ALE 435 El Affroun">ALE 435 El Affroun</option><option value="ALE 436 Larbaa">ALE 436 Larbaa</option><option value="ALE 441 Mouzaïa">ALE 441 Mouzaïa</option><option value="ALE 444 Bougara">ALE 444 Bougara</option><option value="ALE 447 Blida">ALE 447 Blida</option></select></div>
     </div>
     <div class="pf-list">
       <button type="button" class="pf-row" id="pfLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Espace conseiller</b><small id="pfLockState">Verrouillé</small></span><i>›</i></button>
       <button type="button" class="pf-row" id="pfExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span><b>Exporter et sauvegarder</b><small>Excel, texte, sauvegarde de l’appareil</small></span><i>›</i></button>
-      <a class="pf-row" href="./site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Site vitrine BADR TPE</b><small>Présentation commerciale (archivée)</small></span><i>↗</i></a>
+      
     </div>
-    <p class="pf-ver">BADR · TPE — version v77</p>
+    <p class="pf-note">Les fiches sont enregistrées uniquement sur cet appareil, sans synchronisation. Pensez à sauvegarder régulièrement. L’historique des modifications est conservé dans chaque fiche.</p>
+    <p class="pf-ver">BADR · TPE — version v78</p>
   </div>
 </section>
 </main>
@@ -2415,8 +2506,11 @@ const currentTab = () => ROUTES[location.hash] || 'trk';
 const isRegistration = () => currentTab() === 'new';
 const advisorView = $('#advisorView'), suiviView = $('#suiviView'), profilView = $('#profilView');
 const isAdvisorHash = () => currentTab() === 'req';
+const TAB_ORDER = ['trk', 'sta', 'new', 'req', 'pro']; let lastTab = null;
 function renderView(scrollTop){
   const t = currentTab(), adv = typeof advisor !== 'undefined' && advisor;
+  if (lastTab !== null && lastTab !== t && !reduceMotion()) { const v = {trk: suiviView, sta: suiviView, new: registrationView, req: advisorView, pro: profilView}[t]; if (v) { v.classList.remove('vt-f', 'vt-b'); void v.offsetWidth; v.classList.add(TAB_ORDER.indexOf(t) > TAB_ORDER.indexOf(lastTab) ? 'vt-f' : 'vt-b'); setTimeout(() => v.classList.remove('vt-f', 'vt-b'), 500); } }
+  lastTab = t;
   homeView.hidden = true; registrationView.hidden = t !== 'new'; advisorView.hidden = t !== 'req'; suiviView.hidden = t !== 'trk' && t !== 'sta'; suiviView.classList.toggle('is-stats', t === 'sta'); profilView.hidden = t !== 'pro';
   document.body.classList.add('is-app');
   document.body.classList.toggle('is-reg', t === 'new'); document.body.classList.toggle('is-adv', t === 'req');
@@ -3257,20 +3351,20 @@ function sorted(list){
 const viewList = () => sorted(liveRecs().filter(matches).filter(r => regFilter === 'all' || (regFilter === 'installed') === isInstalled(r)));
 const dial = p => str(p).replace(/[^+0-9]/g, '');
 function cardHead(r){
-  const st0 = isInstalled(r) ? `<span class="status status--done">${icon('check')}TPE installé</span>`
+  const st0 = isInstalled(r) ? `<span class="status status--done">${icon('check')}Installé · ${ordered(r)}/${ordered(r)}</span>`
     : isPartial(r) ? `<span class="status status--part"><i></i>Partiel · ${instCount(r)}/${ordered(r)}</span>`
-    : `<span class="status status--wait"><i></i>En cours</span>`;
+    : `<span class="status status--wait"><i></i>En cours · 0/${ordered(r)}</span>`;
   const st = r.deletedAt ? st0 : `<button type="button" class="status-btn" data-track aria-label="Voir le suivi de ${esc(r.business || 'la demande')}">${st0}<span class="status-go">Suivi${CHEV}</span></button>`;
   const open = r.id === editingId || openCards.has(r.id);
   const age = Date.now() - created(r), late = !isInstalled(r) && age > LATE_DAYS * DAY, rt = rdvTime(r);
   const rdvLate = !isInstalled(r) && !isNaN(rt) && rt < Date.now();
   const badges = r.deletedAt ? `<span class="tag tag--trash">Supprimée ${esc(ageLabel(Date.now() - r.deletedAt))} · effacée dans ${Math.max(0, TRASH_DAYS - Math.floor((Date.now() - r.deletedAt) / DAY))} j</span>`
     : `<span class="tag${late ? ' tag--late' : ''}" title="Demande reçue le ${esc(r.createdAt || '')}">${icon('calendar')}${esc(ageLabel(age))}</span>`
-    + (!isInstalled(r) && stageOf(r) !== 'new' ? `<span class="tag tag--stage">${stageOf(r) === 'called' ? icon('phone') + 'Client appelé' : icon('check') + 'RDV fixé'}</span>` : '')
+    + (!isInstalled(r) && stageOf(r) !== 'new' && !(stageOf(r) === 'rdv' && r.rdvDate) ? `<span class="tag tag--stage">${stageOf(r) === 'called' ? icon('phone') + 'Client appelé' : icon('check') + 'RDV fixé'}</span>` : '')
     + (!isInstalled(r) && r.rdvDate ? `<span class="tag${rdvLate ? ' tag--late' : ' tag--rdv'}">${rdvLate ? 'RDV dépassé · ' : 'RDV · '}${esc(rdvFr(r))}</span>` : '');
   const mini = `<div class="ccard-tags">${badges}</div><div class="ccard-mini" aria-hidden="true"><span><b>${instCount(r)}</b>/${ordered(r)} TPE installés</span><i style="--p:${instCount(r) / ordered(r)}"></i></div>`;
   const tog = r.id === editingId ? '' : `<button type="button" class="ccard-toggle" data-toggle-card aria-expanded="${open}" aria-label="${open ? 'Réduire' : 'Ouvrir'} la fiche ${esc(r.business || '')}">${CHEV}</button>`;
-  return `<div class="ccard-head"${r.id === editingId ? '' : ' data-head'}>${tog}<div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)} · ${esc(r.createdAt || '—')}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}${mini}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
+  return `<div class="ccard-head"${r.id === editingId ? '' : ' data-head'}>${tog}<div class="ccard-title">${st}<h4>${esc(r.business || 'Commerce sans nom')}</h4><div class="ccard-ref">Réf. ${esc(r.id)}</div>${isEdited(r) ? `<span class="badge">Modifiée · ${esc(r.updatedAt)}</span>` : ''}${mini}</div><div class="ccard-qr">${QR.svg(r.id, 'QR code ' + r.id)}</div></div>`;
 }
 function cardHtml(r){
   if (r.id === editingId) {
@@ -3357,8 +3451,9 @@ function renderSummary(){
   const pct = tOrd ? Math.round(tInst / tOrd * 100) : 0;
   $('#advCount').textContent = `${base.length} fiche${base.length > 1 ? 's' : ''} · ${regAgency || 'Toutes les agences'}`;
   box.innerHTML = `<div class="seg-tabs" role="tablist" aria-label="Filtrer les demandes" style="--i:${idx}"><span class="seg-ind" aria-hidden="true"></span>`
-    + chip('all', 'Toutes', base.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done) + `</div>`
-    + `<div class="reg-stats"><div><span>Commandés</span><b>${tOrd}</b></div><div class="ok"><span>Installés</span><b>${tInst}</b></div><div class="wait"><span>En cours</span><b>${tOrd - tInst}</b></div>`
+    + chip('all', 'Toutes', base.length) + chip('pending', 'En cours', wait) + chip('installed', 'Terminées', done) + `</div>`;
+  const fd = $('#regFdot'); if (fd) fd.hidden = !(regAgency || regSort !== 'new' || showTrash);
+  if (0) box.innerHTML += `<div class="reg-stats"><div><span>Commandés</span><b>${tOrd}</b></div><div class="ok"><span>Installés</span><b>${tInst}</b></div><div class="wait"><span>En cours</span><b>${tOrd - tInst}</b></div>`
     + `<div class="reg-prog" aria-label="${pct} % des TPE installés"><i style="--p:${pct / 100}"></i><em>${pct} % installés</em></div></div>`;
 }
 function renderRecords(){
@@ -3591,6 +3686,7 @@ function toTxt(list){
 }
 function download(name, text, type){
   const url = URL.createObjectURL(new Blob(['﻿' + text], {type: type + ';charset=utf-8'})), a = document.createElement('a');
+  if (/sauvegarde/.test(name)) { try { localStorage.setItem('badr_tpe_lastbackup', String(Date.now())); } catch (_) {} }
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
@@ -3734,7 +3830,8 @@ function countBy(list, key, val){ const m = new Map(); list.forEach(r => { const
 function renderDash(){
   const box = $('#dashBody'); if (!box) return;
   const p = getProfile(), h = new Date().getHours();
-  $('#dashHello').textContent = `${h < 18 ? 'Bonjour' : 'Bonsoir'}${p.name ? ' ' + p.name.split(/\s+/)[0] : ''} · ${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}`;
+  if (currentTab() !== 'sta') { const dd = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}); $('#dashHello').textContent = dd.charAt(0).toUpperCase() + dd.slice(1); $('#dashTitle').textContent = `${h < 18 ? 'Bonjour' : 'Bonsoir'}${p.name ? ', ' + p.name.split(/\s+/)[0] : ''}`; renderHome(box); return; }
+  $('#dashHello').textContent = 'Vue d’ensemble';
   const st = currentTab() === 'sta', rg = st ? dashRange : 30;
   $('#dashTitle').textContent = st ? 'Statistiques' : 'Tableau de bord';
   const all = liveRecs(), now = Date.now(), from = rg ? now - rg * DAY : 0;
@@ -3790,6 +3887,7 @@ function syncProfile(){
   $('#pfAvatar').textContent = (name.split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
   if (document.activeElement !== $('#pfNameInput')) $('#pfNameInput').value = name;
   const sel = $('#pfAgencySel'); if (sel.value !== (p.agency || '')) { sel.value = p.agency || ''; syncCombo(sel); }
+  { const g = $('#pfGoal'); if (g && document.activeElement !== g) g.value = getProfile().goal || ''; }
   $('#pfLockState').textContent = advisor ? 'Déverrouillé — toucher pour verrouiller' : 'Verrouillé — toucher pour ouvrir';
 }
 $('#pfNameInput').addEventListener('input', e => { const p = getProfile(); p.name = e.target.value.trim(); setProfile(p); syncProfile(); });
@@ -3797,6 +3895,153 @@ $('#pfAgencySel').addEventListener('change', e => { const p = getProfile(); p.ag
 enhanceCombos($('#profilView'));
 $('#pfLock').addEventListener('click', () => { if (advisor) { setAdvisor(false); syncProfile(); } else askPin(); });
 $('#pfExport').addEventListener('click', () => { if (advisor) $('#openExport').click(); else askPin(); });
+
+/* ===== Accueil « À faire maintenant » ===== */
+const HOME_KEY = 'badr_tpe_home';
+const homeState = () => { try { return JSON.parse(localStorage.getItem(HOME_KEY)) || {}; } catch (_) { return {}; } };
+const homeSave = st => { try { localStorage.setItem(HOME_KEY, JSON.stringify(st)); } catch (_) {} };
+const TI = {
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  alert: '<path d="M12 8v5M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  tpe: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 6h6v4H9zM9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+  save: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+  map: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+  open: '<path d="m9 6 6 6-6 6"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const tsv = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
+function monthInstalls(){
+  const n = new Date(), m0 = new Date(n.getFullYear(), n.getMonth(), 1).getTime(); let sum = 0;
+  liveRecs().forEach(r => { const log = r.installLog || []; if (log.length) log.forEach(l => { if (frTime(l.date) >= m0) sum += (+l.delta || 0); }); else if (isInstalled(r) && frTime(r.installedAt) >= m0) sum += instCount(r); });
+  return Math.max(0, sum);
+}
+function buildTasks(){
+  const out = [], now = Date.now(), d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const today = d0.getTime(), tom = today + DAY, hr = new Date().getHours(), hs = homeState();
+  const hid = k => hs[k] && hs[k] > now;
+  liveRecs().forEach(r => {
+    if (isInstalled(r)) return;
+    const rt = rdvTime(r) - (DAY - 1000), name = r.business || 'Commerce sans nom', where = [r.commune, r.agency].filter(Boolean).join(' · ');
+    const miss = [!r.phone && 'téléphone', !r.address && 'adresse', !r.contact && 'responsable'].filter(Boolean);
+    let t = null;
+    if (!isNaN(rt) && rt >= today && rt < tom) t = {k: 'rdv', p: 0, tag: 'RDV aujourd’hui', tone: 'gold', ic: 'cal', sub: r.address ? r.address + (r.commune ? ', ' + r.commune : '') : where};
+    else if (!isNaN(rt) && rt < today) t = {k: 'rdvlate', p: 1, tag: 'RDV dépassé · ' + rdvFr(r), tone: 'red', ic: 'alert'};
+    else if (isNaN(rt) && now - created(r) > LATE_DAYS * DAY) t = {k: 'relance', p: 2, tag: 'Sans suite · ' + ageLabel(now - created(r)), tone: 'red', ic: 'phone'};
+    else if (isPartial(r)) t = {k: 'partial', p: 3, tag: `Installation ${instCount(r)}/${ordered(r)}`, tone: 'gold', ic: 'tpe'};
+    else if (!isNaN(rt) && rt < tom + DAY) t = {k: 'rdvsoon', p: 4, tag: 'RDV demain', tone: 'blue', ic: 'cal'};
+    else if (miss.length) t = {k: 'missing', p: 5, tag: 'Manque : ' + miss.join(', '), tone: 'grey', ic: 'edit'};
+    if (!t) return;
+    t.r = r; t.name = name; t.sub = t.sub || where; t.key = t.k + ':' + r.id;
+    if (!hid(t.key)) out.push(t);
+  });
+  let lb = 0; try { lb = +localStorage.getItem('badr_tpe_lastbackup') || 0; } catch (_) {}
+  if (liveRecs().length && now - lb > 7 * DAY && !hid('backup:')) out.push({k: 'backup', key: 'backup:', p: hr >= 16 ? -1 : 6, tag: 'Sauvegarde', tone: 'green', ic: 'save', name: 'Sauvegarder les fiches', sub: lb ? 'Dernière sauvegarde ' + ageLabel(now - lb) : 'Aucune sauvegarde sur cet appareil'});
+  return out.sort((a, b) => a.p - b.p);
+}
+function taskActs(t){
+  const r = t.r, tel = r ? dial(r.phone) : '', id = r ? esc(r.id) : '';
+  const call = tel ? `<a href="tel:${esc(tel)}" class="is-main">${tsv('phone')}Appeler</a>` : '';
+  const q = r ? encodeURIComponent([r.address, r.commune, 'Blida'].filter(Boolean).join(', ')) : '';
+  const map = r && (r.address || r.commune) ? `<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${tsv('map')}Itinéraire</a>` : '';
+  const go = (act, lbl, main) => `<button type="button" data-go="${act}" data-id="${id}"${main ? ' class="is-main"' : ''}>${lbl}</button>`;
+  switch (t.k) {
+    case 'rdv': case 'rdvsoon': return call + map + (call ? '' : go('open', 'Ouvrir', 1));
+    case 'rdvlate': return call + go('open', 'Replanifier', !call);
+    case 'relance': return call + go('open', 'Ouvrir', !call);
+    case 'partial': return go('open', 'Installer', 1) + call.replace(' class="is-main"', '');
+    case 'missing': return go('edit', 'Compléter', 1);
+    case 'backup': return `<button type="button" data-go="backup" class="is-main">${tsv('save')}Sauvegarder</button>`;
+  }
+  return '';
+}
+function doneHtml(){
+  const cols = ['#12805a', '#c99a1e', '#4f6fd0', '#e7c458', '#0b6b4a'];
+  const bits = Array.from({length: 18}, (_, i) => `<i class="cf" style="--a:${i * 20 + (i % 3) * 7}deg;--d:${70 + (i % 4) * 22}px;--c:${cols[i % 5]};animation-delay:${.35 + (i % 5) * .03}s"></i>`).join('');
+  return `<div class="td-done">${bits}<div class="ok"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="m27 43 10 10 20-22"/></svg></div><h3>Tout est à jour</h3><p>Aucune action en attente. Bon travail !</p><a class="btn" href="#nouvelle">${tsv('open').replace('m9 6 6 6-6 6', 'M12 5v14M5 12h14')}Nouvelle demande</a></div>`;
+}
+function renderGoal(){
+  const g = $('#goalRing'); if (!g) return;
+  const goal = Math.max(1, +getProfile().goal || 20), n = monthInstalls(), f = Math.min(1, n / goal);
+  $('#goalTxt').innerHTML = `${n}<small>/${goal}</small>`;
+  g.setAttribute('aria-label', `Objectif du mois : ${n} TPE installés sur ${goal}`);
+  g.classList.toggle('is-hit', n >= goal);
+  const c = $('.g-fg', g); c.style.setProperty('--o', 113.1); requestAnimationFrame(() => requestAnimationFrame(() => c.style.setProperty('--o', 113.1 * (1 - f))));
+}
+let undoT = null, lastHide = null;
+function renderHome(box){
+  renderGoal();
+  if (!advisor) { box.innerHTML = ''; return; }
+  const tasks = buildTasks();
+  if (!tasks.length) { box.innerHTML = doneHtml(); return; }
+  box.innerHTML = `<div class="td-head"><h2>À faire maintenant</h2><span class="td-count" id="tdCount">${tasks.length}</span></div><p class="td-hint">Glissez → fait · ← demain</p>`
+    + `<ul class="td-list">${tasks.map((t, i) => `<li class="td" data-key="${esc(t.key)}" style="--i:${Math.min(i, 8)}"><div class="td-bg"><span class="l">${tsv('check')}Fait</span><span class="r">Demain${tsv('clock')}</span></div><div class="td-card tone-${t.tone}"><span class="td-ic">${tsv(t.ic)}</span><div class="td-main"><em class="td-tag">${esc(t.tag)}</em><b>${esc(t.name)}</b><small>${esc(t.sub || '')}</small></div><div class="td-act">${taskActs(t)}</div></div></li>`).join('')}</ul>`;
+}
+function goCard(id, act){
+  const r = records.find(x => x.id === id); if (!r) return;
+  openCards.add(id); regQuery = ''; regFilter = 'all'; showTrash = false; const rs = $('#regSearch'); if (rs) rs.value = '';
+  location.hash = '#demandes';
+  setTimeout(() => {
+    renderRecords();
+    const c = $(`.ccard[data-id="${CSS.escape(id)}"]`, recordsBody); if (!c) { openTrack(r); return; }
+    if (act === 'edit') { const b = $('[data-act="edit"]', c); if (b) b.click(); }
+    const c2 = $(`.ccard[data-id="${CSS.escape(id)}"]`, recordsBody) || c;
+    c2.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center'}); c2.classList.add('is-flash'); setTimeout(() => c2.classList.remove('is-flash'), 1500);
+  }, 180);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b || !b.closest('#dashBody')) return;
+  if (b.dataset.go === 'backup') { $('#openExport').click(); return; }
+  goCard(b.dataset.id, b.dataset.go);
+});
+function hideTask(li, dir){
+  const key = li.dataset.key, hs = homeState(), d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const prev = hs[key]; hs[key] = dir > 0 ? Date.now() + 3 * DAY : d0.getTime() + DAY; homeSave(hs);
+  try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
+  lastHide = {key, prev};
+  li.style.height = li.offsetHeight + 'px'; requestAnimationFrame(() => { li.classList.add('is-gone'); li.style.height = '0px'; });
+  setTimeout(() => {
+    li.remove(); const left = $$('#dashBody .td').length, cnt = $('#tdCount');
+    if (cnt) { cnt.textContent = left; cnt.classList.add('bump'); setTimeout(() => cnt.classList.remove('bump'), 300); }
+    if (!left) $('#dashBody').innerHTML = doneHtml();
+  }, 340);
+  let u = $('#tdUndo'); if (!u) { u = document.createElement('div'); u.className = 'td-undo'; u.id = 'tdUndo'; u.setAttribute('role', 'status'); u.innerHTML = '<span></span><button type="button">Annuler</button>'; document.body.appendChild(u);
+    $('button', u).addEventListener('click', () => { if (!lastHide) return; const s2 = homeState(); if (lastHide.prev) s2[lastHide.key] = lastHide.prev; else delete s2[lastHide.key]; homeSave(s2); lastHide = null; u.classList.remove('is-on'); renderDash(); }); }
+  $('span', u).textContent = dir > 0 ? 'Marqué comme fait' : 'Reporté à demain';
+  u.classList.add('is-on'); clearTimeout(undoT); undoT = setTimeout(() => u.classList.remove('is-on'), 4000);
+}
+(function(){
+  let card = null, li = null, bg = null, x0 = 0, y0 = 0, dx = 0, drag = false, pid = null;
+  const TH = 110;
+  document.addEventListener('pointerdown', e => {
+    const c = e.target.closest && e.target.closest('#dashBody .td-card'); if (!c || e.button > 0) return;
+    card = c; li = c.closest('.td'); bg = $('.td-bg', li); x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; pid = e.pointerId;
+  });
+  document.addEventListener('pointermove', e => {
+    if (!card || e.pointerId !== pid) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (!drag) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.3) { drag = true; card.classList.remove('is-back'); try { card.setPointerCapture(pid); } catch (_) {} } else if (Math.abs(my) > 12) { card = null; return; } else return; }
+    dx = mx; const p = Math.min(1, Math.abs(dx) / TH);
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+    bg.classList.toggle('is-left', dx < 0); bg.style.setProperty('--p', p);
+    if (p >= 1 && !card.dataset.th) { card.dataset.th = 1; try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} } else if (p < 1) delete card.dataset.th;
+  });
+  const end = e => {
+    if (!card || (e && e.pointerId !== pid)) return;
+    const c = card, l = li; card = null;
+    if (!drag) return;
+    const sup = ev => { ev.stopPropagation(); ev.preventDefault(); }; c.addEventListener('click', sup, {capture: true, once: true}); setTimeout(() => c.removeEventListener('click', sup, true), 50);
+    if (Math.abs(dx) >= TH) { const dir = dx > 0 ? 1 : -1; c.classList.add('is-fly'); c.style.transform = `translateX(${dir * 130}%) rotate(${dir * 18}deg)`; c.style.opacity = '0'; setTimeout(() => hideTask(l, dir), 300); }
+    else { c.classList.add('is-back'); c.style.transform = ''; $('.td-bg', l).style.setProperty('--p', 0); }
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
+$('#pfGoal').addEventListener('input', e => { const p = getProfile(), v = Math.max(0, Math.min(999, parseInt(e.target.value, 10) || 0)); if (v) p.goal = v; else delete p.goal; setProfile(p); });
+{ const fb = $('#regFilterBtn'), more = $('#regMore'); let tm = null;
+  fb.addEventListener('click', () => { const on = !more.classList.contains('is-open'); more.classList.toggle('is-open', on); fb.setAttribute('aria-expanded', String(on)); more.classList.remove('is-done'); clearTimeout(tm); if (on) tm = setTimeout(() => more.classList.add('is-done'), 460); }); }
+
 window.__appReady = true; renderView(false);
 /* Bouton flottant « Exporter » : visible seulement dans l'espace conseiller, quand les fiches sont à l'écran */
 const fab = $('#openExport'); let regVisible = false;
