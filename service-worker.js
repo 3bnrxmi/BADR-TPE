@@ -1,6 +1,6 @@
 /* BADR · TPE service worker: makes the site installable and usable offline.
    Bump VERSION on every release so installed apps pick up the new page. */
-const VERSION = 'badr-tpe-v79';
+const VERSION = 'badr-tpe-v80';
 const CORE = [
   './',
   './index.html',
