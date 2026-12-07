@@ -1552,6 +1552,18 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
 .tag--trash{background:var(--del-bg);color:var(--del-2)}
 .trash-note{background:var(--del-bg);color:var(--del-2);border:1px solid var(--del-line)}
 .register-inner{grid-template-columns:1fr!important}
+/* v63 — « Exporter » devient un bouton flottant */
+.register-bar{display:none!important}
+.fab-export{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:0;height:60px;min-width:60px;padding:0 18px;border:0;border-radius:30px;background:linear-gradient(135deg,#0a7a52,#065f46);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 0 0 3px rgba(230,184,0,.9),0 14px 30px -8px rgba(6,60,30,.55);animation:fabIn .45s cubic-bezier(.3,1.4,.5,1) both;-webkit-tap-highlight-color:transparent}
+.fab-export[hidden]{display:none}
+.fab-export svg{width:24px;height:24px;flex:none;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fab-export span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .35s ease,opacity .25s,margin .35s}
+.fab-export.is-wide span,.fab-export:hover span,.fab-export:focus-visible span{max-width:110px;opacity:1;margin-left:10px}
+.fab-export:active{transform:scale(.94)}
+.fab-export:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes fabIn{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+#localRegister{padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){.fab-export{animation:none}.fab-export span{transition:none}}
 </style>
 <script>
 /* Error reporter (ES5): shows a visible message instead of failing silently. */
@@ -1919,9 +1931,9 @@ html:not(.js-anim) .curve{stroke-dashoffset:0}
     <div class="advisor-row"><button type="button" class="advisor-link" id="advisorLink"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Espace conseiller</span></button></div>
   </div>
 
+  <button type="button" class="fab-export" id="openExport" aria-label="Exporter les fiches" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Exporter</span></button>
   <div class="register-bar" role="group" aria-label="Gestion des demandes" hidden>
     <div class="wrap"><div class="register-inner">
-      <button type="button" class="btn" id="openExport">Exporter</button>
     </div></div>
   </div>
   <section class="requests" id="localRegister" hidden aria-label="Demandes enregistrées">
@@ -3403,7 +3415,7 @@ $$('dialog.modal').forEach(d => d.addEventListener('click', e => { if (e.target 
 const advisorLink = $('#advisorLink'), registerBar = $('.register-bar'), pinDialog = $('#pinDialog'), pinInput = $('#pinInput');
 let advisor = false;
 function setAdvisor(on){
-  advisor = on; registerBar.hidden = !on;
+  advisor = on; registerBar.hidden = true; syncFab();
   registerPanel.hidden = !on; if (on) renderRecords();   // plus de bouton Registre : les fiches sont toujours ouvertes dans l'espace conseiller
   $('span', advisorLink).textContent = on ? 'Quitter l’espace conseiller' : 'Espace conseiller';
   try { if (on) sessionStorage.setItem('badr_tpe_advisor', '1'); else sessionStorage.removeItem('badr_tpe_advisor'); } catch (_) {}
@@ -3413,6 +3425,16 @@ advisorLink.addEventListener('click', () => {
   pinInput.value = ''; $('#pinError').textContent = ''; otpReset(true); openModal(pinDialog);
   setTimeout(() => pinInput.focus(), 50);
 });
+/* Bouton flottant « Exporter » : visible seulement dans l'espace conseiller, quand les fiches sont à l'écran */
+const fab = $('#openExport'); let regVisible = false;
+let fabShown = false;
+function syncFab(){
+  const show = advisor && regVisible && !registerPanel.hidden; fab.hidden = !show;
+  if (show && !fabShown) { fabShown = true; fab.classList.add('is-wide'); setTimeout(() => fab.classList.remove('is-wide'), 2600); }
+  if (!advisor) fabShown = false;
+}
+if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { regVisible = es[0].isIntersecting; syncFab(); }, {rootMargin: '0px 0px -15% 0px'}).observe(registerPanel);
+else regVisible = true;
 /* Code conseiller animé (4 cases → carré → coche) */
 const otp = $('#otp'), otpBoxes = $$('.otp-box', otp);
 let otpBusy = false, otpTimers = [];
